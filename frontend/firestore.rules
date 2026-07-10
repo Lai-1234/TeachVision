@@ -1,0 +1,68 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(resource) {
+      return request.auth.uid == resource.data.ownerUid;
+    }
+
+    function isOwnerWrite() {
+      return request.auth.uid == request.resource.data.ownerUid;
+    }
+
+    // Classes — teacher owns their own classes
+    match /classes/{classId} {
+      allow read: if isSignedIn() && isOwner(resource);
+      allow create: if isSignedIn() && isOwnerWrite();
+      allow update, delete: if isSignedIn() && isOwner(resource);
+    }
+
+    // Students — teacher owns students they created
+    match /students/{studentId} {
+      allow read: if isSignedIn() && isOwner(resource);
+      allow create: if isSignedIn() && isOwnerWrite();
+      allow update, delete: if isSignedIn() && isOwner(resource);
+    }
+
+    // Assessments — teacher owns their assessments
+    match /assessments/{assessmentId} {
+      allow read: if isSignedIn() && isOwner(resource);
+      allow create: if isSignedIn() && isOwnerWrite();
+      allow update, delete: if isSignedIn() && isOwner(resource);
+    }
+
+    // Diagnostic results — teacher creates, can read own records
+    match /diagnostic_results/{recordId} {
+      allow read: if isSignedIn() && isOwner(resource);
+      allow create: if isSignedIn() && isOwnerWrite();
+      allow update, delete: if isSignedIn() && isOwner(resource);
+    }
+
+    // Mistake book — teacher reads/writes their own students' mistakes
+    match /mistake_book/{entryId} {
+      allow read: if isSignedIn() && isOwner(resource);
+      allow create: if isSignedIn() && isOwnerWrite();
+      allow update, delete: if isSignedIn() && isOwner(resource);
+    }
+
+
+    // Worksheets — teacher owns generated worksheets
+    match /worksheets/{worksheetId} {
+      allow read: if isSignedIn() && isOwner(resource);
+      allow create: if isSignedIn() && isOwnerWrite();
+      allow update: if isSignedIn() && isOwner(resource);
+      allow delete: if false;
+    }
+
+    // Knowledge base — read-only for all signed-in teachers, no writes from client
+    match /knowledge_base/{articleId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+  }
+}

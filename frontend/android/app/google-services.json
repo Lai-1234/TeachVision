@@ -1,0 +1,33 @@
+{
+    "project_info":  {
+                         "project_number":  "350029947394",
+                         "project_id":  "techvision-c815c",
+                         "storage_bucket":  "techvision-c815c.firebasestorage.app"
+                     },
+    "client":  [
+                   {
+                       "client_info":  {
+                                           "mobilesdk_app_id":  "1:350029947394:android:38feaf60a433d238a13d1b",
+                                           "android_client_info":  {
+                                                                       "package_name":  "com.teachvision.app"
+                                                                   }
+                                       },
+                       "oauth_client":  [
+
+                                        ],
+                       "api_key":  [
+                                       {
+                                           "current_key":  "AIzaSyBkpJKh5ytxnl3ZkZ9JELCQ_57tfLTDK_o"
+                                       }
+                                   ],
+                       "services":  {
+                                        "appinvite_service":  {
+                                                                  "other_platform_oauth_client":  [
+
+                                                                                                  ]
+                                                              }
+                                    }
+                   }
+               ],
+    "configuration_version":  "1"
+}
