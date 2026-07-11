@@ -1,5 +1,30 @@
 .claude/
 .vscode/
-.pytest_cache/
+.idea/
+*.iml
+
+# Python / FastAPI backend
 __pycache__/
 *.pyc
+.pytest_cache/
+venv/
+.venv/
+.env
+
+# Flutter / Dart frontend
+build/
+.dart_tool/
+.flutter-plugin-dependencies
+
+# Firebase / secrets
+google-services.json
+GoogleService-Info.plist
+serviceAccountKey.json
+firebase-admin-key.json
+
+# Node (tooling, if any)
+node_modules/
+
+# OS / logs
+.DS_Store
+*.log
