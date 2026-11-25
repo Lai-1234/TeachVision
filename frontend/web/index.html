@@ -18,21 +18,97 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="TeachVision mathematics assessment and remediation.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFFFFF">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Teachvision">
+  <meta name="apple-mobile-web-app-title" content="TeachVision">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>Teachvision</title>
+  <title>TeachVision</title>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <style>
+    :root {
+      --bg-deep: #FFFFFF;
+      --bg-purple: #FFFFFF;
+      --brand: #28546F;
+      --brand-light: #667C8B;
+      --gold: #28546F;
+      --ink: #262C30;
+      --on-dark: #ffffff;
+      --on-dark-muted: #647078;
+    }
+    html, body { margin: 0; background: var(--bg-deep); color: var(--ink); }
+    #startup { position: fixed; inset: 0; z-index: 10000; display: grid;
+      place-items: center; padding: 28px; font: 16px/1.5 system-ui, sans-serif;
+      background: #FFFFFF; }
+    #startup > div { width: 100%; max-width: 420px; }
+    #startup h1 { color: var(--gold); font-size: 28px; }
+    #startup-details { color: var(--on-dark-muted); white-space: pre-wrap;
+      overflow-wrap: anywhere; font-size: 13px; }
+    #startup button { padding: 12px 22px; background: var(--gold); border: 0;
+      border-radius: 20px; font: inherit; color: #FFFFFF; }
+  </style>
+  <div id="startup" role="status" aria-live="polite">
+    <div>
+      <h1>TeachVision</h1>
+      <p id="startup-message">Loading TeachVision…</p>
+      <p id="startup-details"></p>
+      <button id="startup-retry" type="button" hidden>Reload</button>
+    </div>
+  </div>
+  <noscript>TeachVision needs JavaScript enabled in your browser.</noscript>
+  <script>
+    (function () {
+      var started = false;
+      var panel = document.getElementById('startup');
+      var message = document.getElementById('startup-message');
+      var details = document.getElementById('startup-details');
+      var retry = document.getElementById('startup-retry');
+      var timer = setTimeout(function () {
+        if (!started && retry.hidden) {
+          message.textContent = 'TeachVision is taking longer to load.';
+          details.textContent = 'Check your internet connection, then reload.';
+          retry.hidden = false;
+        }
+      }, 30000);
+      window.teachVisionStartup = {
+        status: function (text) { message.textContent = text; },
+        fail: function (error) {
+          if (started) return;
+          clearTimeout(timer);
+          message.textContent = 'TeachVision could not start.';
+          details.textContent = String(error && error.message || error);
+          retry.hidden = false;
+        },
+        complete: function () {
+          started = true;
+          clearTimeout(timer);
+          panel.remove();
+        }
+      };
+      retry.addEventListener('click', function () { location.reload(); });
+      window.addEventListener('error', function (event) {
+        var resource = event.target && event.target.src;
+        if (resource) {
+          window.teachVisionStartup.fail('Could not load ' + resource);
+        } else if (event.message) {
+          window.teachVisionStartup.fail(event.error || event.message);
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function (event) {
+        window.teachVisionStartup.fail(event.reason);
+      });
+    })();
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

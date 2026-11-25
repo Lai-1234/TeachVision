@@ -49,10 +49,19 @@ app = FastAPI(title="Teachvision API Gateway", version="0.3.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
+    # Local Safari previews follow the computer's current private Wi-Fi address.
+    # Production still uses only the explicitly configured origin list.
+    allow_origin_regex=(
+        r"^http://(?:localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}):8080$"
+        if APP_ENV == "dev" else None
+    ),
     allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+
+from assessment_review import add_assessment_review
+add_assessment_review(app, gemini_client, GEMINI_MODEL_NAME)
 
 
 # ---------------------------------------------------------------------------

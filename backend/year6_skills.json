@@ -1,0 +1,344 @@
+[
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP1.1.1",
+    "code": "1.1.1",
+    "en": "Read, say and write whole numbers up to 10 000 000.",
+    "ms": "Baca dan tulis nombor hingga 10 000 000",
+    "topicEn": "Whole Numbers And Basic Operations",
+    "topicMs": "Nombor bulat dan operasi asas",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.32; EN p.28"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP1.1.2",
+    "code": "1.1.2",
+    "en": "Represent numbers up to 10 000 000 and identify numerical patterns.",
+    "ms": "Wakilkan nombor dan kenal pasti pola",
+    "topicEn": "Whole Numbers And Basic Operations",
+    "topicMs": "Nombor bulat dan operasi asas",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.32; EN p.28"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP1.1.3",
+    "code": "1.1.3",
+    "en": "Read, say and write fractional millions in daily contexts, using denominators 2, 4, 5, 8 and 10; include proper fractions and mixed numbers.",
+    "ms": "Pecahan juta dalam kehidupan harian",
+    "topicEn": "Whole Numbers And Basic Operations",
+    "topicMs": "Nombor bulat dan operasi asas",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.32; EN p.28"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP1.1.4",
+    "code": "1.1.4",
+    "en": "Read, say and write decimal millions up to three decimal places in daily contexts, within the 10 000 000 range.",
+    "ms": "Perpuluhan juta hingga tiga tempat perpuluhan",
+    "topicEn": "Whole Numbers And Basic Operations",
+    "topicMs": "Nombor bulat dan operasi asas",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.32; EN p.28"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP1.1.5",
+    "code": "1.1.5",
+    "en": "Convert fractional/decimal millions to whole numbers and reverse the conversions.",
+    "ms": "Penukaran pecahan/perpuluhan juta dan nombor bulat",
+    "topicEn": "Whole Numbers And Basic Operations",
+    "topicMs": "Nombor bulat dan operasi asas",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.32; EN p.28"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP1.2.1",
+    "code": "1.2.1",
+    "en": "Solve basic and mixed-operation sentences involving whole numbers and fractional/decimal millions, with or without brackets and with unknowns.",
+    "ms": "Operasi asas dan bergabung melibatkan juta",
+    "topicEn": "Whole Numbers And Basic Operations",
+    "topicMs": "Nombor bulat dan operasi asas",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.32; EN p.28"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP1.3.1",
+    "code": "1.3.1",
+    "en": "Classify numbers within 100 as prime or composite, recognising the exceptions 0 and 1.",
+    "ms": "Nombor perdana dan gubahan dalam lingkungan 100",
+    "topicEn": "Whole Numbers And Basic Operations",
+    "topicMs": "Nombor bulat dan operasi asas",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.33; EN p.29"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP1.4.1",
+    "code": "1.4.1",
+    "en": "Solve daily problems combining the Topic 1 number forms, prime/composite knowledge and basic/mixed operations, including brackets and unknowns.",
+    "ms": "Penyelesaian masalah nombor dan operasi",
+    "topicEn": "Whole Numbers And Basic Operations",
+    "topicMs": "Nombor bulat dan operasi asas",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.33; EN p.29"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+    "code": "2.1.1",
+    "en": "Divide two numbers involving proper fractions, whole numbers and mixed numbers; denominators are at most 10.",
+    "ms": "Bahagi pecahan, nombor bulat dan nombor bercampur",
+    "topicEn": "Fractions, Decimals And Percentages",
+    "topicMs": "Pecahan, perpuluhan dan peratus",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.36; EN p.32"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP2.2.1",
+    "code": "2.2.1",
+    "en": "Multiply a decimal by a decimal, with a product of up to three decimal places.",
+    "ms": "Darab perpuluhan dengan perpuluhan",
+    "topicEn": "Fractions, Decimals And Percentages",
+    "topicMs": "Pecahan, perpuluhan dan peratus",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.36; EN p.32"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP2.2.2",
+    "code": "2.2.2",
+    "en": "Divide a decimal by a decimal, with a quotient of up to three decimal places.",
+    "ms": "Bahagi perpuluhan dengan perpuluhan",
+    "topicEn": "Fractions, Decimals And Percentages",
+    "topicMs": "Pecahan, perpuluhan dan peratus",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.36; EN p.32"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP2.3.1",
+    "code": "2.3.1",
+    "en": "Convert between decimals and percentages above 100%.",
+    "ms": "Tukar perpuluhan dan peratus melebihi 100%",
+    "topicEn": "Fractions, Decimals And Percentages",
+    "topicMs": "Pecahan, perpuluhan dan peratus",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.36; EN p.32"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP2.3.2",
+    "code": "2.3.2",
+    "en": "Solve addition and subtraction sentences involving percentages.",
+    "ms": "Tambah dan tolak peratus",
+    "topicEn": "Fractions, Decimals And Percentages",
+    "topicMs": "Pecahan, perpuluhan dan peratus",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.36; EN p.32"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+    "code": "2.3.3",
+    "en": "Find percentage values of decimal quantities, including above 100%, and work in the reverse direction; the note includes mixed-number percentages.",
+    "ms": "Nilai peratus daripada kuantiti perpuluhan dan sebaliknya",
+    "topicEn": "Fractions, Decimals And Percentages",
+    "topicMs": "Pecahan, perpuluhan dan peratus",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.36; EN p.32"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP2.4.1",
+    "code": "2.4.1",
+    "en": "Solve bracketed or unbracketed mixed-operation sentences involving whole numbers, decimals and fractions, using two different basic operations.",
+    "ms": "Dua operasi berbeza melibatkan pecahan/perpuluhan",
+    "topicEn": "Fractions, Decimals And Percentages",
+    "topicMs": "Pecahan, perpuluhan dan peratus",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.37; EN p.33"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP2.5.1",
+    "code": "2.5.1",
+    "en": "Solve daily problems involving whole numbers, fractions, decimals and percentages.",
+    "ms": "Masalah harian pecahan, perpuluhan dan peratus",
+    "topicEn": "Fractions, Decimals And Percentages",
+    "topicMs": "Pecahan, perpuluhan dan peratus",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.37; EN p.33"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP3.1.1",
+    "code": "3.1.1",
+    "en": "Recognise the financial terms listed in the 3.1 terminology field, including transaction documents and assets/liabilities.",
+    "ms": "Istilah kewangan dan dokumen transaksi",
+    "topicEn": "Money",
+    "topicMs": "Wang",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.40; EN p.36"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP3.1.2",
+    "code": "3.1.2",
+    "en": "Calculate cost/selling price, profit/loss, discounts, rebates, interest, dividends and service tax in stated situations.",
+    "ms": "Pengiraan harga, untung, rugi, diskaun dan kewangan",
+    "topicEn": "Money",
+    "topicMs": "Wang",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.40; EN p.36"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP3.2.1",
+    "code": "3.2.1",
+    "en": "Recognise insurance and takaful.",
+    "ms": "Kenali insurans dan takaful",
+    "topicEn": "Money",
+    "topicMs": "Wang",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.40; EN p.36"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP3.2.2",
+    "code": "3.2.2",
+    "en": "Explain the purposes and importance of insurance/takaful protection.",
+    "ms": "Tujuan dan kepentingan insurans dan takaful",
+    "topicEn": "Money",
+    "topicMs": "Wang",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.40; EN p.36"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP3.3.1",
+    "code": "3.3.1",
+    "en": "Solve daily financial problems using the Topic 3 concepts, including financial management and risk.",
+    "ms": "Masalah harian kewangan",
+    "topicEn": "Money",
+    "topicMs": "Wang",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.40; EN p.36"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP4.1.1",
+    "code": "4.1.1",
+    "en": "Recognise time zones.",
+    "ms": "Kenali zon masa",
+    "topicEn": "Time",
+    "topicMs": "Masa dan waktu",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.44; EN p.40"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP4.1.2",
+    "code": "4.1.2",
+    "en": "Determine the time difference between two cities in different time zones.",
+    "ms": "Perbezaan masa antara dua bandar",
+    "topicEn": "Time",
+    "topicMs": "Masa dan waktu",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.44; EN p.40"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP4.2.1",
+    "code": "4.2.1",
+    "en": "Solve daily problems involving time zones.",
+    "ms": "Masalah harian masa dan waktu",
+    "topicEn": "Time",
+    "topicMs": "Masa dan waktu",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.44; EN p.40"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP5.1.1",
+    "code": "5.1.1",
+    "en": "Solve daily problems relating (i) length and mass, (ii) length and liquid volume, and (iii) mass and liquid volume.",
+    "ms": "Masalah hubungan panjang, jisim dan isi padu cecair",
+    "topicEn": "Measurement",
+    "topicMs": "Ukuran dan sukatan",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.48; EN p.44"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP6.1.1",
+    "code": "6.1.1",
+    "en": "Draw regular polygons with up to eight sides on suitable grids or software, and measure their interior angles.",
+    "ms": "Lukis poligon sekata dan ukur sudut pedalaman",
+    "topicEn": "Space",
+    "topicMs": "Ruang",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.52; EN p.48"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP6.1.2",
+    "code": "6.1.2",
+    "en": "Construct an angle of a given size, limited by the accompanying note to 180°.",
+    "ms": "Bina sudut hingga 180 darjah",
+    "topicEn": "Space",
+    "topicMs": "Ruang",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.52; EN p.48"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP6.2.1",
+    "code": "6.2.1",
+    "en": "Identify a circle’s centre, diameter and radius.",
+    "ms": "Pusat, diameter dan jejari bulatan",
+    "topicEn": "Space",
+    "topicMs": "Ruang",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.52; EN p.48"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP6.2.2",
+    "code": "6.2.2",
+    "en": "Draw a circle of a given radius and label its centre, radius and diameter.",
+    "ms": "Lukis dan label bulatan mengikut jejari",
+    "topicEn": "Space",
+    "topicMs": "Ruang",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.52; EN p.48"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP6.3.1",
+    "code": "6.3.1",
+    "en": "Solve daily problems involving space.",
+    "ms": "Masalah harian ruang",
+    "topicEn": "Space",
+    "topicMs": "Ruang",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.52; EN p.48"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP7.1.1",
+    "code": "7.1.1",
+    "en": "Use a supplied scale to find horizontal and vertical distances between two coordinate locations.",
+    "ms": "Jarak mengufuk dan mencancang menggunakan skala",
+    "topicEn": "Coordinates, Ratio And Proportion",
+    "topicMs": "Koordinat, nisbah dan kadaran",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.56; EN p.52"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP7.2.1",
+    "code": "7.2.1",
+    "en": "Express a ratio of two whole-number quantities in simplest form.",
+    "ms": "Nisbah dua kuantiti dalam bentuk termudah",
+    "topicEn": "Coordinates, Ratio And Proportion",
+    "topicMs": "Koordinat, nisbah dan kadaran",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.56; EN p.52"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP7.3.1",
+    "code": "7.3.1",
+    "en": "Find a proportionate quantity, or both quantities, from a given ratio.",
+    "ms": "Kuantiti berkadaran berdasarkan nisbah",
+    "topicEn": "Coordinates, Ratio And Proportion",
+    "topicMs": "Koordinat, nisbah dan kadaran",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.56; EN p.52"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP7.4.1",
+    "code": "7.4.1",
+    "en": "Solve daily problems involving coordinates, ratio and proportion.",
+    "ms": "Masalah koordinat, nisbah dan kadaran",
+    "topicEn": "Coordinates, Ratio And Proportion",
+    "topicMs": "Koordinat, nisbah dan kadaran",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.56; EN p.52"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP8.1.1",
+    "code": "8.1.1",
+    "en": "Complete and interpret a pie chart from quantities and sector angles of 45°, 90° and 180°.",
+    "ms": "Lengkapkan dan tafsir carta pai",
+    "topicEn": "Data Handling And Likelihood",
+    "topicMs": "Pengurusan data dan kebolehjadian",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.60; EN p.56"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP8.2.1",
+    "code": "8.2.1",
+    "en": "Decide whether an event can or cannot occur and give a reasonable explanation; see the English-wording caution below.",
+    "ms": "Peristiwa mungkin atau tidak mungkin berlaku",
+    "topicEn": "Data Handling And Likelihood",
+    "topicMs": "Pengurusan data dan kebolehjadian",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.60; EN p.56"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP8.2.2",
+    "code": "8.2.2",
+    "en": "Describe and justify an event as impossible, less likely, equally likely, more likely or certain.",
+    "ms": "Lima kategori kebolehjadian dan alasan",
+    "topicEn": "Data Handling And Likelihood",
+    "topicMs": "Pengurusan data dan kebolehjadian",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.60; EN p.56"
+  },
+  {
+    "id": "MY-MATH-Y6-KSSR2017-SP8.3.1",
+    "code": "8.3.1",
+    "en": "Solve daily problems involving data handling and likelihood.",
+    "ms": "Masalah data dan kebolehjadian",
+    "topicEn": "Data Handling And Likelihood",
+    "topicMs": "Pengurusan data dan kebolehjadian",
+    "source": "KSSR (Semakan 2017), Year 6; BM p.60; EN p.56"
+  }
+]

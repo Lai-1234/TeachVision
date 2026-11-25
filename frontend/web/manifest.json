@@ -1,11 +1,11 @@
 {
-    "name": "Teachvision",
-    "short_name": "Teachvision",
+    "name": "TeachVision",
+    "short_name": "TeachVision",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "Teachvision AI diagnostic scanner for Year 6 mathematics.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#FFFFFF",
+    "description": "Teacher assessment review and teaching support for Year 6 Mathematics.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

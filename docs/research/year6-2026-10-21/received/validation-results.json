@@ -1,0 +1,1432 @@
+{
+  "validated_at": "2026-10-22T10:46:42+08:00",
+  "timezone": "Asia/Kuala_Lumpur",
+  "scope": "Research/content/specification checks only. Not app, AI, qualified-language or classroom validation.",
+  "all_passed": true,
+  "test_count": 264,
+  "source_fingerprints": {
+    "bm": {
+      "vault_relative_path": "A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BM_2021.pdf",
+      "sha256": "e48576169c12cc9666675770432a425e573686a331fba6bcd7f01e33787476a9",
+      "pages": 82
+    },
+    "en": {
+      "vault_relative_path": "A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BI_2022.pdf",
+      "sha256": "afa923f7e53bd6e64801eb17457943c60b9050ab40a023223a99e7731ea15859",
+      "pages": 80
+    },
+    "zh-Hans": {
+      "vault_relative_path": "B_Iterated/research-assets/2026-10-21/DSKP_Year6_SJKC_2021.pdf",
+      "sha256": "06b3587670c151c0157797c4ee9df99e3aeaae250bae2976642167085a0fc5fe",
+      "pages": 80
+    },
+    "ta": {
+      "vault_relative_path": "B_Iterated/research-assets/2026-10-21/DSKP_Year6_SJKT_2021.pdf",
+      "sha256": "518364cf977b51b0ccf542be53b6a1c883090e2df4ed9d3ccb57cd134a4ddc73",
+      "pages": 84
+    }
+  },
+  "tests": [
+    {
+      "test": "8 topics / 25 SK / 38 unique SP",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "All canonical IDs unique",
+      "passed": true,
+      "detail": 71
+    },
+    {
+      "test": "Every SP has all four page references",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Exactly three Tamil source labels intentionally unverified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: source-table SP set equals authored 38-SP map",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "unexpected": [],
+        "pdf_pages_1_based": [
+          44,
+          45,
+          48,
+          49,
+          52,
+          56,
+          60,
+          64,
+          68,
+          72
+        ]
+      }
+    },
+    {
+      "test": "bm: 1.1.1 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 1.1.2 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 1.1.3 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 1.1.4 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 1.1.5 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 1.2.1 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 1.3.1 on declared PDF p.45",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 1.4.1 on declared PDF p.45",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 2.1.1 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 2.2.1 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 2.2.2 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 2.3.1 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 2.3.2 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 2.3.3 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 2.4.1 on declared PDF p.49",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 2.5.1 on declared PDF p.49",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 3.1.1 on declared PDF p.52",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 3.1.2 on declared PDF p.52",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 3.2.1 on declared PDF p.52",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 3.2.2 on declared PDF p.52",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 3.3.1 on declared PDF p.52",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 4.1.1 on declared PDF p.56",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 4.1.2 on declared PDF p.56",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 4.2.1 on declared PDF p.56",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 5.1.1 on declared PDF p.60",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 6.1.1 on declared PDF p.64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 6.1.2 on declared PDF p.64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 6.2.1 on declared PDF p.64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 6.2.2 on declared PDF p.64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 6.3.1 on declared PDF p.64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 7.1.1 on declared PDF p.68",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 7.2.1 on declared PDF p.68",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 7.3.1 on declared PDF p.68",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 7.4.1 on declared PDF p.68",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 8.1.1 on declared PDF p.72",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 8.2.1 on declared PDF p.72",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 8.2.2 on declared PDF p.72",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "bm: 8.3.1 on declared PDF p.72",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: source-table SP set equals authored 38-SP map",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "unexpected": [],
+        "pdf_pages_1_based": [
+          40,
+          41,
+          44,
+          45,
+          48,
+          52,
+          56,
+          60,
+          64,
+          68
+        ]
+      }
+    },
+    {
+      "test": "en: 1.1.1 on declared PDF p.40",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 1.1.2 on declared PDF p.40",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 1.1.3 on declared PDF p.40",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 1.1.4 on declared PDF p.40",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 1.1.5 on declared PDF p.40",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 1.2.1 on declared PDF p.40",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 1.3.1 on declared PDF p.41",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 1.4.1 on declared PDF p.41",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 2.1.1 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 2.2.1 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 2.2.2 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 2.3.1 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 2.3.2 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 2.3.3 on declared PDF p.44",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 2.4.1 on declared PDF p.45",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 2.5.1 on declared PDF p.45",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 3.1.1 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 3.1.2 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 3.2.1 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 3.2.2 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 3.3.1 on declared PDF p.48",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 4.1.1 on declared PDF p.52",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 4.1.2 on declared PDF p.52",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 4.2.1 on declared PDF p.52",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 5.1.1 on declared PDF p.56",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 6.1.1 on declared PDF p.60",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 6.1.2 on declared PDF p.60",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 6.2.1 on declared PDF p.60",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 6.2.2 on declared PDF p.60",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 6.3.1 on declared PDF p.60",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 7.1.1 on declared PDF p.64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 7.2.1 on declared PDF p.64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 7.3.1 on declared PDF p.64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 7.4.1 on declared PDF p.64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 8.1.1 on declared PDF p.68",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 8.2.1 on declared PDF p.68",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 8.2.2 on declared PDF p.68",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "en: 8.3.1 on declared PDF p.68",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: source-table SP set equals authored 38-SP map",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "unexpected": [],
+        "pdf_pages_1_based": [
+          42,
+          43,
+          46,
+          47,
+          50,
+          54,
+          58,
+          62,
+          66,
+          70
+        ]
+      }
+    },
+    {
+      "test": "zh-Hans: 1.1.1 on declared PDF p.42",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 1.1.2 on declared PDF p.42",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 1.1.3 on declared PDF p.42",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 1.1.4 on declared PDF p.42",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 1.1.5 on declared PDF p.42",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 1.2.1 on declared PDF p.42",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 1.3.1 on declared PDF p.43",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 1.4.1 on declared PDF p.43",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 2.1.1 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 2.2.1 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 2.2.2 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 2.3.1 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 2.3.2 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 2.3.3 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 2.4.1 on declared PDF p.47",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 2.5.1 on declared PDF p.47",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 3.1.1 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 3.1.2 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 3.2.1 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 3.2.2 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 3.3.1 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 4.1.1 on declared PDF p.54",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 4.1.2 on declared PDF p.54",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 4.2.1 on declared PDF p.54",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 5.1.1 on declared PDF p.58",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 6.1.1 on declared PDF p.62",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 6.1.2 on declared PDF p.62",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 6.2.1 on declared PDF p.62",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 6.2.2 on declared PDF p.62",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 6.3.1 on declared PDF p.62",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 7.1.1 on declared PDF p.66",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 7.2.1 on declared PDF p.66",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 7.3.1 on declared PDF p.66",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 7.4.1 on declared PDF p.66",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 8.1.1 on declared PDF p.70",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 8.2.1 on declared PDF p.70",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 8.2.2 on declared PDF p.70",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "zh-Hans: 8.3.1 on declared PDF p.70",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: source-table SP set equals authored 38-SP map",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "unexpected": [],
+        "pdf_pages_1_based": [
+          46,
+          47,
+          50,
+          51,
+          54,
+          58,
+          62,
+          66,
+          70,
+          74
+        ]
+      }
+    },
+    {
+      "test": "ta: 1.1.1 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 1.1.2 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 1.1.3 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 1.1.4 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 1.1.5 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 1.2.1 on declared PDF p.46",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 1.3.1 on declared PDF p.47",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 1.4.1 on declared PDF p.47",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 2.1.1 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 2.2.1 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 2.2.2 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 2.3.1 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 2.3.2 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 2.3.3 on declared PDF p.50",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 2.4.1 on declared PDF p.51",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 2.5.1 on declared PDF p.51",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 3.1.1 on declared PDF p.54",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 3.1.2 on declared PDF p.54",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 3.2.1 on declared PDF p.54",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 3.2.2 on declared PDF p.54",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 3.3.1 on declared PDF p.54",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 4.1.1 on declared PDF p.58",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 4.1.2 on declared PDF p.58",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 4.2.1 on declared PDF p.58",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 5.1.1 on declared PDF p.62",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 6.1.1 on declared PDF p.66",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 6.1.2 on declared PDF p.66",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 6.2.1 on declared PDF p.66",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 6.2.2 on declared PDF p.66",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 6.3.1 on declared PDF p.66",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 7.1.1 on declared PDF p.70",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 7.2.1 on declared PDF p.70",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 7.3.1 on declared PDF p.70",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 7.4.1 on declared PDF p.70",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 8.1.1 on declared PDF p.74",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 8.2.1 on declared PDF p.74",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 8.2.2 on declared PDF p.74",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "ta: 8.3.1 on declared PDF p.74",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Band 0/50",
+      "passed": true,
+      "detail": "priority_support"
+    },
+    {
+      "test": "Band 19/50",
+      "passed": true,
+      "detail": "priority_support"
+    },
+    {
+      "test": "Band 20/50",
+      "passed": true,
+      "detail": "consolidation"
+    },
+    {
+      "test": "Band 35/50",
+      "passed": true,
+      "detail": "extension"
+    },
+    {
+      "test": "Band 50/50",
+      "passed": true,
+      "detail": "extension"
+    },
+    {
+      "test": "Band 3999/10000",
+      "passed": true,
+      "detail": "priority_support"
+    },
+    {
+      "test": "Band 6999/10000",
+      "passed": true,
+      "detail": "consolidation"
+    },
+    {
+      "test": "Band 39.999999/100",
+      "passed": true,
+      "detail": "priority_support"
+    },
+    {
+      "test": "Band 40/100",
+      "passed": true,
+      "detail": "consolidation"
+    },
+    {
+      "test": "Band 69.999999/100",
+      "passed": true,
+      "detail": "consolidation"
+    },
+    {
+      "test": "Band 70/100",
+      "passed": true,
+      "detail": "extension"
+    },
+    {
+      "test": "Band 14/35",
+      "passed": true,
+      "detail": "consolidation"
+    },
+    {
+      "test": "Band 7/10",
+      "passed": true,
+      "detail": "extension"
+    },
+    {
+      "test": "Band None/50",
+      "passed": true,
+      "detail": "not_assessed"
+    },
+    {
+      "test": "missing is not zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "absent is not zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "unmarked is not zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Invalid input rejected: -1/50/marked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Invalid input rejected: 51/50/marked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Invalid input rejected: 0/0/marked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Invalid input rejected: 0/-1/marked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Invalid input rejected: NaN/50/marked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Invalid input rejected: Infinity/50/marked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Invalid input rejected: 1/Infinity/marked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Invalid input rejected: 0/50/absent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "F worked",
+      "passed": true,
+      "detail": "6"
+    },
+    {
+      "test": "F equal parts",
+      "passed": true,
+      "detail": "3/4"
+    },
+    {
+      "test": "F1",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "test": "F2",
+      "passed": true,
+      "detail": "6"
+    },
+    {
+      "test": "F3",
+      "passed": true,
+      "detail": "6"
+    },
+    {
+      "test": "F4",
+      "passed": true,
+      "detail": "5"
+    },
+    {
+      "test": "F5",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "test": "F-U1",
+      "passed": true,
+      "detail": "5"
+    },
+    {
+      "test": "F-U2",
+      "passed": true,
+      "detail": "5"
+    },
+    {
+      "test": "F-U3",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "test": "C worked",
+      "passed": true,
+      "detail": "3"
+    },
+    {
+      "test": "C quarter",
+      "passed": true,
+      "detail": "3/5"
+    },
+    {
+      "test": "C1",
+      "passed": true,
+      "detail": "140"
+    },
+    {
+      "test": "C2",
+      "passed": true,
+      "detail": "7/4"
+    },
+    {
+      "test": "C3",
+      "passed": true,
+      "detail": "12/5"
+    },
+    {
+      "test": "C4",
+      "passed": true,
+      "detail": "125"
+    },
+    {
+      "test": "C5",
+      "passed": true,
+      "detail": "110"
+    },
+    {
+      "test": "C6",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "test": "C-U1",
+      "passed": true,
+      "detail": "21/10"
+    },
+    {
+      "test": "C-U2",
+      "passed": true,
+      "detail": "130"
+    },
+    {
+      "test": "C-U3",
+      "passed": true,
+      "detail": "135"
+    },
+    {
+      "test": "E1",
+      "passed": true,
+      "detail": "3/5"
+    },
+    {
+      "test": "E worked red",
+      "passed": true,
+      "detail": "16"
+    },
+    {
+      "test": "E worked blue",
+      "passed": true,
+      "detail": "24"
+    },
+    {
+      "test": "E2 red",
+      "passed": true,
+      "detail": "24"
+    },
+    {
+      "test": "E2 blue",
+      "passed": true,
+      "detail": "40"
+    },
+    {
+      "test": "E3",
+      "passed": true,
+      "detail": "18"
+    },
+    {
+      "test": "E-U2 red",
+      "passed": true,
+      "detail": "24"
+    },
+    {
+      "test": "E-U2 blue",
+      "passed": true,
+      "detail": "18"
+    },
+    {
+      "test": "F5 MCQ exactly one answer: C",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "C6 MCQ exactly one answer: C",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "E4 MCQ exactly one answer: B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "E main: maximum 7 packs, 2+2 leftovers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "E optional: minimum extra 4 = 1 red + 3 blue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "E-U1: max 7 packs, 3+3 leftovers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Equal-part diagram specifications",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Pie chart angle facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Synthetic score mean 55.6%",
+      "passed": true,
+      "detail": "278/5"
+    },
+    {
+      "test": "Synthetic score median 59%",
+      "passed": true,
+      "detail": "59"
+    },
+    {
+      "test": "Synthetic band counts 3/3/4",
+      "passed": true,
+      "detail": {
+        "priority_support": 3,
+        "consolidation": 3,
+        "extension": 4
+      }
+    },
+    {
+      "test": "Synthetic coverage: valid+missing=roster",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Required review denominator distinct from overall scan count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Output exists: 00-Read-me-and-findings.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No replacement characters: 00-Read-me-and-findings.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: D_Output/TeachVision_Year6_Research_2026-10-21/01-Curriculum-map",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: D_Output/TeachVision_Year6_Research_2026-10-21/02-Prototype-teaching-packs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: D_Output/TeachVision_Year6_Research_2026-10-21/03-Workflow-analysis-and-reports",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: D_Output/TeachVision_Year6_Research_2026-10-21/04-Sources-coverage-and-validation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: D_Output/TeachVision_Year6_Research_2026-10-21/05-Ten-problems-and-problem-statement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: D_Output/TeachVision_Year6_Research_2026-10-21/curriculum-map.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Relative source link exists: ../../A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BM_2021.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Relative source link exists: ../../A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BI_2022.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Relative source link exists: ../../A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BM_2021.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Relative source link exists: ../../A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BI_2022.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Output exists: 01-Curriculum-map.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No replacement characters: 01-Curriculum-map.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: D_Output/TeachVision_Year6_Research_2026-10-21/curriculum-map.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: D_Output/TeachVision_Year6_Research_2026-10-21/04-Sources-coverage-and-validation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Output exists: 02-Prototype-teaching-packs.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No replacement characters: 02-Prototype-teaching-packs.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Relative source link exists: ../../A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BM_2021.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Relative source link exists: ../../A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BI_2022.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Relative source link exists: ../../A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BM_2021.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Relative source link exists: ../../A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BI_2022.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Relative source link exists: ../../A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BM_2021.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Relative source link exists: ../../A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BI_2022.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Output exists: 03-Workflow-analysis-and-reports.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No replacement characters: 03-Workflow-analysis-and-reports.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Output exists: 04-Sources-coverage-and-validation.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No replacement characters: 04-Sources-coverage-and-validation.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: B_Iterated/research-assets/2026-10-21",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: B_Iterated/research-assets/2026-10-21/downloads.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BM_2021.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BI_2022.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: B_Iterated/research-assets/2026-10-21/downloads.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: B_Iterated/research-assets/2026-10-21/build_curriculum_map.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Wiki link exists: B_Iterated/research-assets/2026-10-21/validate_research.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Output exists: 05-Ten-problems-and-problem-statement.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No replacement characters: 05-Ten-problems-and-problem-statement.md",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "manual_visual_checks": [
+    "All ten Tamil curriculum-table pages; codes and mathematical symbols",
+    "BM pie-chart sector-angle symbols",
+    "Chinese title-page Year 6 versus hidden extraction artefact",
+    "DLP dated circular and guidance pp.2-4,6-8",
+    "PBS 2025 printed pp.38-47 including grade table p.46",
+    "AI circular pp.1-2 and DPK3 scope p.1",
+    "BM/EN source title dates"
+  ],
+  "unvalidated": [
+    "Full Chinese/Tamil packs and qualified language sign-off",
+    "Actual school/class DLP approval and bilingual language pair",
+    "AI extraction/finding accuracy",
+    "Real teachers and pupil learning outcomes",
+    "Application persistence, import and UI implementation",
+    "Exact English original-host provenance and source errata"
+  ]
+}

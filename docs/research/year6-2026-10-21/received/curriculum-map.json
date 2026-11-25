@@ -1,0 +1,2264 @@
+{
+  "schema_version": 1,
+  "curriculum_family": "KSSR (Semakan 2017)",
+  "year_group": 6,
+  "research_started": "2026-10-21",
+  "topic_count": 8,
+  "content_standard_count": 25,
+  "learning_standard_count": 38,
+  "status": "research crosswalk; not classroom or KPM approval",
+  "sources": {
+    "bm": {
+      "publisher": "KPM / BPK",
+      "edition_date": "2021-09",
+      "vault_path": "A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BM_2021.pdf"
+    },
+    "en": {
+      "publisher": "KPM / BPK",
+      "edition_date": "2022-01",
+      "vault_path": "A_Source/policy/DSKP_KSSR_Matematik_Tahun6_BI_2022.pdf",
+      "web_exact_edition_status": "official original unavailable during checks; local original inspected"
+    },
+    "zh-Hans": {
+      "publisher": "KPM / BPK",
+      "edition_date": "2021-09",
+      "mirror": "https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-Semakan-2017-Matematik-Tahun-6-SJKC.pdf"
+    },
+    "ta": {
+      "publisher": "KPM / BPK",
+      "edition_date": "2021-09",
+      "mirror": "https://asiemodel.net/wp-content/uploads/2022/08/DSKP-KSSR-Semakan-2017-Matematik-Tahun-6-SJKT.pdf",
+      "semantic_validation": "numeric structure visually checked; qualified Tamil review outstanding"
+    }
+  },
+  "topics": [
+    {
+      "id": "MY-MATH-Y6-KSSR2017-T01",
+      "official_topic_code": "1.0",
+      "labels": {
+        "bm": "NOMBOR BULAT DAN OPERASI ASAS",
+        "en": "WHOLE NUMBERS AND BASIC OPERATIONS",
+        "zh-Hans": "整数与基本运算",
+        "ta": "முழு எண்களும் அடிப்படை விதிகளும்"
+      },
+      "label_status": {
+        "bm": "source_checked",
+        "en": "source_checked",
+        "zh-Hans": "source_checked",
+        "ta": "source_image_transcription_needs_qualified_review"
+      },
+      "source_pages": {
+        "bm": {
+          "printed": 32,
+          "pdf_1_based": 44
+        },
+        "en": {
+          "printed": 28,
+          "pdf_1_based": 40
+        },
+        "zh-Hans": {
+          "printed": 30,
+          "pdf_1_based": 42
+        },
+        "ta": {
+          "printed": 34,
+          "pdf_1_based": 46
+        }
+      },
+      "subtopics": [
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK1.1",
+          "standard_kandungan": "1.1",
+          "labels": {
+            "bm": "Nombor bulat hingga 10 000 000",
+            "en": "Whole number up to 10 000 000",
+            "zh-Hans": "10 000 000 以内的整数",
+            "ta": "10 000 000 வரையிலான முழு எண்கள்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 32,
+              "pdf_1_based": 44
+            },
+            "en": {
+              "printed": 28,
+              "pdf_1_based": 40
+            },
+            "zh-Hans": {
+              "printed": 30,
+              "pdf_1_based": 42
+            },
+            "ta": {
+              "printed": 34,
+              "pdf_1_based": 46
+            }
+          },
+          "instructional_design_representations_terms_units": "Place-value chart and number line; nilai tempat/place value, juta/million; group digits in threes, use a decimal point, preserve the unit million. Distinguish 0.5 million from 0.5.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP1.1.1",
+              "standard_pembelajaran": "1.1.1",
+              "outcome_paraphrase_en": "Read, say and write whole numbers up to 10 000 000.",
+              "source_pages": {
+                "bm": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "en": {
+                  "printed": 28,
+                  "pdf_1_based": 40
+                },
+                "zh-Hans": {
+                  "printed": 30,
+                  "pdf_1_based": 42
+                },
+                "ta": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK1.1"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP1.1.2",
+              "standard_pembelajaran": "1.1.2",
+              "outcome_paraphrase_en": "Represent numbers up to 10 000 000 and identify numerical patterns.",
+              "source_pages": {
+                "bm": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "en": {
+                  "printed": 28,
+                  "pdf_1_based": 40
+                },
+                "zh-Hans": {
+                  "printed": 30,
+                  "pdf_1_based": 42
+                },
+                "ta": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK1.1"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP1.1.3",
+              "standard_pembelajaran": "1.1.3",
+              "outcome_paraphrase_en": "Read, say and write fractional millions in daily contexts, using denominators 2, 4, 5, 8 and 10; include proper fractions and mixed numbers.",
+              "source_pages": {
+                "bm": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "en": {
+                  "printed": 28,
+                  "pdf_1_based": 40
+                },
+                "zh-Hans": {
+                  "printed": 30,
+                  "pdf_1_based": 42
+                },
+                "ta": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK1.1"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP1.1.4",
+              "standard_pembelajaran": "1.1.4",
+              "outcome_paraphrase_en": "Read, say and write decimal millions up to three decimal places in daily contexts, within the 10 000 000 range.",
+              "source_pages": {
+                "bm": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "en": {
+                  "printed": 28,
+                  "pdf_1_based": 40
+                },
+                "zh-Hans": {
+                  "printed": 30,
+                  "pdf_1_based": 42
+                },
+                "ta": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK1.1"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP1.1.5",
+              "standard_pembelajaran": "1.1.5",
+              "outcome_paraphrase_en": "Convert fractional/decimal millions to whole numbers and reverse the conversions.",
+              "source_pages": {
+                "bm": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "en": {
+                  "printed": 28,
+                  "pdf_1_based": 40
+                },
+                "zh-Hans": {
+                  "printed": 30,
+                  "pdf_1_based": 42
+                },
+                "ta": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK1.1"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK1.2",
+          "standard_kandungan": "1.2",
+          "labels": {
+            "bm": "Operasi asas dan operasi bergabung",
+            "en": "Basic and mixed operations",
+            "zh-Hans": "基本运算和混合运算",
+            "ta": "அடிப்படை விதிகளும் கலவைக் கணக்கும்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 32,
+              "pdf_1_based": 44
+            },
+            "en": {
+              "printed": 28,
+              "pdf_1_based": 40
+            },
+            "zh-Hans": {
+              "printed": 30,
+              "pdf_1_based": 42
+            },
+            "ta": {
+              "printed": 34,
+              "pdf_1_based": 46
+            }
+          },
+          "instructional_design_representations_terms_units": "Operation trees, bar models and inverse checks; anu/unknown; +, −, ×, ÷, =, ( ), □. Keep million units consistent; brackets before the relevant operations.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP1.2.1",
+              "standard_pembelajaran": "1.2.1",
+              "outcome_paraphrase_en": "Solve basic and mixed-operation sentences involving whole numbers and fractional/decimal millions, with or without brackets and with unknowns.",
+              "source_pages": {
+                "bm": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "en": {
+                  "printed": 28,
+                  "pdf_1_based": 40
+                },
+                "zh-Hans": {
+                  "printed": 30,
+                  "pdf_1_based": 42
+                },
+                "ta": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK1.2"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK1.3",
+          "standard_kandungan": "1.3",
+          "labels": {
+            "bm": "Nombor Perdana dan Nombor Gubahan",
+            "en": "Prime Numbers and Composite Numbers",
+            "zh-Hans": "质数和合数",
+            "ta": "பகா எண்ணும் பகு எண்ணும்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 33,
+              "pdf_1_based": 45
+            },
+            "en": {
+              "printed": 29,
+              "pdf_1_based": 41
+            },
+            "zh-Hans": {
+              "printed": 31,
+              "pdf_1_based": 43
+            },
+            "ta": {
+              "printed": 35,
+              "pdf_1_based": 47
+            }
+          },
+          "instructional_design_representations_terms_units": "Factor-pair arrays; nombor perdana/prime, nombor gubahan/composite. Whole numbers within 100; 0 and 1 are neither. A factor must divide exactly.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP1.3.1",
+              "standard_pembelajaran": "1.3.1",
+              "outcome_paraphrase_en": "Classify numbers within 100 as prime or composite, recognising the exceptions 0 and 1.",
+              "source_pages": {
+                "bm": {
+                  "printed": 33,
+                  "pdf_1_based": 45
+                },
+                "en": {
+                  "printed": 29,
+                  "pdf_1_based": 41
+                },
+                "zh-Hans": {
+                  "printed": 31,
+                  "pdf_1_based": 43
+                },
+                "ta": {
+                  "printed": 35,
+                  "pdf_1_based": 47
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK1.3"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK1.4",
+          "standard_kandungan": "1.4",
+          "labels": {
+            "bm": "Penyelesaian masalah",
+            "en": "Problem solving",
+            "zh-Hans": "解决问题",
+            "ta": "பிரச்சினைக் கணக்கு"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 33,
+              "pdf_1_based": 45
+            },
+            "en": {
+              "printed": 29,
+              "pdf_1_based": 41
+            },
+            "zh-Hans": {
+              "printed": 31,
+              "pdf_1_based": 43
+            },
+            "ta": {
+              "printed": 35,
+              "pdf_1_based": 47
+            }
+          },
+          "instructional_design_representations_terms_units": "Read–represent–calculate–check with number lines, tables or bar models; show the unknown and contextual units. Method choice and reasonableness matter, not only the final answer.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP1.4.1",
+              "standard_pembelajaran": "1.4.1",
+              "outcome_paraphrase_en": "Solve daily problems combining the Topic 1 number forms, prime/composite knowledge and basic/mixed operations, including brackets and unknowns.",
+              "source_pages": {
+                "bm": {
+                  "printed": 33,
+                  "pdf_1_based": 45
+                },
+                "en": {
+                  "printed": 29,
+                  "pdf_1_based": 41
+                },
+                "zh-Hans": {
+                  "printed": 31,
+                  "pdf_1_based": 43
+                },
+                "ta": {
+                  "printed": 35,
+                  "pdf_1_based": 47
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK1.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MY-MATH-Y6-KSSR2017-T02",
+      "official_topic_code": "2.0",
+      "labels": {
+        "bm": "PECAHAN, PERPULUHAN DAN PERATUS",
+        "en": "FRACTIONS, DECIMALS AND PERCENTAGES",
+        "zh-Hans": "分数、小数与百分比",
+        "ta": "பின்னம், தசமம், விழுக்காடு"
+      },
+      "label_status": {
+        "bm": "source_checked",
+        "en": "source_checked",
+        "zh-Hans": "source_checked",
+        "ta": "source_image_transcription_needs_qualified_review"
+      },
+      "source_pages": {
+        "bm": {
+          "printed": 36,
+          "pdf_1_based": 48
+        },
+        "en": {
+          "printed": 32,
+          "pdf_1_based": 44
+        },
+        "zh-Hans": {
+          "printed": 34,
+          "pdf_1_based": 46
+        },
+        "ta": {
+          "printed": 38,
+          "pdf_1_based": 50
+        }
+      },
+      "subtopics": [
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK2.1",
+          "standard_kandungan": "2.1",
+          "labels": {
+            "bm": "Pecahan",
+            "en": "Fractions",
+            "zh-Hans": "分数",
+            "ta": "பின்னம்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 36,
+              "pdf_1_based": 48
+            },
+            "en": {
+              "printed": 32,
+              "pdf_1_based": 44
+            },
+            "zh-Hans": {
+              "printed": 34,
+              "pdf_1_based": 46
+            },
+            "ta": {
+              "printed": 38,
+              "pdf_1_based": 50
+            }
+          },
+          "instructional_design_representations_terms_units": "Equal-sized fraction strips and number-line jumps; pengangka/numerator, penyebut/denominator, pecahan wajar/proper fraction, nombor bercampur/mixed number. Use denominators up to 10 and a nonzero divisor; keep the same whole.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "standard_pembelajaran": "2.1.1",
+              "outcome_paraphrase_en": "Divide two numbers involving proper fractions, whole numbers and mixed numbers; denominators are at most 10.",
+              "source_pages": {
+                "bm": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "en": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "zh-Hans": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                },
+                "ta": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK2.1"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK2.2",
+          "standard_kandungan": "2.2",
+          "labels": {
+            "bm": "Perpuluhan",
+            "en": "Decimals",
+            "zh-Hans": "小数",
+            "ta": "தசமம்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 36,
+              "pdf_1_based": 48
+            },
+            "en": {
+              "printed": 32,
+              "pdf_1_based": 44
+            },
+            "zh-Hans": {
+              "printed": 34,
+              "pdf_1_based": 46
+            },
+            "ta": {
+              "printed": 38,
+              "pdf_1_based": 50
+            }
+          },
+          "instructional_design_representations_terms_units": "Place-value grid, area model and number line; perpuluhan/decimal, hasil darab/product, hasil bahagi/quotient. Decimal point, ×, ÷; result up to 3 decimal places, not a blanket instruction to round every result.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP2.2.1",
+              "standard_pembelajaran": "2.2.1",
+              "outcome_paraphrase_en": "Multiply a decimal by a decimal, with a product of up to three decimal places.",
+              "source_pages": {
+                "bm": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "en": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "zh-Hans": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                },
+                "ta": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK2.2"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP2.2.2",
+              "standard_pembelajaran": "2.2.2",
+              "outcome_paraphrase_en": "Divide a decimal by a decimal, with a quotient of up to three decimal places.",
+              "source_pages": {
+                "bm": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "en": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "zh-Hans": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                },
+                "ta": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK2.2"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK2.3",
+          "standard_kandungan": "2.3",
+          "labels": {
+            "bm": "Peratus",
+            "en": "Percentages",
+            "zh-Hans": "百分比",
+            "ta": "விழுக்காடு"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 36,
+              "pdf_1_based": 48
+            },
+            "en": {
+              "printed": 32,
+              "pdf_1_based": 44
+            },
+            "zh-Hans": {
+              "printed": 34,
+              "pdf_1_based": 46
+            },
+            "ta": {
+              "printed": 38,
+              "pdf_1_based": 50
+            }
+          },
+          "instructional_design_representations_terms_units": "Hundred grids, double number lines and a labelled 100% reference bar; peratus/percentage and kuantiti rujukan/reference quantity. % is per hundred; values may exceed 100%; decimal quantities retain units such as L or kg.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP2.3.1",
+              "standard_pembelajaran": "2.3.1",
+              "outcome_paraphrase_en": "Convert between decimals and percentages above 100%.",
+              "source_pages": {
+                "bm": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "en": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "zh-Hans": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                },
+                "ta": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK2.3"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP2.3.2",
+              "standard_pembelajaran": "2.3.2",
+              "outcome_paraphrase_en": "Solve addition and subtraction sentences involving percentages.",
+              "source_pages": {
+                "bm": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "en": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "zh-Hans": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                },
+                "ta": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK2.3"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "standard_pembelajaran": "2.3.3",
+              "outcome_paraphrase_en": "Find percentage values of decimal quantities, including above 100%, and work in the reverse direction; the note includes mixed-number percentages.",
+              "source_pages": {
+                "bm": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "en": {
+                  "printed": 32,
+                  "pdf_1_based": 44
+                },
+                "zh-Hans": {
+                  "printed": 34,
+                  "pdf_1_based": 46
+                },
+                "ta": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK2.3"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK2.4",
+          "standard_kandungan": "2.4",
+          "labels": {
+            "bm": "Operasi bergabung",
+            "en": "Mixed operations",
+            "zh-Hans": "混合运算",
+            "ta": "கலவைக் கணக்கு"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 37,
+              "pdf_1_based": 49
+            },
+            "en": {
+              "printed": 33,
+              "pdf_1_based": 45
+            },
+            "zh-Hans": {
+              "printed": 35,
+              "pdf_1_based": 47
+            },
+            "ta": {
+              "printed": 39,
+              "pdf_1_based": 51
+            }
+          },
+          "instructional_design_representations_terms_units": "Bracket boxes and operation trees; whole numbers, fractions and decimals. Author tasks with exactly two different basic operations, no repetition, matching the stricter BM note. Division by zero is excluded.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP2.4.1",
+              "standard_pembelajaran": "2.4.1",
+              "outcome_paraphrase_en": "Solve bracketed or unbracketed mixed-operation sentences involving whole numbers, decimals and fractions, using two different basic operations.",
+              "source_pages": {
+                "bm": {
+                  "printed": 37,
+                  "pdf_1_based": 49
+                },
+                "en": {
+                  "printed": 33,
+                  "pdf_1_based": 45
+                },
+                "zh-Hans": {
+                  "printed": 35,
+                  "pdf_1_based": 47
+                },
+                "ta": {
+                  "printed": 39,
+                  "pdf_1_based": 51
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK2.4"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK2.5",
+          "standard_kandungan": "2.5",
+          "labels": {
+            "bm": "Penyelesaian masalah",
+            "en": "Problem solving",
+            "zh-Hans": "解决问题",
+            "ta": "பிரச்சினைக் கணக்கு"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 37,
+              "pdf_1_based": 49
+            },
+            "en": {
+              "printed": 33,
+              "pdf_1_based": 45
+            },
+            "zh-Hans": {
+              "printed": 35,
+              "pdf_1_based": 47
+            },
+            "ta": {
+              "printed": 39,
+              "pdf_1_based": 51
+            }
+          },
+          "instructional_design_representations_terms_units": "Bar models, tables or number lines; identify the reference whole, quantities and units before choosing operations. Do not treat percentage change and percentage points as interchangeable.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP2.5.1",
+              "standard_pembelajaran": "2.5.1",
+              "outcome_paraphrase_en": "Solve daily problems involving whole numbers, fractions, decimals and percentages.",
+              "source_pages": {
+                "bm": {
+                  "printed": 37,
+                  "pdf_1_based": 49
+                },
+                "en": {
+                  "printed": 33,
+                  "pdf_1_based": 45
+                },
+                "zh-Hans": {
+                  "printed": 35,
+                  "pdf_1_based": 47
+                },
+                "ta": {
+                  "printed": 39,
+                  "pdf_1_based": 51
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK2.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MY-MATH-Y6-KSSR2017-T03",
+      "official_topic_code": "3.0",
+      "labels": {
+        "bm": "WANG",
+        "en": "MONEY",
+        "zh-Hans": "钱币",
+        "ta": "பணம்"
+      },
+      "label_status": {
+        "bm": "source_checked",
+        "en": "source_checked",
+        "zh-Hans": "source_checked",
+        "ta": "source_image_transcription_needs_qualified_review"
+      },
+      "source_pages": {
+        "bm": {
+          "printed": 40,
+          "pdf_1_based": 52
+        },
+        "en": {
+          "printed": 36,
+          "pdf_1_based": 48
+        },
+        "zh-Hans": {
+          "printed": 38,
+          "pdf_1_based": 50
+        },
+        "ta": {
+          "printed": 42,
+          "pdf_1_based": 54
+        }
+      },
+      "subtopics": [
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK3.1",
+          "standard_kandungan": "3.1",
+          "labels": {
+            "bm": "Pengurusan kewangan",
+            "en": "Financial Management",
+            "zh-Hans": "钱财管理",
+            "ta": "நிதி நிர்வாகம்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 40,
+              "pdf_1_based": 52
+            },
+            "en": {
+              "printed": 36,
+              "pdf_1_based": 48
+            },
+            "zh-Hans": {
+              "printed": 38,
+              "pdf_1_based": 50
+            },
+            "ta": {
+              "printed": 42,
+              "pdf_1_based": 54
+            }
+          },
+          "instructional_design_representations_terms_units": "Original fictional receipts, invoices and money tables; RM and sen. Separate harga kos/cost price, harga jual/selling price, untung/profit, rugi/loss, diskaun/discount, rebat/rebate, baucer/voucher, bil/bill, resit/receipt, invois/invoice, aset/asset, liabiliti/liability, faedah/interest, dividen/dividend, cukai perkhidmatan/service tax. State any hypothetical rate explicitly; no current tax or investment advice.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP3.1.1",
+              "standard_pembelajaran": "3.1.1",
+              "outcome_paraphrase_en": "Recognise the financial terms listed in the 3.1 terminology field, including transaction documents and assets/liabilities.",
+              "source_pages": {
+                "bm": {
+                  "printed": 40,
+                  "pdf_1_based": 52
+                },
+                "en": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "zh-Hans": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                },
+                "ta": {
+                  "printed": 42,
+                  "pdf_1_based": 54
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK3.1"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP3.1.2",
+              "standard_pembelajaran": "3.1.2",
+              "outcome_paraphrase_en": "Calculate cost/selling price, profit/loss, discounts, rebates, interest, dividends and service tax in stated situations.",
+              "source_pages": {
+                "bm": {
+                  "printed": 40,
+                  "pdf_1_based": 52
+                },
+                "en": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "zh-Hans": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                },
+                "ta": {
+                  "printed": 42,
+                  "pdf_1_based": 54
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK3.1"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK3.2",
+          "standard_kandungan": "3.2",
+          "labels": {
+            "bm": "Insurans dan Takaful",
+            "en": "Insurance and Takaful",
+            "zh-Hans": "保险与回教保险",
+            "ta": "காப்புறுதியும் இஸ்லாமிய காப்புறுதியும்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 40,
+              "pdf_1_based": 52
+            },
+            "en": {
+              "printed": 36,
+              "pdf_1_based": 48
+            },
+            "zh-Hans": {
+              "printed": 38,
+              "pdf_1_based": 50
+            },
+            "ta": {
+              "printed": 42,
+              "pdf_1_based": 54
+            }
+          },
+          "instructional_design_representations_terms_units": "Neutral scenario cards about protection and risk; retain insurance and takaful as distinct terms. Avoid brand recommendations, promises of profit or financial-product advice.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP3.2.1",
+              "standard_pembelajaran": "3.2.1",
+              "outcome_paraphrase_en": "Recognise insurance and takaful.",
+              "source_pages": {
+                "bm": {
+                  "printed": 40,
+                  "pdf_1_based": 52
+                },
+                "en": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "zh-Hans": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                },
+                "ta": {
+                  "printed": 42,
+                  "pdf_1_based": 54
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK3.2"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP3.2.2",
+              "standard_pembelajaran": "3.2.2",
+              "outcome_paraphrase_en": "Explain the purposes and importance of insurance/takaful protection.",
+              "source_pages": {
+                "bm": {
+                  "printed": 40,
+                  "pdf_1_based": 52
+                },
+                "en": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "zh-Hans": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                },
+                "ta": {
+                  "printed": 42,
+                  "pdf_1_based": 54
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK3.2"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK3.3",
+          "standard_kandungan": "3.3",
+          "labels": {
+            "bm": "Penyelesaian masalah",
+            "en": "Problem solving",
+            "zh-Hans": "解决问题",
+            "ta": "பிரச்சினைக் கணக்கு"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 40,
+              "pdf_1_based": 52
+            },
+            "en": {
+              "printed": 36,
+              "pdf_1_based": 48
+            },
+            "zh-Hans": {
+              "printed": 38,
+              "pdf_1_based": 50
+            },
+            "ta": {
+              "printed": 42,
+              "pdf_1_based": 54
+            }
+          },
+          "instructional_design_representations_terms_units": "Budget/transaction tables and comparison diagrams; RM, sen and %; state discount/rebate order, fees and assumed rates so the answer is determinate. Explain the decision and check affordability.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP3.3.1",
+              "standard_pembelajaran": "3.3.1",
+              "outcome_paraphrase_en": "Solve daily financial problems using the Topic 3 concepts, including financial management and risk.",
+              "source_pages": {
+                "bm": {
+                  "printed": 40,
+                  "pdf_1_based": 52
+                },
+                "en": {
+                  "printed": 36,
+                  "pdf_1_based": 48
+                },
+                "zh-Hans": {
+                  "printed": 38,
+                  "pdf_1_based": 50
+                },
+                "ta": {
+                  "printed": 42,
+                  "pdf_1_based": 54
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK3.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MY-MATH-Y6-KSSR2017-T04",
+      "official_topic_code": "4.0",
+      "labels": {
+        "bm": "MASA DAN WAKTU",
+        "en": "TIME",
+        "zh-Hans": "时间与时刻",
+        "ta": "காலமும் நேரமும்"
+      },
+      "label_status": {
+        "bm": "source_checked",
+        "en": "source_checked",
+        "zh-Hans": "source_checked",
+        "ta": "source_image_transcription_needs_qualified_review"
+      },
+      "source_pages": {
+        "bm": {
+          "printed": 44,
+          "pdf_1_based": 56
+        },
+        "en": {
+          "printed": 40,
+          "pdf_1_based": 52
+        },
+        "zh-Hans": {
+          "printed": 42,
+          "pdf_1_based": 54
+        },
+        "ta": {
+          "printed": 46,
+          "pdf_1_based": 58
+        }
+      },
+      "subtopics": [
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK4.1",
+          "standard_kandungan": "4.1",
+          "labels": {
+            "bm": "Zon masa",
+            "en": "Time zone",
+            "zh-Hans": "时区",
+            "ta": "நேர மண்டலம்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 44,
+              "pdf_1_based": 56
+            },
+            "en": {
+              "printed": 40,
+              "pdf_1_based": 52
+            },
+            "zh-Hans": {
+              "printed": 42,
+              "pdf_1_based": 54
+            },
+            "ta": {
+              "printed": 46,
+              "pdf_1_based": 58
+            }
+          },
+          "instructional_design_representations_terms_units": "Two clock faces and a dated timeline; zon masa/time zone, perbezaan masa/time difference, earlier/later. h and min; label day changes. Supply offsets in the question; verify date-specific daylight-saving rules if real cities are used.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP4.1.1",
+              "standard_pembelajaran": "4.1.1",
+              "outcome_paraphrase_en": "Recognise time zones.",
+              "source_pages": {
+                "bm": {
+                  "printed": 44,
+                  "pdf_1_based": 56
+                },
+                "en": {
+                  "printed": 40,
+                  "pdf_1_based": 52
+                },
+                "zh-Hans": {
+                  "printed": 42,
+                  "pdf_1_based": 54
+                },
+                "ta": {
+                  "printed": 46,
+                  "pdf_1_based": 58
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK4.1"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP4.1.2",
+              "standard_pembelajaran": "4.1.2",
+              "outcome_paraphrase_en": "Determine the time difference between two cities in different time zones.",
+              "source_pages": {
+                "bm": {
+                  "printed": 44,
+                  "pdf_1_based": 56
+                },
+                "en": {
+                  "printed": 40,
+                  "pdf_1_based": 52
+                },
+                "zh-Hans": {
+                  "printed": 42,
+                  "pdf_1_based": 54
+                },
+                "ta": {
+                  "printed": 46,
+                  "pdf_1_based": 58
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK4.1"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK4.2",
+          "standard_kandungan": "4.2",
+          "labels": {
+            "bm": "Penyelesaian masalah",
+            "en": "Problem solving",
+            "zh-Hans": "解决问题",
+            "ta": "பிரச்சினைக் கணக்கு"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 44,
+              "pdf_1_based": 56
+            },
+            "en": {
+              "printed": 40,
+              "pdf_1_based": 52
+            },
+            "zh-Hans": {
+              "printed": 42,
+              "pdf_1_based": 54
+            },
+            "ta": {
+              "printed": 46,
+              "pdf_1_based": 58
+            }
+          },
+          "instructional_design_representations_terms_units": "Dated number line for calls/travel; state local departure/arrival times, elapsed duration and offsets separately. A change of clock time alone is not elapsed travel time.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP4.2.1",
+              "standard_pembelajaran": "4.2.1",
+              "outcome_paraphrase_en": "Solve daily problems involving time zones.",
+              "source_pages": {
+                "bm": {
+                  "printed": 44,
+                  "pdf_1_based": 56
+                },
+                "en": {
+                  "printed": 40,
+                  "pdf_1_based": 52
+                },
+                "zh-Hans": {
+                  "printed": 42,
+                  "pdf_1_based": 54
+                },
+                "ta": {
+                  "printed": 46,
+                  "pdf_1_based": 58
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK4.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MY-MATH-Y6-KSSR2017-T05",
+      "official_topic_code": "5.0",
+      "labels": {
+        "bm": "UKURAN DAN SUKATAN",
+        "en": "MEASUREMENT",
+        "zh-Hans": "度量衡",
+        "ta": "அளவை"
+      },
+      "label_status": {
+        "bm": "source_checked",
+        "en": "source_checked",
+        "zh-Hans": "source_checked",
+        "ta": "source_image_transcription_needs_qualified_review"
+      },
+      "source_pages": {
+        "bm": {
+          "printed": 48,
+          "pdf_1_based": 60
+        },
+        "en": {
+          "printed": 44,
+          "pdf_1_based": 56
+        },
+        "zh-Hans": {
+          "printed": 46,
+          "pdf_1_based": 58
+        },
+        "ta": {
+          "printed": 50,
+          "pdf_1_based": 62
+        }
+      },
+      "subtopics": [
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK5.1",
+          "standard_kandungan": "5.1",
+          "labels": {
+            "bm": "Penyelesaian masalah",
+            "en": "Problem Solving",
+            "zh-Hans": "解决问题",
+            "ta": "பிரச்சினைக் கணக்கு"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 48,
+              "pdf_1_based": 60
+            },
+            "en": {
+              "printed": 44,
+              "pdf_1_based": 56
+            },
+            "zh-Hans": {
+              "printed": 46,
+              "pdf_1_based": 58
+            },
+            "ta": {
+              "printed": 50,
+              "pdf_1_based": 62
+            }
+          },
+          "instructional_design_representations_terms_units": "Linked-quantity tables, measuring strips, balance and jug; panjang/length (mm, cm, m, km), jisim/mass (g, kg), isi padu cecair/liquid volume (mL, L). Supply the physical relationship; there is no universal conversion from kg to L or m to kg.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP5.1.1",
+              "standard_pembelajaran": "5.1.1",
+              "outcome_paraphrase_en": "Solve daily problems relating (i) length and mass, (ii) length and liquid volume, and (iii) mass and liquid volume.",
+              "source_pages": {
+                "bm": {
+                  "printed": 48,
+                  "pdf_1_based": 60
+                },
+                "en": {
+                  "printed": 44,
+                  "pdf_1_based": 56
+                },
+                "zh-Hans": {
+                  "printed": 46,
+                  "pdf_1_based": 58
+                },
+                "ta": {
+                  "printed": 50,
+                  "pdf_1_based": 62
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK5.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MY-MATH-Y6-KSSR2017-T06",
+      "official_topic_code": "6.0",
+      "labels": {
+        "bm": "RUANG",
+        "en": "SPACE",
+        "zh-Hans": "空间",
+        "ta": "வடிவியல்"
+      },
+      "label_status": {
+        "bm": "source_checked",
+        "en": "source_checked",
+        "zh-Hans": "source_checked",
+        "ta": "source_image_transcription_needs_qualified_review"
+      },
+      "source_pages": {
+        "bm": {
+          "printed": 52,
+          "pdf_1_based": 64
+        },
+        "en": {
+          "printed": 48,
+          "pdf_1_based": 60
+        },
+        "zh-Hans": {
+          "printed": 50,
+          "pdf_1_based": 62
+        },
+        "ta": {
+          "printed": 54,
+          "pdf_1_based": 66
+        }
+      },
+      "subtopics": [
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK6.1",
+          "standard_kandungan": "6.1",
+          "labels": {
+            "bm": "Sudut",
+            "en": "Angles",
+            "zh-Hans": "角度",
+            "ta": "கோணம்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 52,
+              "pdf_1_based": 64
+            },
+            "en": {
+              "printed": 48,
+              "pdf_1_based": 60
+            },
+            "zh-Hans": {
+              "printed": 50,
+              "pdf_1_based": 62
+            },
+            "ta": {
+              "printed": 54,
+              "pdf_1_based": 66
+            }
+          },
+          "instructional_design_representations_terms_units": "Square/equilateral-triangle grids, ruler and protractor; poligon sekata/regular polygon, sudut pedalaman/interior angle. °, angles up to 180° for construction; regular polygons up to eight sides. Equal sides alone do not prove a polygon is regular.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP6.1.1",
+              "standard_pembelajaran": "6.1.1",
+              "outcome_paraphrase_en": "Draw regular polygons with up to eight sides on suitable grids or software, and measure their interior angles.",
+              "source_pages": {
+                "bm": {
+                  "printed": 52,
+                  "pdf_1_based": 64
+                },
+                "en": {
+                  "printed": 48,
+                  "pdf_1_based": 60
+                },
+                "zh-Hans": {
+                  "printed": 50,
+                  "pdf_1_based": 62
+                },
+                "ta": {
+                  "printed": 54,
+                  "pdf_1_based": 66
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK6.1"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP6.1.2",
+              "standard_pembelajaran": "6.1.2",
+              "outcome_paraphrase_en": "Construct an angle of a given size, limited by the accompanying note to 180°.",
+              "source_pages": {
+                "bm": {
+                  "printed": 52,
+                  "pdf_1_based": 64
+                },
+                "en": {
+                  "printed": 48,
+                  "pdf_1_based": 60
+                },
+                "zh-Hans": {
+                  "printed": 50,
+                  "pdf_1_based": 62
+                },
+                "ta": {
+                  "printed": 54,
+                  "pdf_1_based": 66
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK6.1"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK6.2",
+          "standard_kandungan": "6.2",
+          "labels": {
+            "bm": "Bulatan",
+            "en": "Circles",
+            "zh-Hans": "圆",
+            "ta": "வட்டம்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 52,
+              "pdf_1_based": 64
+            },
+            "en": {
+              "printed": 48,
+              "pdf_1_based": 60
+            },
+            "zh-Hans": {
+              "printed": 50,
+              "pdf_1_based": 62
+            },
+            "ta": {
+              "printed": 54,
+              "pdf_1_based": 66
+            }
+          },
+          "instructional_design_representations_terms_units": "Compass, ruler and labelled circle; pusat/centre, jejari/radius, diameter/diameter; cm or mm, d = 2r, full turn 360°. Diameter passes through the centre. Circumference/area formulae are not introduced as required SP here.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP6.2.1",
+              "standard_pembelajaran": "6.2.1",
+              "outcome_paraphrase_en": "Identify a circle’s centre, diameter and radius.",
+              "source_pages": {
+                "bm": {
+                  "printed": 52,
+                  "pdf_1_based": 64
+                },
+                "en": {
+                  "printed": 48,
+                  "pdf_1_based": 60
+                },
+                "zh-Hans": {
+                  "printed": 50,
+                  "pdf_1_based": 62
+                },
+                "ta": {
+                  "printed": 54,
+                  "pdf_1_based": 66
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK6.2"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP6.2.2",
+              "standard_pembelajaran": "6.2.2",
+              "outcome_paraphrase_en": "Draw a circle of a given radius and label its centre, radius and diameter.",
+              "source_pages": {
+                "bm": {
+                  "printed": 52,
+                  "pdf_1_based": 64
+                },
+                "en": {
+                  "printed": 48,
+                  "pdf_1_based": 60
+                },
+                "zh-Hans": {
+                  "printed": 50,
+                  "pdf_1_based": 62
+                },
+                "ta": {
+                  "printed": 54,
+                  "pdf_1_based": 66
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK6.2"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK6.3",
+          "standard_kandungan": "6.3",
+          "labels": {
+            "bm": "Penyelesaian masalah",
+            "en": "Problem solving",
+            "zh-Hans": "解决问题",
+            "ta": "பிரச்சினைக் கணக்கு"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 52,
+              "pdf_1_based": 64
+            },
+            "en": {
+              "printed": 48,
+              "pdf_1_based": 60
+            },
+            "zh-Hans": {
+              "printed": 50,
+              "pdf_1_based": 62
+            },
+            "ta": {
+              "printed": 54,
+              "pdf_1_based": 66
+            }
+          },
+          "instructional_design_representations_terms_units": "Construction sketches with measurements and labels; do not measure a schematic unless stated to scale. Keep angular units separate from length units.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP6.3.1",
+              "standard_pembelajaran": "6.3.1",
+              "outcome_paraphrase_en": "Solve daily problems involving space.",
+              "source_pages": {
+                "bm": {
+                  "printed": 52,
+                  "pdf_1_based": 64
+                },
+                "en": {
+                  "printed": 48,
+                  "pdf_1_based": 60
+                },
+                "zh-Hans": {
+                  "printed": 50,
+                  "pdf_1_based": 62
+                },
+                "ta": {
+                  "printed": 54,
+                  "pdf_1_based": 66
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK6.3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MY-MATH-Y6-KSSR2017-T07",
+      "official_topic_code": "7.0",
+      "labels": {
+        "bm": "KOORDINAT, NISBAH DAN KADARAN",
+        "en": "COORDINATES, RATIO AND PROPORTION",
+        "zh-Hans": "坐标、比与比例",
+        "ta": "அச்சுத் தூரம், விகிதம், வீதம்"
+      },
+      "label_status": {
+        "bm": "source_checked",
+        "en": "source_checked",
+        "zh-Hans": "source_checked",
+        "ta": "source_image_transcription_needs_qualified_review"
+      },
+      "source_pages": {
+        "bm": {
+          "printed": 56,
+          "pdf_1_based": 68
+        },
+        "en": {
+          "printed": 52,
+          "pdf_1_based": 64
+        },
+        "zh-Hans": {
+          "printed": 54,
+          "pdf_1_based": 66
+        },
+        "ta": {
+          "printed": 58,
+          "pdf_1_based": 70
+        }
+      },
+      "subtopics": [
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK7.1",
+          "standard_kandungan": "7.1",
+          "labels": {
+            "bm": "Koordinat pada sukuan pertama",
+            "en": "Coordinates in first quadrant",
+            "zh-Hans": "第一象限的坐标",
+            "ta": "முதல் கால் வட்டத்தில் அச்சுத் தூரம்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 56,
+              "pdf_1_based": 68
+            },
+            "en": {
+              "printed": 52,
+              "pdf_1_based": 64
+            },
+            "zh-Hans": {
+              "printed": 54,
+              "pdf_1_based": 66
+            },
+            "ta": {
+              "printed": 58,
+              "pdf_1_based": 70
+            }
+          },
+          "instructional_design_representations_terms_units": "First-quadrant grid and bar/ratio scale; ordered pair (x, y), mengufuk/horizontal, mencancang/vertical. Read axis scale; convert cm to km consistently. Required distances are horizontal/vertical components, not Pythagorean diagonal length.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP7.1.1",
+              "standard_pembelajaran": "7.1.1",
+              "outcome_paraphrase_en": "Use a supplied scale to find horizontal and vertical distances between two coordinate locations.",
+              "source_pages": {
+                "bm": {
+                  "printed": 56,
+                  "pdf_1_based": 68
+                },
+                "en": {
+                  "printed": 52,
+                  "pdf_1_based": 64
+                },
+                "zh-Hans": {
+                  "printed": 54,
+                  "pdf_1_based": 66
+                },
+                "ta": {
+                  "printed": 58,
+                  "pdf_1_based": 70
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK7.1"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK7.2",
+          "standard_kandungan": "7.2",
+          "labels": {
+            "bm": "Nisbah",
+            "en": "Ratio",
+            "zh-Hans": "比",
+            "ta": "விகிதம்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 56,
+              "pdf_1_based": 68
+            },
+            "en": {
+              "printed": 52,
+              "pdf_1_based": 64
+            },
+            "zh-Hans": {
+              "printed": 54,
+              "pdf_1_based": 66
+            },
+            "ta": {
+              "printed": 58,
+              "pdf_1_based": 70
+            }
+          },
+          "instructional_design_representations_terms_units": "Two-colour counters and ratio bars; nisbah/ratio; a:b with whole-number quantities. Divide both terms by the same common factor; preserve order and use compatible units.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP7.2.1",
+              "standard_pembelajaran": "7.2.1",
+              "outcome_paraphrase_en": "Express a ratio of two whole-number quantities in simplest form.",
+              "source_pages": {
+                "bm": {
+                  "printed": 56,
+                  "pdf_1_based": 68
+                },
+                "en": {
+                  "printed": 52,
+                  "pdf_1_based": 64
+                },
+                "zh-Hans": {
+                  "printed": 54,
+                  "pdf_1_based": 66
+                },
+                "ta": {
+                  "printed": 58,
+                  "pdf_1_based": 70
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK7.2"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK7.3",
+          "standard_kandungan": "7.3",
+          "labels": {
+            "bm": "Kadaran",
+            "en": "Proportion",
+            "zh-Hans": "比例",
+            "ta": "வீதம்"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 56,
+              "pdf_1_based": 68
+            },
+            "en": {
+              "printed": 52,
+              "pdf_1_based": 64
+            },
+            "zh-Hans": {
+              "printed": 54,
+              "pdf_1_based": 66
+            },
+            "ta": {
+              "printed": 58,
+              "pdf_1_based": 70
+            }
+          },
+          "instructional_design_representations_terms_units": "Ratio table, equal-part bar or unitary method; kadaran/proportion. Multiply both quantities by the same factor; distinguish part-to-part ratio from part-to-whole fraction.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP7.3.1",
+              "standard_pembelajaran": "7.3.1",
+              "outcome_paraphrase_en": "Find a proportionate quantity, or both quantities, from a given ratio.",
+              "source_pages": {
+                "bm": {
+                  "printed": 56,
+                  "pdf_1_based": 68
+                },
+                "en": {
+                  "printed": 52,
+                  "pdf_1_based": 64
+                },
+                "zh-Hans": {
+                  "printed": 54,
+                  "pdf_1_based": 66
+                },
+                "ta": {
+                  "printed": 58,
+                  "pdf_1_based": 70
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK7.3"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK7.4",
+          "standard_kandungan": "7.4",
+          "labels": {
+            "bm": "Penyelesaian masalah",
+            "en": "Problem solving",
+            "zh-Hans": "解决问题",
+            "ta": "பிரச்சினைக் கணக்கு"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 56,
+              "pdf_1_based": 68
+            },
+            "en": {
+              "printed": 52,
+              "pdf_1_based": 64
+            },
+            "zh-Hans": {
+              "printed": 54,
+              "pdf_1_based": 66
+            },
+            "ta": {
+              "printed": 58,
+              "pdf_1_based": 70
+            }
+          },
+          "instructional_design_representations_terms_units": "Labelled maps and ratio tables; identify whether one part, both parts or the total is given. State any whole-pack constraint explicitly and justify unused resources.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP7.4.1",
+              "standard_pembelajaran": "7.4.1",
+              "outcome_paraphrase_en": "Solve daily problems involving coordinates, ratio and proportion.",
+              "source_pages": {
+                "bm": {
+                  "printed": 56,
+                  "pdf_1_based": 68
+                },
+                "en": {
+                  "printed": 52,
+                  "pdf_1_based": 64
+                },
+                "zh-Hans": {
+                  "printed": 54,
+                  "pdf_1_based": 66
+                },
+                "ta": {
+                  "printed": 58,
+                  "pdf_1_based": 70
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK7.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MY-MATH-Y6-KSSR2017-T08",
+      "official_topic_code": "8.0",
+      "labels": {
+        "bm": "PENGURUSAN DATA DAN KEBOLEHJADIAN",
+        "en": "DATA HANDLING AND LIKELIHOOD",
+        "zh-Hans": "数据处理与可能性",
+        "ta": null
+      },
+      "label_status": {
+        "bm": "source_checked",
+        "en": "source_checked",
+        "zh-Hans": "source_checked",
+        "ta": "unverified"
+      },
+      "source_pages": {
+        "bm": {
+          "printed": 60,
+          "pdf_1_based": 72
+        },
+        "en": {
+          "printed": 56,
+          "pdf_1_based": 68
+        },
+        "zh-Hans": {
+          "printed": 58,
+          "pdf_1_based": 70
+        },
+        "ta": {
+          "printed": 62,
+          "pdf_1_based": 74
+        }
+      },
+      "subtopics": [
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK8.1",
+          "standard_kandungan": "8.1",
+          "labels": {
+            "bm": "Carta pai",
+            "en": "Pie chart",
+            "zh-Hans": "饼分图",
+            "ta": null
+          },
+          "tamil_label_status": "unverified",
+          "source_pages": {
+            "bm": {
+              "printed": 60,
+              "pdf_1_based": 72
+            },
+            "en": {
+              "printed": 56,
+              "pdf_1_based": 68
+            },
+            "zh-Hans": {
+              "printed": 58,
+              "pdf_1_based": 70
+            },
+            "ta": {
+              "printed": 62,
+              "pdf_1_based": 74
+            }
+          },
+          "instructional_design_representations_terms_units": "Circle with centre, straight radii and sectors; carta pai/pie chart; 45°, 90°, 180° correspond to 1/8, 1/4, 1/2 of the total. Provide compatible counts and ensure sectors sum to 360°; no 3-D distortion.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP8.1.1",
+              "standard_pembelajaran": "8.1.1",
+              "outcome_paraphrase_en": "Complete and interpret a pie chart from quantities and sector angles of 45°, 90° and 180°.",
+              "source_pages": {
+                "bm": {
+                  "printed": 60,
+                  "pdf_1_based": 72
+                },
+                "en": {
+                  "printed": 56,
+                  "pdf_1_based": 68
+                },
+                "zh-Hans": {
+                  "printed": 58,
+                  "pdf_1_based": 70
+                },
+                "ta": {
+                  "printed": 62,
+                  "pdf_1_based": 74
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK8.1"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK8.2",
+          "standard_kandungan": "8.2",
+          "labels": {
+            "bm": "Kebolehjadian",
+            "en": "Likelihood",
+            "zh-Hans": "可能性",
+            "ta": null
+          },
+          "tamil_label_status": "unverified",
+          "source_pages": {
+            "bm": {
+              "printed": 60,
+              "pdf_1_based": 72
+            },
+            "en": {
+              "printed": 56,
+              "pdf_1_based": 68
+            },
+            "zh-Hans": {
+              "printed": 58,
+              "pdf_1_based": 70
+            },
+            "ta": {
+              "printed": 62,
+              "pdf_1_based": 74
+            }
+          },
+          "instructional_design_representations_terms_units": "Transparent bag or equal-area spinner and a likelihood line; mustahil/impossible, kecil kemungkinan/less likely, sama kemungkinan/equally likely, besar kemungkinan/more likely, pasti/certain. Explain the event and sample space; distinguish impossible from unlikely.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP8.2.1",
+              "standard_pembelajaran": "8.2.1",
+              "outcome_paraphrase_en": "Decide whether an event can or cannot occur and give a reasonable explanation; see the English-wording caution below.",
+              "source_pages": {
+                "bm": {
+                  "printed": 60,
+                  "pdf_1_based": 72
+                },
+                "en": {
+                  "printed": 56,
+                  "pdf_1_based": 68
+                },
+                "zh-Hans": {
+                  "printed": 58,
+                  "pdf_1_based": 70
+                },
+                "ta": {
+                  "printed": 62,
+                  "pdf_1_based": 74
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK8.2"
+            },
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP8.2.2",
+              "standard_pembelajaran": "8.2.2",
+              "outcome_paraphrase_en": "Describe and justify an event as impossible, less likely, equally likely, more likely or certain.",
+              "source_pages": {
+                "bm": {
+                  "printed": 60,
+                  "pdf_1_based": 72
+                },
+                "en": {
+                  "printed": 56,
+                  "pdf_1_based": 68
+                },
+                "zh-Hans": {
+                  "printed": 58,
+                  "pdf_1_based": 70
+                },
+                "ta": {
+                  "printed": 62,
+                  "pdf_1_based": 74
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK8.2"
+            }
+          ]
+        },
+        {
+          "id": "MY-MATH-Y6-KSSR2017-SK8.3",
+          "standard_kandungan": "8.3",
+          "labels": {
+            "bm": "Penyelesaian masalah",
+            "en": "Problem solving",
+            "zh-Hans": "解决问题",
+            "ta": "பிரச்சினைக் கணக்கு"
+          },
+          "tamil_label_status": "source_image_transcription_needs_qualified_review",
+          "source_pages": {
+            "bm": {
+              "printed": 60,
+              "pdf_1_based": 72
+            },
+            "en": {
+              "printed": 56,
+              "pdf_1_based": 68
+            },
+            "zh-Hans": {
+              "printed": 58,
+              "pdf_1_based": 70
+            },
+            "ta": {
+              "printed": 62,
+              "pdf_1_based": 74
+            }
+          },
+          "instructional_design_representations_terms_units": "Data table plus pie chart or event model; include the total and category counts. Give reasons from evidence, not unsupported predictions.",
+          "skills": [
+            {
+              "id": "MY-MATH-Y6-KSSR2017-SP8.3.1",
+              "standard_pembelajaran": "8.3.1",
+              "outcome_paraphrase_en": "Solve daily problems involving data handling and likelihood.",
+              "source_pages": {
+                "bm": {
+                  "printed": 60,
+                  "pdf_1_based": 72
+                },
+                "en": {
+                  "printed": 56,
+                  "pdf_1_based": 68
+                },
+                "zh-Hans": {
+                  "printed": 58,
+                  "pdf_1_based": 70
+                },
+                "ta": {
+                  "printed": 62,
+                  "pdf_1_based": 74
+                }
+              },
+              "translation_status": {
+                "en": "authored_paraphrase_checked_against_BM_EN",
+                "bm": "not_a_separate_SP_title",
+                "zh-Hans": "outcome_paraphrase_not_translated",
+                "ta": "outcome_paraphrase_not_translated"
+              },
+              "representations_inherit_from": "MY-MATH-Y6-KSSR2017-SK8.3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

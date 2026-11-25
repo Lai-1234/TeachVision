@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 enum AppEnvironment {
   dev,
   prod;
@@ -14,6 +16,13 @@ enum AppEnvironment {
   String get backendUrl {
     const override = String.fromEnvironment('BACKEND_URL', defaultValue: '');
     if (override.isNotEmpty) return override;
+    if (kIsWeb && this == AppEnvironment.dev) {
+      return Uri(
+        scheme: Uri.base.scheme,
+        host: Uri.base.host,
+        port: 8001,
+      ).toString();
+    }
     return this == AppEnvironment.prod
         ? 'https://your-prod-backend.com'
         : 'http://10.0.2.2:8000';

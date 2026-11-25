@@ -1,0 +1,15 @@
+{
+  "readable": true,
+  "summary": "Murid menunjukkan kemungkinan kekeliruan dalam langkah-langkah pembahagian pecahan, khususnya dalam menterbalikkan pecahan kedua sebelum mendarab. Ini mungkin menunjukkan pemahaman yang tidak lengkap tentang peraturan pembahagian pecahan.",
+  "findings": [
+    {
+      "question": "Q1",
+      "page": 1,
+      "observed": "Murid menukar operasi bahagi kepada darab tetapi tidak menterbalikkan pecahan kedua (1/8 kekal 1/8). Ini membawa kepada jawapan akhir 3/32.",
+      "interpretation": "Murid mungkin keliru dengan langkah kedua dalam pembahagian pecahan, iaitu menterbalikkan pecahan kedua sebelum mendarab. Mereka mungkin hanya ingat untuk menukar operasi bahagi kepada darab.",
+      "alternative": "Murid mungkin tersilap salin soalan atau tergesa-gesa, menyebabkan mereka terlepas langkah menterbalikkan pecahan kedua. Atau, mereka mungkin menganggap bahawa hanya operasi yang perlu ditukar, bukan pecahan.",
+      "check": "Berikan soalan pembahagian pecahan yang serupa, contohnya 2/3 ÷ 1/4, dan minta murid menunjukkan setiap langkah kerja. Perhatikan sama ada mereka menterbalikkan pecahan kedua.",
+      "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1"
+    }
+  ]
+}

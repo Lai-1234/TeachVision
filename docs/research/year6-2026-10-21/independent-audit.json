@@ -1,0 +1,2256 @@
+{
+  "audit_date": "2026-10-22",
+  "timezone": "Asia/Kuala_Lumpur",
+  "scope": "Independent archive/JSON/source-code-and-page checks and arithmetic spot checks only; not app, AI, qualified-language or classroom validation.",
+  "received_file_hashes": {
+    "00-Read-me-and-findings.md": "ced864342c3578e359d4f6c484275dd91d15d7b054b98e951073c84abcca0bfd",
+    "01-Curriculum-map.md": "043f77ade71ca0f239df94df1cf4a3ff64ab433e26f3a003cb74f687675da940",
+    "02-Prototype-teaching-packs.md": "191463d129e711d20fb7f09fb59f3505105f085265ae66464d89e4c7853ae717",
+    "03-Workflow-analysis-and-reports.md": "3df4c184ba3e3e3960897b0a5449f3d137d5f2a1f1084a325cf9cc0583c3b47f",
+    "04-Sources-coverage-and-validation.md": "27c2082c2e12ddd5f5522074d2c3f23b82615847d3a5540744927a4461ddf054",
+    "05-Ten-problems-and-problem-statement.md": "dafe46cde3f86eeb57611fae3713a2707dd77737343a48a0fd002faf2a165e72",
+    "curriculum-map.json": "c7a23e714d8e38ca555e8209c2e54adb5e076cb3ee284477e061b9afda0b7172",
+    "validation-results.json": "60badfe9b852e1f993e4f5a79962dd7284ea0c80acf14727825228df9cea5e3e"
+  },
+  "checks_passed": 439,
+  "checks_total": 439,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "check": "Archive hash: 00-Read-me-and-findings.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "UTF-8 without replacement glyph: 00-Read-me-and-findings.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Archive hash: 01-Curriculum-map.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "UTF-8 without replacement glyph: 01-Curriculum-map.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Archive hash: 02-Prototype-teaching-packs.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "UTF-8 without replacement glyph: 02-Prototype-teaching-packs.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Archive hash: 03-Workflow-analysis-and-reports.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "UTF-8 without replacement glyph: 03-Workflow-analysis-and-reports.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Archive hash: 04-Sources-coverage-and-validation.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "UTF-8 without replacement glyph: 04-Sources-coverage-and-validation.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Archive hash: 05-Ten-problems-and-problem-statement.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "UTF-8 without replacement glyph: 05-Ten-problems-and-problem-statement.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Archive hash: curriculum-map.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "UTF-8 without replacement glyph: curriculum-map.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Archive hash: validation-results.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "UTF-8 without replacement glyph: validation-results.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Topic/SK/SP counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Declared counts match JSON data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "All 71 IDs unique",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP codes unique",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Markdown and JSON ID sets agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Exactly three missing Tamil labels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP1.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP1.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP1.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP1.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP1.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP1.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP1.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP1.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP1.1.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP1.1.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP1.1.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.1.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP1.1.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP1.1.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP1.1.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP1.1.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.1.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP1.1.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP1.1.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP1.1.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP1.1.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.1.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP1.1.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP1.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP1.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP1.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP1.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK1.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP1.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP1.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP1.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP1.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK1.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP1.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP1.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP1.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP1.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP2.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP2.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP2.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP2.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP2.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP2.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP2.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP2.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP2.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP2.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP2.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP2.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK2.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP2.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP2.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP2.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP2.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP2.3.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP2.3.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP2.3.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.3.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP2.3.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP2.3.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP2.3.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP2.3.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.3.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP2.3.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK2.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP2.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP2.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP2.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP2.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK2.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP2.5.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP2.5.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP2.5.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.5.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP2.5.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP3.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP3.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP3.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP3.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP3.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP3.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP3.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP3.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP3.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP3.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK3.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP3.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP3.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP3.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP3.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP3.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP3.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP3.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP3.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP3.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP3.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK3.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP3.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP3.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP3.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP3.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP3.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP4.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP4.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP4.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP4.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP4.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP4.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP4.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP4.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP4.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP4.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK4.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP4.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP4.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP4.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP4.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP4.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK5.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP5.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP5.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP5.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP5.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP5.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK6.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP6.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP6.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP6.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP6.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP6.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP6.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP6.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP6.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP6.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP6.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK6.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP6.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP6.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP6.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP6.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP6.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP6.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP6.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP6.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP6.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP6.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK6.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP6.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP6.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP6.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP6.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP6.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK7.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP7.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP7.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP7.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP7.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP7.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK7.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP7.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP7.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP7.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP7.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP7.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK7.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP7.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP7.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP7.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP7.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP7.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK7.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP7.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP7.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP7.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP7.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP7.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK8.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP8.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP8.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP8.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP8.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP8.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK8.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP8.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP8.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP8.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP8.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP8.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP8.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP8.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP8.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP8.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP8.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SK parent: MY-MATH-Y6-KSSR2017-SK8.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP parent and inheritance: MY-MATH-Y6-KSSR2017-SP8.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: bm/MY-MATH-Y6-KSSR2017-SP8.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: en/MY-MATH-Y6-KSSR2017-SP8.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: zh-Hans/MY-MATH-Y6-KSSR2017-SP8.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Printed/PDF page offset: ta/MY-MATH-Y6-KSSR2017-SP8.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Source SHA-256: bm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Source page count: bm",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Complete source-table SP code set: bm",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP1.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP1.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP1.1.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP1.1.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP1.1.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP1.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP1.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP1.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP2.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP2.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP2.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP2.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP2.3.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP2.3.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP2.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP2.5.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP3.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP3.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP3.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP3.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP3.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP4.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP4.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP4.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP5.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP6.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP6.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP6.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP6.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP6.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP7.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP7.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP7.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP7.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP8.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP8.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP8.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: bm/MY-MATH-Y6-KSSR2017-SP8.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Source SHA-256: en",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Source page count: en",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Complete source-table SP code set: en",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP1.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP1.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP1.1.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP1.1.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP1.1.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP1.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP1.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP1.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP2.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP2.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP2.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP2.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP2.3.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP2.3.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP2.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP2.5.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP3.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP3.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP3.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP3.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP3.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP4.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP4.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP4.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP5.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP6.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP6.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP6.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP6.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP6.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP7.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP7.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP7.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP7.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP8.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP8.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP8.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: en/MY-MATH-Y6-KSSR2017-SP8.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Source SHA-256: zh-Hans",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Source page count: zh-Hans",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Complete source-table SP code set: zh-Hans",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.1.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.1.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.1.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP1.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.3.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.3.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP2.5.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP3.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP3.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP3.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP3.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP3.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP4.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP4.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP4.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP5.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP6.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP6.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP6.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP6.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP6.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP7.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP7.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP7.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP7.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP8.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP8.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP8.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: zh-Hans/MY-MATH-Y6-KSSR2017-SP8.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Source SHA-256: ta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Source page count: ta",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Complete source-table SP code set: ta",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP1.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP1.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP1.1.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP1.1.4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP1.1.5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP1.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP1.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP1.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP2.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP2.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP2.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP2.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP2.3.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP2.3.3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP2.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP2.5.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP3.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP3.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP3.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP3.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP3.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP4.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP4.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP4.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP5.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP6.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP6.1.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP6.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP6.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP6.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP7.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP7.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP7.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP7.4.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP8.1.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP8.2.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP8.2.2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SP on declared source page: ta/MY-MATH-Y6-KSSR2017-SP8.3.1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Received validation record count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Received validation flags internally agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Pack arithmetic: F worked",
+      "passed": true,
+      "detail": "6"
+    },
+    {
+      "check": "Pack arithmetic: F1",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "check": "Pack arithmetic: F2",
+      "passed": true,
+      "detail": "6"
+    },
+    {
+      "check": "Pack arithmetic: F3",
+      "passed": true,
+      "detail": "6"
+    },
+    {
+      "check": "Pack arithmetic: F4",
+      "passed": true,
+      "detail": "5"
+    },
+    {
+      "check": "Pack arithmetic: F5",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "check": "Pack arithmetic: F-U1",
+      "passed": true,
+      "detail": "5"
+    },
+    {
+      "check": "Pack arithmetic: F-U2",
+      "passed": true,
+      "detail": "5"
+    },
+    {
+      "check": "Pack arithmetic: F-U3",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "check": "Pack arithmetic: C worked",
+      "passed": true,
+      "detail": "3"
+    },
+    {
+      "check": "Pack arithmetic: C reverse",
+      "passed": true,
+      "detail": "125"
+    },
+    {
+      "check": "Pack arithmetic: C1",
+      "passed": true,
+      "detail": "140"
+    },
+    {
+      "check": "Pack arithmetic: C2",
+      "passed": true,
+      "detail": "7/4"
+    },
+    {
+      "check": "Pack arithmetic: C3",
+      "passed": true,
+      "detail": "12/5"
+    },
+    {
+      "check": "Pack arithmetic: C4",
+      "passed": true,
+      "detail": "125"
+    },
+    {
+      "check": "Pack arithmetic: C5",
+      "passed": true,
+      "detail": "110"
+    },
+    {
+      "check": "Pack arithmetic: C6",
+      "passed": true,
+      "detail": "4"
+    },
+    {
+      "check": "Pack arithmetic: C-U1",
+      "passed": true,
+      "detail": "21/10"
+    },
+    {
+      "check": "Pack arithmetic: C-U2",
+      "passed": true,
+      "detail": "130"
+    },
+    {
+      "check": "Pack arithmetic: C-U3",
+      "passed": true,
+      "detail": "135"
+    },
+    {
+      "check": "Pack arithmetic: E worked red",
+      "passed": true,
+      "detail": "16"
+    },
+    {
+      "check": "Pack arithmetic: E worked blue",
+      "passed": true,
+      "detail": "24"
+    },
+    {
+      "check": "Pack arithmetic: E1",
+      "passed": true,
+      "detail": "3/5"
+    },
+    {
+      "check": "Pack arithmetic: E2 red",
+      "passed": true,
+      "detail": "24"
+    },
+    {
+      "check": "Pack arithmetic: E2 blue",
+      "passed": true,
+      "detail": "40"
+    },
+    {
+      "check": "Pack arithmetic: E3",
+      "passed": true,
+      "detail": "18"
+    },
+    {
+      "check": "Pack arithmetic: E-U2 red",
+      "passed": true,
+      "detail": "24"
+    },
+    {
+      "check": "Pack arithmetic: E-U2 blue",
+      "passed": true,
+      "detail": "18"
+    },
+    {
+      "check": "F5 MCQ unique key C",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "C6 MCQ unique key C",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "E4 MCQ unique key B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extension complete packs and leftovers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extension minimum additions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Extension follow-up packs/leftovers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Synthetic report mean/median",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Synthetic report bands",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "observations": [
+    {
+      "issue": "Source file modification after received validation timestamp",
+      "validation_timestamp": "2026-10-22T10:46:42+08:00",
+      "files": [
+        {
+          "name": "01-Curriculum-map.md",
+          "modified_at": "2026-10-22T11:00:04.432973+08:00"
+        }
+      ],
+      "action": "Regenerate a hash-bound validation record for the final bundle; do not assume modifications were substantive."
+    },
+    {
+      "issue": "Content collection gap",
+      "detail": "JSON holds a curriculum map; no structured error catalogue, teaching packs, question bank or follow-up dataset."
+    },
+    {
+      "issue": "Coverage gap",
+      "detail": "Three BM/English prototypes, Chinese/Tamil draft samples; not a complete four-language library."
+    },
+    {
+      "issue": "Semantic scope",
+      "detail": "Source code/page checks do not certify all outcome paraphrases, translations, curriculum currency or instructional effectiveness."
+    },
+    {
+      "issue": "Portability",
+      "detail": "Received Obsidian links and vault_path fields require the original vault or a project-side reference resolver."
+    }
+  ]
+}

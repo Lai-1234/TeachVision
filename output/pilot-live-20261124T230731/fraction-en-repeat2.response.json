@@ -1,0 +1,15 @@
+{
+  "readable": true,
+  "summary": "The pupil demonstrated an understanding of converting fraction division to multiplication but appears to have omitted the step of inverting the second fraction. This suggests a potential gap in recalling the complete rule for dividing fractions.",
+  "findings": [
+    {
+      "question": "Q1",
+      "page": 1,
+      "observed": "The pupil wrote 3/4 ÷ 1/8 = 3/4 × 1/8 = 3/32.",
+      "interpretation": "The pupil correctly identified that division of fractions involves multiplication, but did not invert the second fraction (1/8) before multiplying. This indicates a partial understanding of the 'invert and multiply' rule.",
+      "alternative": "It is possible the pupil confused the rule for dividing fractions with the rule for multiplying fractions, where one simply multiplies numerators and denominators directly, leading them to apply multiplication without inversion after changing the operation sign.",
+      "check": "Ask the pupil to divide 2/5 by 1/3 and explain each step, focusing on what happens to the second fraction.",
+      "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1"
+    }
+  ]
+}

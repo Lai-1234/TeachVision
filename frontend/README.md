@@ -1,17 +1,19 @@
-# Teachvision
+﻿# TeachVision frontend
 
-A new Flutter project.
+Flutter teacher workspace for Year 6 Mathematics assessments, AI-assisted marked-work review, analysis, class and study-group management, teaching materials and teacher-recorded TP.
 
-## Getting Started
+From this directory:
 
-This project is a starting point for a Flutter application.
+```powershell
+flutter pub get
+flutter run -d chrome --web-port 8080 --dart-define=APP_ENV=dev
+```
 
-A few resources to get you started if this is your first Flutter project:
+Open `http://localhost:8080/?preview=teaching` for the guest preview with fictional demo data. AI review requires the separately running FastAPI backend on port 8001. Workspace records and evidence are stored locally; signing in does not provide cross-device synchronisation.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```powershell
+flutter analyze
+flutter test
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+See the [project README](../README.md) for backend setup, configuration and prototype limitations, [workflow guide](TEACHING_PREVIEW.md), [demo data](DEMO_DATA.md), and [Safari testing instructions](SAFARI_TESTING.md).

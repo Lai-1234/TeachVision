@@ -1,0 +1,15 @@
+{
+  "readable": true,
+  "summary": "The pupil appears to have made an error in applying the rule for dividing fractions, specifically by not inverting the second fraction before multiplying. This resulted in an incorrect product.",
+  "findings": [
+    {
+      "question": "Q1: Calculate 3/4 divided by 1/8.",
+      "page": 1,
+      "observed": "The pupil wrote 3/4 ÷ 1/8 = 3/4 × 1/8 = 3/32.",
+      "interpretation": "The pupil multiplied by the second fraction (1/8) instead of multiplying by its reciprocal (8/1). This suggests a misunderstanding or misapplication of the 'multiply by the reciprocal' rule for fraction division.",
+      "alternative": "It is possible the pupil made a copying error, intending to write the reciprocal but mistakenly wrote the original fraction again, or they might have confused the division rule with multiplication.",
+      "check": "Ask the pupil to calculate 2/3 ÷ 1/6, explaining each step, to check their understanding of inverting the divisor.",
+      "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1"
+    }
+  ]
+}

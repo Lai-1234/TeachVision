@@ -1,0 +1,15 @@
+{
+  "readable": true,
+  "summary": "The pupil appears to have correctly identified the need to convert division of fractions to multiplication, but may have forgotten or overlooked the step of inverting the divisor.",
+  "findings": [
+    {
+      "question": "Q1",
+      "page": 1,
+      "observed": "The pupil wrote \"3/4 ÷ 1/8 = 3/4 × 1/8 = 3/32\".",
+      "interpretation": "The pupil correctly converted the division operation to multiplication but did not invert the second fraction (the divisor). This suggests a partial understanding of the method for dividing fractions, specifically missing the 'flip' step of 'keep, change, flip'.",
+      "alternative": "The pupil might have made a copying error, intending to write 3/4 × 8/1 but accidentally wrote 3/4 × 1/8, or they might have confused the rule for multiplying fractions with the rule for dividing them, applying only the multiplication step without the inversion.",
+      "check": "Ask the pupil to explain the steps for dividing fractions, specifically focusing on what happens to the second fraction. Provide a similar problem, e.g., \"Calculate 2/3 ÷ 1/5\".",
+      "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1"
+    }
+  ]
+}

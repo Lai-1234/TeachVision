@@ -1,0 +1,64 @@
+﻿{
+    "archived_on":  "2026-10-22",
+    "timezone":  "Asia/Kuala_Lumpur",
+    "original_vault":  "C:\\Users\\laisi\\obsidian\\FYP2",
+    "note":  "Eight user-supplied files copied without editing. Original Obsidian-relative links retain their original-vault context.",
+    "files":  [
+                  {
+                      "name":  "00-Read-me-and-findings.md",
+                      "source_path":  "C:\\Users\\laisi\\obsidian\\FYP2\\D_Output\\TeachVision_Year6_Research_2026-10-21\\00-Read-me-and-findings.md",
+                      "bytes":  10505,
+                      "sha256":  "ced864342c3578e359d4f6c484275dd91d15d7b054b98e951073c84abcca0bfd",
+                      "source_last_write_utc":  "2026-10-22T02:46:09.9893849Z"
+                  },
+                  {
+                      "name":  "01-Curriculum-map.md",
+                      "source_path":  "C:\\Users\\laisi\\obsidian\\FYP2\\D_Output\\TeachVision_Year6_Research_2026-10-21\\01-Curriculum-map.md",
+                      "bytes":  28929,
+                      "sha256":  "043f77ade71ca0f239df94df1cf4a3ff64ab433e26f3a003cb74f687675da940",
+                      "source_last_write_utc":  "2026-10-22T03:00:04.4329739Z"
+                  },
+                  {
+                      "name":  "02-Prototype-teaching-packs.md",
+                      "source_path":  "C:\\Users\\laisi\\obsidian\\FYP2\\D_Output\\TeachVision_Year6_Research_2026-10-21\\02-Prototype-teaching-packs.md",
+                      "bytes":  26163,
+                      "sha256":  "191463d129e711d20fb7f09fb59f3505105f085265ae66464d89e4c7853ae717",
+                      "source_last_write_utc":  "2026-10-21T15:50:58.0240876Z"
+                  },
+                  {
+                      "name":  "03-Workflow-analysis-and-reports.md",
+                      "source_path":  "C:\\Users\\laisi\\obsidian\\FYP2\\D_Output\\TeachVision_Year6_Research_2026-10-21\\03-Workflow-analysis-and-reports.md",
+                      "bytes":  17101,
+                      "sha256":  "3df4c184ba3e3e3960897b0a5449f3d137d5f2a1f1084a325cf9cc0583c3b47f",
+                      "source_last_write_utc":  "2026-10-21T15:46:40.7548740Z"
+                  },
+                  {
+                      "name":  "04-Sources-coverage-and-validation.md",
+                      "source_path":  "C:\\Users\\laisi\\obsidian\\FYP2\\D_Output\\TeachVision_Year6_Research_2026-10-21\\04-Sources-coverage-and-validation.md",
+                      "bytes":  19673,
+                      "sha256":  "27c2082c2e12ddd5f5522074d2c3f23b82615847d3a5540744927a4461ddf054",
+                      "source_last_write_utc":  "2026-10-22T02:46:11.6629166Z"
+                  },
+                  {
+                      "name":  "05-Ten-problems-and-problem-statement.md",
+                      "source_path":  "C:\\Users\\laisi\\obsidian\\FYP2\\D_Output\\TeachVision_Year6_Research_2026-10-21\\05-Ten-problems-and-problem-statement.md",
+                      "bytes":  7992,
+                      "sha256":  "dafe46cde3f86eeb57611fae3713a2707dd77737343a48a0fd002faf2a165e72",
+                      "source_last_write_utc":  "2026-10-21T15:53:36.3570985Z"
+                  },
+                  {
+                      "name":  "curriculum-map.json",
+                      "source_path":  "C:\\Users\\laisi\\obsidian\\FYP2\\D_Output\\TeachVision_Year6_Research_2026-10-21\\curriculum-map.json",
+                      "bytes":  81576,
+                      "sha256":  "c7a23e714d8e38ca555e8209c2e54adb5e076cb3ee284477e061b9afda0b7172",
+                      "source_last_write_utc":  "2026-10-21T15:55:20.0583396Z"
+                  },
+                  {
+                      "name":  "validation-results.json",
+                      "source_path":  "C:\\Users\\laisi\\obsidian\\FYP2\\D_Output\\TeachVision_Year6_Research_2026-10-21\\validation-results.json",
+                      "bytes":  33005,
+                      "sha256":  "60badfe9b852e1f993e4f5a79962dd7284ea0c80acf14727825228df9cea5e3e",
+                      "source_last_write_utc":  "2026-10-22T02:46:42.5006307Z"
+                  }
+              ]
+}

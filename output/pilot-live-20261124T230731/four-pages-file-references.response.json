@@ -1,0 +1,33 @@
+{
+  "readable": true,
+  "summary": "The pupil demonstrated some foundational understanding in fraction division, percentage calculations, and coordinate geometry. However, there appear to be specific areas where the application of rules or attention to detail may need reinforcement. These include inverting the divisor in fraction division, correctly converting percentages greater than 100% to decimals, and applying scale factors in coordinate distance problems.",
+  "findings": [
+    {
+      "question": "Q1: Calculate 3/4 divided by 1/8.",
+      "page": 1,
+      "observed": "Pupil wrote \"3/4 ÷ 1/8 = 3/4 × 1/8 = 3/32\".",
+      "interpretation": "The pupil correctly converted the division operation to multiplication but did not invert the second fraction (divisor). This suggests a misunderstanding of the 'keep, change, flip' rule for fraction division, specifically the 'flip' step.",
+      "alternative": "The pupil might have made a copying error, accidentally writing 1/8 instead of 8/1 after changing the operation, or might have confused the 'flip' step with simply multiplying the numerators and denominators directly after changing the sign.",
+      "check": "Calculate 2/3 divided by 1/5. Show your steps.",
+      "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1"
+    },
+    {
+      "question": "Q2: Find 150% of 1.8 kg.",
+      "page": 2,
+      "observed": "Pupil wrote \"150% = 0.15\" and then \"1.8 × 0.15 = 0.27 kg\".",
+      "interpretation": "The pupil incorrectly converted 150% to a decimal. They appear to have divided 150 by 1000 instead of 100, or misplaced the decimal point, treating 150% as 15%. This indicates a misunderstanding of percentage-to-decimal conversion, especially for percentages greater than 100%.",
+      "alternative": "The pupil might have made a transcription error when writing down the decimal conversion, or they might have confused the rule for converting percentages less than 100% (e.g., 15% = 0.15) with percentages greater than 100%.",
+      "check": "Convert 250% to a decimal. Convert 75% to a decimal.",
+      "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.1"
+    },
+    {
+      "question": "Q3: A(2,1), B(6,1), 1 grid unit = 50 m. Find the horizontal distance.",
+      "page": 3,
+      "observed": "Pupil wrote \"6 - 2 = 4\" and then \"Horizontal distance = 4 m\".",
+      "interpretation": "The pupil correctly calculated the number of grid units between the two points but failed to apply the given scale factor (1 grid unit = 50 m) to convert the grid units into actual distance. This suggests an oversight in reading the full problem or a lack of understanding of how to use a scale.",
+      "alternative": "The pupil might have forgotten to include the multiplication step with the scale factor, or they might have misinterpreted \"1 grid unit = 50 m\" as simply a label rather than a conversion factor to be applied.",
+      "check": "If two points are 3 grid units apart and 1 grid unit = 20 cm, what is the actual distance?",
+      "skillId": "MY-MATH-Y6-KSSR2017-SP7.1.1"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "created_malaysia": "20261124T230731",
+  "synthetic_only": true,
+  "live": true,
+  "fixture_render_seconds": 1.005,
+  "device": "Windows laptop / Python HTTP client / loopback service / existing network to provider",
+  "limits": [
+    "Not a browser or phone upload timing.",
+    "Synthetic expected errors are not teacher-labelled validation.",
+    "No latency target or percentile claims from this small sample."
+  ],
+  "runs": [
+    {
+      "case": "fraction-en-repeat1",
+      "language": "en",
+      "pupil_pages": 1,
+      "references": "text",
+      "payload_bytes": 36479,
+      "local_read_and_multipart_ms": 6.5,
+      "expected_visible_work": [
+        "fraction"
+      ],
+      "status": 200,
+      "backend_server_timing": "review_total;dur=11086.5",
+      "readable": true,
+      "finding_count": 1,
+      "mechanical_screen": {
+        "references_within_uploaded_pages": true,
+        "correct_only_has_no_error_findings": null,
+        "unreadable_has_no_findings": null
+      },
+      "client_round_trip_ms": 11091.1,
+      "backend_stage_ms": {
+        "validation_and_input": 1.1,
+        "provider": 11075.5,
+        "response_validation": 2.1,
+        "request_total": 11086.5
+      }
+    },
+    {
+      "case": "fraction-en-repeat2",
+      "language": "en",
+      "pupil_pages": 1,
+      "references": "text",
+      "payload_bytes": 36479,
+      "local_read_and_multipart_ms": 0.4,
+      "expected_visible_work": [
+        "fraction"
+      ],
+      "status": 200,
+      "backend_server_timing": "review_total;dur=8676.4",
+      "readable": true,
+      "finding_count": 1,
+      "mechanical_screen": {
+        "references_within_uploaded_pages": true,
+        "correct_only_has_no_error_findings": null,
+        "unreadable_has_no_findings": null
+      },
+      "client_round_trip_ms": 8680.7,
+      "backend_stage_ms": {
+        "validation_and_input": 0.3,
+        "provider": 8672.6,
+        "response_validation": 0.2,
+        "request_total": 8676.4
+      }
+    },
+    {
+      "case": "fraction-en-repeat3",
+      "language": "en",
+      "pupil_pages": 1,
+      "references": "text",
+      "payload_bytes": 36479,
+      "local_read_and_multipart_ms": 0.5,
+      "expected_visible_work": [
+        "fraction"
+      ],
+      "status": 200,
+      "backend_server_timing": "review_total;dur=8257.1",
+      "readable": true,
+      "finding_count": 1,
+      "mechanical_screen": {
+        "references_within_uploaded_pages": true,
+        "correct_only_has_no_error_findings": null,
+        "unreadable_has_no_findings": null
+      },
+      "client_round_trip_ms": 8262.0,
+      "backend_stage_ms": {
+        "validation_and_input": 0.4,
+        "provider": 8252.0,
+        "response_validation": 0.1,
+        "request_total": 8257.1
+      }
+    },
+    {
+      "case": "fraction-ms",
+      "language": "ms",
+      "pupil_pages": 1,
+      "references": "text",
+      "payload_bytes": 34395,
+      "local_read_and_multipart_ms": 8.5,
+      "expected_visible_work": [
+        "fraction"
+      ],
+      "status": 200,
+      "backend_server_timing": "review_total;dur=7722.5",
+      "readable": true,
+      "finding_count": 1,
+      "mechanical_screen": {
+        "references_within_uploaded_pages": true,
+        "correct_only_has_no_error_findings": null,
+        "unreadable_has_no_findings": null
+      },
+      "client_round_trip_ms": 7726.1,
+      "backend_stage_ms": {
+        "validation_and_input": 0.1,
+        "request_total": 7722.5,
+        "provider": 7719.8,
+        "response_validation": 0.1
+      }
+    },
+    {
+      "case": "correct-en",
+      "language": "en",
+      "pupil_pages": 1,
+      "references": "text",
+      "payload_bytes": 36256,
+      "local_read_and_multipart_ms": 8.4,
+      "expected_visible_work": [
+        "correct"
+      ],
+      "status": 200,
+      "backend_server_timing": "review_total;dur=3842.7",
+      "readable": true,
+      "finding_count": 0,
+      "mechanical_screen": {
+        "references_within_uploaded_pages": true,
+        "correct_only_has_no_error_findings": true,
+        "unreadable_has_no_findings": null
+      },
+      "client_round_trip_ms": 3846.8,
+      "backend_stage_ms": {
+        "validation_and_input": 0.3,
+        "provider": 3838.9,
+        "response_validation": 0.0,
+        "request_total": 3842.7
+      }
+    },
+    {
+      "case": "unreadable-en",
+      "language": "en",
+      "pupil_pages": 1,
+      "references": "text",
+      "payload_bytes": 42554,
+      "local_read_and_multipart_ms": 7.1,
+      "expected_visible_work": [
+        "unreadable"
+      ],
+      "status": 200,
+      "backend_server_timing": "review_total;dur=6010.6",
+      "readable": false,
+      "finding_count": 0,
+      "mechanical_screen": {
+        "references_within_uploaded_pages": true,
+        "correct_only_has_no_error_findings": null,
+        "unreadable_has_no_findings": true
+      },
+      "client_round_trip_ms": 6013.9,
+      "backend_stage_ms": {
+        "validation_and_input": 0.3,
+        "provider": 6007.5,
+        "response_validation": 0.1,
+        "request_total": 6010.6
+      }
+    },
+    {
+      "case": "four-pages-file-references",
+      "language": "en",
+      "pupil_pages": 4,
+      "references": "pdf",
+      "payload_bytes": 261636,
+      "local_read_and_multipart_ms": 28.7,
+      "expected_visible_work": [
+        "fraction",
+        "percentage",
+        "coordinates",
+        "correct"
+      ],
+      "status": 200,
+      "backend_server_timing": "review_total;dur=18228.7",
+      "readable": true,
+      "finding_count": 3,
+      "mechanical_screen": {
+        "references_within_uploaded_pages": true,
+        "correct_only_has_no_error_findings": null,
+        "unreadable_has_no_findings": null
+      },
+      "client_round_trip_ms": 18253.7,
+      "backend_stage_ms": {
+        "validation_and_input": 0.3,
+        "provider": 18223.8,
+        "response_validation": 0.1,
+        "request_total": 18228.7
+      }
+    },
+    {
+      "case": "eight-pages-file-references",
+      "language": "en",
+      "pupil_pages": 8,
+      "references": "pdf",
+      "payload_bytes": 406537,
+      "local_read_and_multipart_ms": 2.7,
+      "expected_visible_work": [
+        "fraction",
+        "percentage",
+        "coordinates",
+        "correct",
+        "fraction",
+        "percentage",
+        "coordinates",
+        "correct"
+      ],
+      "status": 200,
+      "backend_server_timing": "review_total;dur=17643.6",
+      "readable": true,
+      "finding_count": 3,
+      "mechanical_screen": {
+        "references_within_uploaded_pages": true,
+        "correct_only_has_no_error_findings": null,
+        "unreadable_has_no_findings": null
+      },
+      "client_round_trip_ms": 17660.5,
+      "backend_stage_ms": {
+        "validation_and_input": 0.6,
+        "provider": 17637.7,
+        "response_validation": 0.1,
+        "request_total": 17643.6
+      }
+    }
+  ],
+  "service_configuration": {
+    "status": "Teachvision Backend is running",
+    "environment": "dev",
+    "model": "gemini-2.5-flash"
+  },
+  "repeated_one_page_en_ms": {
+    "n": 3,
+    "median": 8680.7,
+    "min": 8262.0,
+    "max": 11091.1
+  }
+}
