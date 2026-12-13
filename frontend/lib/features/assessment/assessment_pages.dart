@@ -18,6 +18,8 @@ import 'review_coordinator.dart';
 import '../teaching/workflow_help.dart';
 import 'assessment_setup.dart';
 import 'assessment_models.dart';
+import 'assessment_marking_page.dart';
+import 'combined_review_card.dart';
 import 'curriculum_catalog.dart';
 import 'evidence_repository.dart';
 import 'marks_import.dart';
@@ -58,12 +60,15 @@ Future<void> shareAssessmentReport(
 }
 
 Future<void> startAssessment(BuildContext context, TeachingStore store) async {
-  if (store.classes.isEmpty) {
+  if (!store.classes.any((c) => store.visibleClass(c.id))) {
     await Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => ClassRosterForm(store: store)),
     );
-    if (!context.mounted || store.classes.isEmpty) return;
+    if (!context.mounted ||
+        !store.classes.any((c) => store.visibleClass(c.id))) {
+      return;
+    }
   }
   if (context.mounted) assessmentPush(context, NewAssessmentPage(store: store));
 }
@@ -209,19 +214,31 @@ class AssessmentDetailPage extends StatelessWidget {
         appBar: AppBar(title: Text(a.name)),
         body: TeachingPageBody(
           title: a.name,
-          subtitle: '${store.classById(a.classId)?.name ?? ''} · /${a.maximum}',
+          subtitle:
+              '${store.classById(a.classId)?.name ?? ''}${a.studyGroupName == null ? '' : ' · ${a.studyGroupName}'} · ${a.pupils.length} ${_t(store, 'pupils', 'murid')} · /${a.maximum}',
           children: [
+            if (a.skillIds.isEmpty)
+              OutlinedButton.icon(
+                onPressed: () => assessmentPush(
+                  context,
+                  MissingAssessmentScopePage(store: store, examId: a.id),
+                ),
+                icon: const Icon(Icons.topic_outlined),
+                label: Text(
+                  _t(
+                    store,
+                    'Set assessment topic/skills once',
+                    'Tetapkan topik/kemahiran sekali',
+                  ),
+                ),
+              ),
             FilledButton.icon(
               key: const Key('edit-marks'),
-              onPressed: () => assessmentPush(
-                context,
-                ResultsMethodPage(store: store, id: id),
-              ),
-              icon: const Icon(Icons.edit_note),
-              label: Text(
-                _t(store, 'Enter / edit results', 'Masukkan / ubah keputusan'),
-              ),
+              onPressed:a.pupils.isEmpty ? null : ()=>assessmentPush(context,AssessmentMarkingPage(store:store,examId:a.id,pupilId:(a.pupils.where((p)=>a.result(p.id).marking['state']!='confirmed' && a.result(p.id).status!=ResultStatus.absent).firstOrNull ?? a.pupils.first).id)),
+              icon:const Icon(Icons.rate_review_outlined),
+              label:Text(_t(store,'Mark pupil work','Tanda kerja murid')),
             ),
+            TextButton(key:const Key('bulk-marks'),onPressed:()=>assessmentPush(context,ResultsMethodPage(store:store,id:id)),child:Text(_t(store,'Import or enter class marks','Import atau masukkan markah kelas'))),
             Text(
               '${_t(store, 'Created', 'Dicipta')}: ${teachingDateTime(a.createdAt)}',
             ),
@@ -298,10 +315,7 @@ class AssessmentDetailPage extends StatelessWidget {
               key: const Key('assessment-next-action'),
               onPressed: () {
                 if (a.scoredCount == 0) {
-                  assessmentPush(
-                    context,
-                    ResultsMethodPage(store: store, id: id),
-                  );
+                  if(a.pupils.isNotEmpty) assessmentPush(context,AssessmentMarkingPage(store:store,examId:a.id,pupilId:a.pupils.first.id));
                 } else {
                   final next = a.pupils
                       .where(
@@ -315,7 +329,7 @@ class AssessmentDetailPage extends StatelessWidget {
                     context,
                     next == null
                         ? AssessmentAnalysisPage(store: store, initialId: id)
-                        : PupilReviewPage(
+                        : AssessmentMarkingPage(
                             store: store,
                             examId: id,
                             pupilId: next.id,
@@ -328,8 +342,8 @@ class AssessmentDetailPage extends StatelessWidget {
                 a.scoredCount == 0
                     ? _t(
                         store,
-                        'Next: record marks',
-                        'Seterusnya: rekod markah',
+                        'Next: mark pupil work',
+                        'Seterusnya: tanda kerja murid',
                       )
                     : a.reviewedRequired < a.requiredReviews.length
                     ? _t(
@@ -360,7 +374,11 @@ class AssessmentDetailPage extends StatelessWidget {
                 ),
                 onTap: () => assessmentPush(
                   context,
-                  PupilReviewPage(store: store, examId: id, pupilId: p.id),
+                  AssessmentMarkingPage(
+                    store: store,
+                    examId: id,
+                    pupilId: p.id,
+                  ),
                 ),
               ),
           ],
@@ -1089,6 +1107,7 @@ class _PupilReviewPageState extends State<PupilReviewPage> {
                   store: s,
                   classId: a.classId,
                   pupilId: p.id,
+                  examId: a.id,
                   initialSkillIds: a.skillIds.isNotEmpty
                       ? a.skillIds
                       : r.needs.map((n) => n.skillId).toList(),
@@ -1616,7 +1635,9 @@ class AssessmentAnalysisPage extends StatefulWidget {
     required this.store,
     this.initialId,
     this.pupilIds,
+    this.focusPupilId,
   });
+  final String? focusPupilId;
   final TeachingStore store;
   final String? initialId;
   final Set<String>? pupilIds;
@@ -1651,7 +1672,7 @@ class _AssessmentAnalysisPageState extends State<AssessmentAnalysisPage> {
       final eligible = s.assessments
           .where(
             (a) =>
-                a.canAnalyse &&
+                a.setupComplete &&
                 (widget.pupilIds == null ||
                     a.pupils.any((p) => widget.pupilIds!.contains(p.id))),
           )
@@ -1716,6 +1737,54 @@ class _AssessmentAnalysisPageState extends State<AssessmentAnalysisPage> {
                 ),
               ),
             if (a != null) ...[
+              for (final pupil in a.pupils.where(
+                (p) => a.result(p.id).marking.isNotEmpty,
+              ))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: CombinedReviewCard(
+                    store: s,
+                    examId: a.id,
+                    pupilId: pupil.id,
+                    expanded: pupil.id == widget.focusPupilId,
+                  ),
+                ),
+              ExpansionTile(
+                key: ValueKey('misconception-book-${a.id}'),
+                title: Text(_t(s, 'Misconception book', 'Buku miskonsepsi')),
+                children: [
+                  for (final pupil in a.pupils.where(
+                    (p) => a.result(p.id).needs.isNotEmpty,
+                  ))
+                    ListTile(
+                      title: Text(pupil.name),
+                      subtitle: Text(
+                        a
+                            .result(pupil.id)
+                            .needs
+                            .map((n) => '${n.note}\n${n.evidence}')
+                            .join('\n\n'),
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => assessmentPush(
+                        context,
+                        AssessmentMarkingPage(
+                          store: s,
+                          examId: a.id,
+                          pupilId: pupil.id,
+                        ),
+                      ),
+                    ),
+                  if (a.pupils.every((p) => a.result(p.id).needs.isEmpty))
+                    Text(
+                      _t(
+                        s,
+                        'No teacher-confirmed entries yet.',
+                        'Belum ada catatan disahkan guru.',
+                      ),
+                    ),
+                ],
+              ),
               DropdownButtonFormField<String>(
                 initialValue: a.id,
                 isExpanded: true,
@@ -1743,8 +1812,8 @@ class _AssessmentAnalysisPageState extends State<AssessmentAnalysisPage> {
                     Text(
                       _t(
                         s,
-                        'Unscanned pupils have unknown scan-derived needs. Do not generalise selected findings to the whole class.',
-                        'Keperluan berdasarkan imbasan belum diketahui bagi murid yang belum diimbas. Dapatan terpilih tidak mewakili seluruh kelas.',
+                        'Some work still needs checking. Results may be incomplete.',
+                        'Sebahagian kerja masih perlu disemak. Keputusan mungkin tidak lengkap.',
                       ),
                       style: const TextStyle(color: AppColors.muted),
                     ),
@@ -1783,11 +1852,10 @@ class _AssessmentAnalysisPageState extends State<AssessmentAnalysisPage> {
                                   ),
                                   onTap: () => assessmentPush(
                                     context,
-                                    PupilReviewPage(
+                                    AssessmentMarkingPage(
                                       store: s,
                                       examId: a.id,
                                       pupilId: p.id,
-                                      analysisMode: true,
                                     ),
                                   ),
                                 ),
@@ -1916,11 +1984,10 @@ class _AssessmentAnalysisPageState extends State<AssessmentAnalysisPage> {
                     snapshot: visual!,
                     openPupil: (id) => assessmentPush(
                       context,
-                      PupilReviewPage(
+                      AssessmentMarkingPage(
                         store: s,
                         examId: a.id,
                         pupilId: id,
-                        analysisMode: true,
                       ),
                     ),
                     openTeaching: (id) => assessmentPush(
@@ -2304,4 +2371,76 @@ class _SchoolSettingsPageState extends State<SchoolSettingsPage> {
       ),
     );
   }
+}
+
+class MissingAssessmentScopePage extends StatefulWidget {
+  const MissingAssessmentScopePage({
+    super.key,
+    required this.store,
+    required this.examId,
+  });
+  final TeachingStore store;
+  final String examId;
+  @override
+  State<MissingAssessmentScopePage> createState() =>
+      _MissingAssessmentScopePageState();
+}
+
+class _MissingAssessmentScopePageState
+    extends State<MissingAssessmentScopePage> {
+  List<String> _skills = [];
+  bool _busy = false;
+  String? _error;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: Text(
+        widget.store.text(
+          'Assessment topic and skills',
+          'Topik dan kemahiran pentaksiran',
+        ),
+      ),
+    ),
+    body: ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(
+          widget.store.text(
+            'This older assessment has no saved skills. Set them once; pupil marking will reuse them.',
+            'Pentaksiran lama ini tiada kemahiran tersimpan. Tetapkan sekali untuk semua murid.',
+          ),
+        ),
+        TpCurriculumPicker(
+          language: widget.store.settings.language,
+          selected: _skills,
+          onChanged: (v) => setState(() => _skills = v),
+        ),
+        if (_error != null) Text(_error!),
+        FilledButton(
+          onPressed: _busy || _skills.isEmpty
+              ? null
+              : () async {
+                  setState(() => _busy = true);
+                  final ok = await widget.store.setMissingAssessmentSkills(
+                    widget.examId,
+                    _skills,
+                  );
+                  if (!context.mounted) return;
+                  if (ok) {
+                    Navigator.pop(context);
+                  } else {
+                    setState(() => _error = widget.store.saveError);
+                  }
+                  setState(() => _busy = false);
+                },
+          child: Text(
+            widget.store.text(
+              'Save assessment skills',
+              'Simpan kemahiran pentaksiran',
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }

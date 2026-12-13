@@ -1,4 +1,4 @@
-enum TpScope { topic, overall }
+enum TpScope { topic, skillGroup, overall }
 
 enum TpEvidenceKind { written, observation, oral, followUp, project }
 
@@ -53,6 +53,7 @@ class TpJudgement {
     this.topicCode,
     this.previousId,
     this.referenceVersion = '',
+    this.assessmentId,
     List<String> skillIds = const [],
     List<TpEvidence> evidence = const [],
   }) : skillIds = List.unmodifiable(skillIds.toSet().toList()..sort()),
@@ -60,7 +61,9 @@ class TpJudgement {
     if (level != null && (level! < 1 || level! > 6)) {
       throw const FormatException('TP must be 1–6 or not yet determined.');
     }
-    if ((scope == TpScope.topic && topicCode == null) ||
+    if ((scope == TpScope.skillGroup &&
+            (assessmentId == null || skillIds.isEmpty)) ||
+        (scope == TpScope.topic && topicCode == null) ||
         (scope == TpScope.overall &&
             (topicCode != null || skillIds.isNotEmpty))) {
       throw const FormatException('Invalid TP scope.');
@@ -68,14 +71,16 @@ class TpJudgement {
   }
   final String id, classId, pupilId, pupilName, descriptor, curriculumReference;
   final String reason, teacherId, teacherName, referenceVersion;
-  final String? topicCode, previousId;
+  final String? topicCode, previousId, assessmentId;
   final TpScope scope;
   final int? level; // null means explicitly not yet determined, never TP0.
   final List<String> skillIds;
   final List<TpEvidence> evidence;
   final DateTime at;
   final bool learningReviewed;
-  String get scopeKey => scope == TpScope.overall
+  String get scopeKey => scope == TpScope.skillGroup
+      ? 'assessment:$assessmentId:${skillIds.join(',')}'
+      : scope == TpScope.overall
       ? 'overall'
       : 'topic:$topicCode:${skillIds.join(',')}';
   Map<String, dynamic> toJson() => {
@@ -84,6 +89,7 @@ class TpJudgement {
     'pupilId': pupilId,
     'pupilName': pupilName,
     'scope': scope.name,
+    'assessmentId': assessmentId,
     'topicCode': topicCode,
     'skillIds': skillIds,
     'level': level,
@@ -104,6 +110,7 @@ class TpJudgement {
     pupilId: j['pupilId'] as String,
     pupilName: j['pupilName'] as String,
     scope: TpScope.values.byName(j['scope'] as String),
+    assessmentId: j['assessmentId'] as String?,
     topicCode: j['topicCode'] as String?,
     level: j['level'] as int?,
     skillIds: List<String>.from(j['skillIds'] as List? ?? []),

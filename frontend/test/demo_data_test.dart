@@ -417,16 +417,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(
-        find.text(
-          language == 'ms' ? 'Data demo disertakan' : 'Demo data included',
-        ),
-        findsOneWidget,
+        find.text(language == 'ms' ? 'Contoh demo' : 'Demo examples'),
+        findsNothing,
       );
       await capture('assessments');
       await tap(
         find.byKey(const Key('home-section-assessments')),
       ); // collapse, reveal tasks
-      await tap(find.byKey(const Key('home-section-plans')));
+      await tap(find.byKey(const Key('home-section-attention')));
       await capture('tasks');
       await tap(find.text(language == 'ms' ? 'Analisis' : 'Analysis').last);
       await openPilotDetails(tester, 'analysis-score-details');
@@ -450,12 +448,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       await capture('group-heatmap');
-      final nav = find.byType(NavigationBar);
-      await tap(
-        find
-            .descendant(of: nav, matching: find.byIcon(Icons.groups_outlined))
-            .last,
-      );
+      await tap(find.byKey(const Key('nav-group-class')));
       expect(find.text(store.classes.first.name), findsWidgets);
       await capture('classes');
       await tap(

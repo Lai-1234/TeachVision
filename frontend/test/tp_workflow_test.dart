@@ -1,3 +1,5 @@
+import 'package:teachvision/features/assessment/assessment_marking_page.dart';
+import 'unified_marking_test.dart' show guide;
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -120,7 +122,7 @@ void main() {
   });
 
   test(
-    'topic TP, overall TP and skill-group scopes remain separate; no change to marks or scan queue',
+    'topic histories remain separate and new overall TP is rejected without changing marks',
     () async {
       final memory = MemoryTeachingStorage(),
           store = await teachingFixture(memory);
@@ -128,24 +130,24 @@ void main() {
       final before = jsonEncode(store.assessment('exam').toJson());
       expect(store.tpJudgements, isEmpty);
       await record(store, level: 4);
-      await record(store, level: 2, scope: TpScope.overall);
+      await expectLater(
+        record(store, level: 2, scope: TpScope.overall),
+        throwsArgumentError,
+      );
       await record(store, level: 3, skills: []);
-      expect(store.latestTp('class', 'b'), hasLength(3));
+      expect(store.latestTp('class', 'b'), hasLength(2));
       expect(store.latestTp('class', 'a'), isEmpty);
       expect(store.latestTp('another-class', 'b'), isEmpty);
       expect(
-        store
-            .latestTp('class', 'b')
-            .singleWhere((j) => j.scope == TpScope.overall)
-            .level,
-        2,
+        store.latestTp('class', 'b').any((j) => j.scope == TpScope.overall),
+        isFalse,
       );
       expect(jsonEncode(store.assessment('exam').toJson()), before);
       expect(store.assessment('exam').band('b'), ScoreBand.priority);
       expect(store.assessment('exam').requiredReviews.single.pupilId, 'b');
       final fresh = memory.create();
       await fresh.load();
-      expect(fresh.latestTp('class', 'b'), hasLength(3));
+      expect(fresh.latestTp('class', 'b'), hasLength(2));
       expect(fresh.assessment('exam').skillIds, [skill]);
       expect(fresh.assessment('exam').result('b').marks, '35');
     },
@@ -334,8 +336,24 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      final curriculum = find.byKey(const Key('assessment-curriculum'));
+      await tester.scrollUntilVisible(
+        curriculum,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(curriculum);
+      await tester.pumpAndSettle();
+      await tester.tap(curriculum);
+      await tester.pumpAndSettle();
       final topic = find.byKey(const ValueKey('tp-curriculum-2'));
+      await tester.scrollUntilVisible(
+        topic,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.ensureVisible(topic);
+      await tester.pumpAndSettle();
       await tester.tap(topic);
       await tester.pumpAndSettle();
       final selection = find.byKey(const ValueKey('tp-skill-2.1.1'));
@@ -364,93 +382,13 @@ void main() {
   );
 
   testWidgets(
-    'teacher explicitly records TP with oral evidence and can retrieve history',
+    'teacher can retrieve earlier topic evidence and open the combined marking page',
     (tester) async {
-      tester.view.physicalSize = const Size(1100, 900);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final memory = MemoryTeachingStorage(),
-          store = await teachingFixture(memory);
-      store.currentTeacherName = 'Teacher A';
+      final store = await teachingFixture(MemoryTeachingStorage());
       await assessment(store);
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: TeachVisionTheme.light,
-          home: TpPupilPage(store: store, classId: 'class', pupilId: 'b'),
-        ),
+      await store.putAssessment(
+        store.assessment('exam').copyWith(guidance: guide),
       );
-      await tester.tap(find.byKey(const Key('record-tp')));
-      await tester.pumpAndSettle();
-      expect(store.tpJudgements, isEmpty);
-      // A percentage is never preselected as a TP.
-      expect(find.text('Not yet determined'), findsOneWidget);
-      final topic = find.byKey(const Key('tp-topic'));
-      await tester.ensureVisible(topic);
-      await tester.tap(topic);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(tpTopic('2')!.label('en')).last);
-      await tester.pumpAndSettle();
-      final level = find.byType(DropdownButtonFormField<int>);
-      await tester.ensureVisible(level);
-      await tester.tap(level);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('TP3').last);
-      await tester.pumpAndSettle();
-      final kind = find.byKey(const Key('tp-evidence-kind'));
-      await tester.ensureVisible(kind);
-      await tester.tap(kind);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Oral response').last);
-      await tester.pumpAndSettle();
-      final note = find.byKey(const Key('tp-observation'));
-      await tester.ensureVisible(note);
-      await tester.enterText(
-        note,
-        'Ben explained the fraction division using a diagram in an oral check.',
-      );
-      final add = find.byKey(const Key('tp-add-evidence'));
-      await tester.ensureVisible(add);
-      await tester.tap(add);
-      await tester.pumpAndSettle();
-      final reason = find.byKey(const Key('tp-reason'));
-      await tester.ensureVisible(reason);
-      await tester.enterText(
-        reason,
-        'The observed explanation and worked task support the descriptor.',
-      );
-      final reviewed = find.byKey(const Key('tp-reviewed'));
-      await tester.ensureVisible(reviewed);
-      await tester.tap(reviewed);
-      await tester.pumpAndSettle();
-      final save = find.byKey(const Key('save-tp'));
-      await tester.ensureVisible(save);
-      await tester.tap(save);
-      await tester.pumpAndSettle();
-      expect(find.text('Save teacher TP judgement?'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('dialog-confirm')));
-      await tester.pumpAndSettle();
-      expect(store.tpJudgements.single.level, 3);
-      expect(
-        store.tpJudgements.single.evidence.single.kind,
-        TpEvidenceKind.oral,
-      );
-      expect(store.assessment('exam').result('b').marks, '35');
-      expect(find.text('TP3'), findsOneWidget);
-      await tester.ensureVisible(find.byKey(const Key('tp-history')));
-      await tester.tap(find.byKey(const Key('tp-history')));
-      await tester.pumpAndSettle();
-      expect(find.text('TP3'), findsNWidgets(2));
-      expect(tester.takeException(), isNull);
-    },
-  );
-
-  testWidgets(
-    'overall judgement needs its own criteria; teacher can leave it undetermined without replacing topic TP',
-    (tester) async {
-      final memory = MemoryTeachingStorage(),
-          store = await teachingFixture(memory);
-      store.currentTeacherName = 'Teacher A';
       await record(store, level: 3);
       await tester.pumpWidget(
         MaterialApp(
@@ -458,149 +396,108 @@ void main() {
           home: TpPupilPage(store: store, classId: 'class', pupilId: 'b'),
         ),
       );
+      await tester.pumpAndSettle();
+      expect(find.text('TP3'), findsOneWidget);
       await tester.tap(find.byKey(const Key('record-tp')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('tp-scope')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Overall mathematics').last);
-      await tester.pumpAndSettle();
+      expect(find.byType(AssessmentMarkingPage), findsOneWidget);
       expect(find.byKey(const Key('tp-topic')), findsNothing);
-      final level = find.byType(DropdownButtonFormField<int>);
-      await tester.ensureVisible(level);
-      await tester.tap(level);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('TP2').last);
-      await tester.pumpAndSettle();
       expect(
-        tester
-            .widget<TextField>(find.byKey(const Key('tp-descriptor')))
-            .controller!
-            .text,
-        isEmpty,
+        store.tpJudgements.single.evidence.single.kind,
+        TpEvidenceKind.oral,
       );
-      final reason = find.byKey(const Key('tp-reason'));
-      await tester.scrollUntilVisible(
-        reason,
-        250,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.enterText(
-        reason,
-        'Need evidence of mathematical processes, attitudes and values over time.',
-      );
-      final save = find.byKey(const Key('save-tp'));
-      await tester.scrollUntilVisible(
-        save,
-        250,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(save);
-      await tester.pumpAndSettle();
-      expect(store.tpJudgements, hasLength(1));
-      expect(find.text('Save teacher TP judgement?'), findsNothing);
-      await tester.scrollUntilVisible(
-        level,
-        -250,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(level);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Not yet determined').last);
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        save,
-        250,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(save);
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('dialog-confirm')));
-      await tester.pumpAndSettle();
-      expect(store.latestTp('class', 'b'), hasLength(2));
-      expect(store.tpJudgements.first.scope, TpScope.overall);
-      expect(store.tpJudgements.first.level, isNull);
-      expect(store.tpJudgements.first.evidence, isEmpty);
-      expect(store.tpJudgements.last.level, 3);
+      expect(store.assessment('exam').result('b').marks, '35');
     },
   );
-
+  testWidgets(
+    'overall scope and manual reference/evidence forms are absent from assessment marking',
+    (tester) async {
+      final store = await teachingFixture(MemoryTeachingStorage());
+      await assessment(store);
+      await store.putAssessment(
+        store.assessment('exam').copyWith(guidance: guide),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: TeachVisionTheme.light,
+          home: TpReviewPage(
+            store: store,
+            classId: 'class',
+            pupilId: 'b',
+            examId: 'exam',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Overall mathematics'), findsNothing);
+      expect(find.byKey(const Key('tp-scope')), findsNothing);
+      expect(find.byKey(const Key('tp-reference')), findsNothing);
+      expect(find.byKey(const Key('tp-add-evidence')), findsNothing);
+      expect(find.byKey(const Key('marking-notes')), findsOneWidget);
+      expect(store.tpJudgements, isEmpty);
+    },
+  );
   for (final language in ['en', 'ms']) {
     testWidgets(
-      'TP form and history fit $language at phone width and preserve unset state',
+      'combined TP form and preserved history fit $language on a phone',
       (tester) async {
         tester.view.physicalSize = const Size(360, 900);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
-        final memory = MemoryTeachingStorage(),
-            store = await teachingFixture(memory);
+        final store = await teachingFixture(MemoryTeachingStorage());
+        await assessment(store);
         await store.putSettings(SchoolSettings(language: language));
-        store.currentTeacherName = 'Teacher A';
+        await store.putAssessment(
+          store.assessment('exam').copyWith(guidance: guide),
+        );
         final boundary = GlobalKey();
+        Widget app(Widget home) => MaterialApp(
+          theme: TeachVisionTheme.light,
+          home: RepaintBoundary(key: boundary, child: home),
+        );
         await tester.pumpWidget(
-          MaterialApp(
-            theme: TeachVisionTheme.light,
-            home: RepaintBoundary(
-              key: boundary,
-              child: TpReviewPage(
-                store: store,
-                classId: 'class',
-                pupilId: 'b',
-                initialSkillIds: const [skill],
-              ),
+          app(
+            TpReviewPage(
+              store: store,
+              classId: 'class',
+              pupilId: 'b',
+              examId: 'exam',
             ),
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.text(tpTopic('2')!.label(language)), findsOneWidget);
-        expect(store.tpJudgements, isEmpty);
-        Future<void> capture(String stage) async {
-          await tester.runAsync(() async {
-            final image =
-                await (boundary.currentContext!.findRenderObject()
-                        as RenderRepaintBoundary)
-                    .toImage(pixelRatio: 1);
-            final bytes = await image.toByteData(
-              format: ui.ImageByteFormat.png,
-            );
-            final directory = Directory('build/tp-preview')
-              ..createSync(recursive: true);
-            File(
-              '${directory.path}/tp-$language-$stage-phone.png',
-            ).writeAsBytesSync(bytes!.buffer.asUint8List());
-            image.dispose();
-          });
-        }
-
-        await capture('scope');
+        expect(find.byKey(const Key('marking-notes')), findsOneWidget);
+        expect(find.byKey(const Key('tp-topic')), findsNothing);
+        final save = find.byKey(const Key('marking-save'));
         await tester.scrollUntilVisible(
-          find.byKey(const Key('tp-descriptor')),
-          250,
+          save,
+          200,
           scrollable: find.byType(Scrollable).first,
         );
+        await tester.ensureVisible(save);
         await tester.pumpAndSettle();
-        await capture('descriptor');
-        await tester.scrollUntilVisible(
-          find.byKey(const Key('save-tp')),
-          250,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.pumpAndSettle();
-        await capture('save');
         expect(tester.takeException(), isNull);
+        expect(store.tpJudgements, isEmpty);
         await record(store, level: 3);
         await tester.pumpWidget(
-          MaterialApp(
-            theme: TeachVisionTheme.light,
-            home: RepaintBoundary(
-              key: boundary,
-              child: TpPupilPage(store: store, classId: 'class', pupilId: 'b'),
-            ),
-          ),
+          app(TpPupilPage(store: store, classId: 'class', pupilId: 'b')),
         );
         await tester.pumpAndSettle();
-        await capture('history');
+        expect(find.text('TP3'), findsOneWidget);
         expect(tester.takeException(), isNull);
+        await tester.runAsync(() async {
+          final image =
+              await (boundary.currentContext!.findRenderObject()!
+                      as RenderRepaintBoundary)
+                  .toImage(pixelRatio: 1);
+          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+          Directory('build/tp-preview').createSync(recursive: true);
+          File(
+            'build/tp-preview/tp-$language-combined-history.png',
+          ).writeAsBytesSync(bytes!.buffer.asUint8List());
+          image.dispose();
+        });
       },
     );
   }

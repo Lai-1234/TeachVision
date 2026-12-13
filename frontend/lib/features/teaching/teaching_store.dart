@@ -12,11 +12,13 @@ import 'demo_data.dart';
 import '../mastery/tp_models.dart';
 import '../mastery/tp_curriculum.dart';
 import '../assessment/review_coordinator.dart';
+import '../assessment/combined_marking_coordinator.dart';
 
 class TeachingStore extends ChangeNotifier {
   TeachingStore({
     this.scope = 'guest',
     this.includeDemoData = false,
+    this.cloudBacked = false,
     Future<String?> Function()? read,
     Future<void> Function(String)? write,
   }) {
@@ -32,9 +34,26 @@ class TeachingStore extends ChangeNotifier {
   }
   final String scope;
   final bool includeDemoData;
+  final bool cloudBacked;
+  String? syncNotice;
   int demoDataVersion = 0;
   bool get hasDemoData =>
       classes.any((c) => c.id.startsWith(teachingDemoPrefix));
+  bool? _demoView;
+  bool isDemoClass(String id) => id.startsWith(teachingDemoPrefix);
+  bool get hasTeacherRecords => classes.any((c) => !isDemoClass(c.id));
+  bool get showDemoRecords => _demoView ?? (!hasTeacherRecords && hasDemoData);
+  bool visibleClass(String id) => isDemoClass(id) == showDemoRecords;
+  bool visibleIntervention(TeachingIntervention i) => visibleClass(
+    i.classId ??
+        groups.where((g) => g.id == i.groupId).firstOrNull?.classId ??
+        (i.id.startsWith(teachingDemoPrefix) ? i.id : i.groupId),
+  );
+  void setDemoView(bool value) {
+    _demoView = value;
+    _changed();
+  }
+
   late final Future<String?> Function() _read;
   late final Future<void> Function(String) _write;
   List<TeachingPack> packs = [];
@@ -50,6 +69,7 @@ class TeachingStore extends ChangeNotifier {
   String currentTeacherName = '';
   int tutorialOfferVersion = 0;
   late final reviews = AssessmentReviewCoordinator(this, _changed);
+  late final marking = CombinedMarkingCoordinator(this, _changed);
   bool _tpSaving = false;
   String text(String en, String ms) => settings.text(en, ms);
   bool loaded = false, saving = false;
@@ -133,7 +153,18 @@ class TeachingStore extends ChangeNotifier {
                 results: a.results.map(
                   (k, r) => MapEntry(
                     k,
-                    r.stage == ScanStage.analysing
+                    r.marking['state'] == 'working' ||
+                            r.marking['state'] == 'queued'
+                        ? r.copyWith(
+                            stage: r.files.isEmpty ? r.stage : ScanStage.failed,
+                            marking: {
+                              ...r.marking,
+                              'state': 'failed',
+                              'error':
+                                  'AI review was interrupted. Retry explicitly.',
+                            },
+                          )
+                        : r.stage == ScanStage.analysing
                         ? r.copyWith(
                             stage: ScanStage.failed,
                             error:
@@ -225,12 +256,22 @@ class TeachingStore extends ChangeNotifier {
         'Record the teacher, curriculum reference and reason.',
       );
     }
+    if (tpScope == TpScope.overall) {
+      throw ArgumentError(
+        'Overall mathematics judgements are archived. Use an assessment skill group.',
+      );
+    }
     final topic = tpTopic(topicCode);
     if (tpScope == TpScope.topic &&
         (topic == null ||
             skillIds.any((id) => !topic.skills.any((s) => s.id == id)))) {
       throw ArgumentError(
         'Choose a topic and learning standards within that topic.',
+      );
+    }
+    if (tpScope == TpScope.skillGroup) {
+      throw ArgumentError(
+        'Confirm assessment skill groups through the marking workflow.',
       );
     }
     if (tpScope == TpScope.overall &&
@@ -311,6 +352,176 @@ class TeachingStore extends ChangeNotifier {
     saving = _pending > 0;
     _changed();
     return succeeded;
+  }
+
+  Future<bool> confirmAssessmentJudgement(
+    String examId,
+    String pupilId, {
+    required int? level,
+    required List<int> acceptedNeeds,
+    required String reason,
+    required bool reviewed,
+  }) async {
+    final a = assessment(examId), r = assessment(examId).result(pupilId);
+    final ai = r.marking['ai'] as Map?;
+    if (!reviewed ||
+        reason.trim().isEmpty ||
+        ai == null ||
+        r.marking['state'] != 'ready' ||
+        ai['readable'] != true ||
+        a.skillIds.isEmpty) {
+      throw StateError('Review the AI draft and evidence before confirming.');
+    }
+    if (level != null && (level < 1 || level > 6)) {
+      throw ArgumentError('Choose TP1–TP6 or not yet determined.');
+    }
+    if (a.band(pupilId) == ScoreBand.priority && r.files.isEmpty) {
+      throw StateError('Attach pupil work below 40%.');
+    }
+    final candidates = List<Map<String, dynamic>>.from(
+      (ai['needs'] as List).map((n) => Map<String, dynamic>.from(n as Map)),
+    );
+    if (acceptedNeeds.toSet().length != acceptedNeeds.length ||
+        acceptedNeeds.any(
+          (i) =>
+              i < 0 ||
+              i >= candidates.length ||
+              !a.skillIds.contains(candidates[i]['skillId']),
+        )) {
+      throw ArgumentError('Check the selected learning needs.');
+    }
+    final stamp = DateTime.now();
+    final needs = [
+      ...r.needs.where(
+        (n) => n.origin != 'scan' && n.origin != 'teacher-ai-confirmed',
+      ),
+      for (final i in acceptedNeeds)
+        LearningNeed(
+          skillId: candidates[i]['skillId'] as String,
+          note: candidates[i]['note'] as String,
+          evidence: candidates[i]['evidence'] as String,
+          origin: r.files.isEmpty ? 'teacher-ai-confirmed' : 'scan',
+        ),
+    ];
+    final result = r.copyWith(
+      needs: needs,
+      stage: ScanStage.reviewed,
+      reviewedAt: stamp,
+      reviewNote: reason.trim(),
+      marking: {
+        ...r.marking,
+        'state': 'confirmed',
+        'confirmedTp': level,
+        'confirmedAt': stamp.toIso8601String(),
+      },
+      history: [
+        ...r.history,
+        {
+          'at': stamp.toIso8601String(),
+          'marks': r.marks,
+          'status': r.status.name,
+          'reviewNote': r.reviewNote,
+          'needs': r.needs.map((n) => n.toJson()).toList(),
+          'marking': r.marking,
+        },
+      ],
+    );
+    final skills = a.skillIds.toSet().toList()..sort();
+    final key = 'assessment:${a.id}:${skills.join(',')}';
+    final previous = tpHistory(
+      a.classId,
+      pupilId,
+    ).where((j) => j.scopeKey == key).firstOrNull;
+    final references = skills
+        .map(curriculumSkill)
+        .whereType<CurriculumSkill>()
+        .map((s) => tpTopic(s.code.split('.').first)!.reference)
+        .toSet()
+        .join('; ');
+    final record = TpJudgement(
+      id: teachingId('tp'),
+      classId: a.classId,
+      pupilId: pupilId,
+      pupilName: a.pupils.firstWhere((p) => p.id == pupilId).name,
+      scope: TpScope.skillGroup,
+      assessmentId: a.id,
+      level: level,
+      descriptor: ai['summary'] as String,
+      curriculumReference: references,
+      reason: reason.trim(),
+      teacherId: scope,
+      teacherName: currentTeacherName.isEmpty
+          ? (teacherProfile?.name ?? 'Teacher')
+          : currentTeacherName,
+      at: stamp,
+      learningReviewed: true,
+      skillIds: skills,
+      previousId: previous?.id,
+      referenceVersion: tpReferenceVersion,
+      evidence: [
+        TpEvidence(
+          id: teachingId('evidence'),
+          kind: r.files.isEmpty
+              ? TpEvidenceKind.observation
+              : TpEvidenceKind.written,
+          description:
+              '${a.name}\n${r.marking['teacherNote'] ?? ''}\n${r.marking['correct']}/${r.marking['total']} correct; ${r.marks}/${a.maximum} marks.\n${jsonEncode(r.marking['checks'] ?? {})}\n${reason.trim()}',
+          at: stamp,
+          sourceId: a.id,
+          attachmentIds: r.files.map((f) => f.id).toList(),
+        ),
+      ],
+    );
+    if (_tpSaving) return false;
+    _tpSaving = true;
+    _pending++;
+    saving = true;
+    _changed();
+    var ok = false;
+    final operation = _tail.then((_) async {
+      final records = [record, ..._tpJudgements];
+      final latest = assessment(examId);
+      if (jsonEncode(latest.result(pupilId).toJson()) !=
+          jsonEncode(r.toJson())) {
+        return;
+      }
+      final updated = latest.copyWith(
+        results: {...latest.results, pupilId: result},
+      );
+      final snapshot = {
+        ...toJson(),
+        'tpJudgements': records.map((j) => j.toJson()).toList(),
+        'assessments': assessments
+            .map((e) => (e.id == examId ? updated : e).toJson())
+            .toList(),
+      };
+      try {
+        await _write(jsonEncode(snapshot));
+        _tpJudgements = records;
+        assessments = assessments
+            .map(
+              (e) =>
+                  e.id == examId &&
+                      jsonEncode(e.result(pupilId).toJson()) ==
+                          jsonEncode(r.toJson())
+                  ? e.copyWith(results: {...e.results, pupilId: result})
+                  : e,
+            )
+            .toList();
+        saveError = null;
+        ok = true;
+      } catch (_) {
+        saveError =
+            'Judgement was not saved. Your previous records are unchanged. Retry.';
+      }
+    });
+    _tail = operation;
+    await operation;
+    _tpSaving = false;
+    _pending--;
+    saving = _pending > 0;
+    _changed();
+    return ok;
   }
 
   /// Install a linked, fictional workspace once. Existing records and edits win.
@@ -402,7 +613,7 @@ class TeachingStore extends ChangeNotifier {
     return putAssessment(
       value.copyWith(
         setupComplete: true,
-        setupStep: 3,
+        setupStep: value.setupFlowVersion >= 2 ? 2 : 3,
         completedAt: DateTime.now(),
       ),
     );
@@ -416,10 +627,12 @@ class TeachingStore extends ChangeNotifier {
     if (existing != null && existing.setupComplete) {
       final before = existing.toJson()
         ..remove('results')
-        ..remove('dueAt');
+        ..remove('dueAt')
+        ..remove('guidance');
       final after = value.toJson()
         ..remove('results')
-        ..remove('dueAt');
+        ..remove('dueAt')
+        ..remove('guidance');
       if (jsonEncode(before) != jsonEncode(after)) {
         throw StateError('Assessment setup is locked after confirmation.');
       }
@@ -447,6 +660,24 @@ class TeachingStore extends ChangeNotifier {
     return putAssessment(
       exam.copyWith(results: {...exam.results, value.pupilId: value}),
     );
+  }
+
+  /// One-time scope repair for older assessments saved before skills were required.
+  Future<bool> setMissingAssessmentSkills(String examId, List<String> skills) {
+    final a = assessment(examId);
+    if (a.skillIds.isNotEmpty ||
+        skills.isEmpty ||
+        skills.any((id) => curriculumSkill(id) == null)) {
+      throw StateError('The saved assessment scope cannot be replaced.');
+    }
+    assessments = assessments
+        .map(
+          (e) => e.id == examId
+              ? e.copyWith(skillIds: skills.toSet().toList())
+              : e,
+        )
+        .toList();
+    return save();
   }
 
   /// Publish AI findings only after their snapshot has been saved successfully.
@@ -565,8 +796,9 @@ class TeachingStore extends ChangeNotifier {
         saveError = null;
         succeeded = true;
       } catch (_) {
-        saveError =
-            'Changes are in memory but could not be saved on this device. Retry before closing.';
+        saveError = cloudBacked
+            ? 'Changes are not saved online. Your local recovery copy is preserved. Retry, or reopen to resolve a device conflict.'
+            : 'Changes are in memory but could not be saved on this device. Retry before closing.';
       }
     });
     _tail = operation;

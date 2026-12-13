@@ -5,7 +5,7 @@ import uuid
 from typing import Any
 
 import firebase_admin
-from firebase_admin import credentials, firestore, storage
+from firebase_admin import firestore, storage
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -35,9 +35,10 @@ ALLOWED_ORIGINS = [
 if not GEMINI_API_KEY:
     raise RuntimeError("GEMINI_API_KEY environment variable is required.")
 
-_KEY_PATH = os.path.join(os.path.dirname(__file__), "firebase-admin-key.json")
+from deployment import account_credentials, workspace_repository, add_production_boundary
+
 firebase_admin.initialize_app(
-    credentials.Certificate(_KEY_PATH),
+    account_credentials(),
     {"storageBucket": STORAGE_BUCKET},
 )
 db = firestore.client()
@@ -45,7 +46,11 @@ bucket = storage.bucket()
 
 gemini_client = genai.Client(api_key=GEMINI_API_KEY)
 
-app = FastAPI(title="Teachvision API Gateway", version="0.3.0")
+app = FastAPI(title="Teachvision API Gateway", version="0.4.0",
+              docs_url=None if APP_ENV == 'prod' else '/docs',
+              redoc_url=None if APP_ENV == 'prod' else '/redoc',
+              openapi_url=None if APP_ENV == 'prod' else '/openapi.json')
+add_production_boundary(app)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
@@ -62,6 +67,12 @@ app.add_middleware(
 
 from assessment_review import add_assessment_review
 add_assessment_review(app, gemini_client, GEMINI_MODEL_NAME)
+from assessment_generation import add_assessment_generation
+add_assessment_generation(app, gemini_client, GEMINI_MODEL_NAME)
+from cloud_workspace import add_cloud_workspace
+add_cloud_workspace(app, workspace_repository(db))
+from combined_marking import add_combined_marking
+add_combined_marking(app, gemini_client, GEMINI_MODEL_NAME)
 
 
 # ---------------------------------------------------------------------------
@@ -363,6 +374,13 @@ def read_root() -> dict[str, str]:
         "environment": APP_ENV,
         "model": GEMINI_MODEL_NAME,
     }
+
+
+@app.get('/healthz')
+def health():
+    # Liveness only: never sends pupil data, makes a paid AI request, or claims
+    # Supabase is healthy without a real authenticated read/write check.
+    return {'status': 'ok', 'workspaceProvider': os.getenv('WORKSPACE_PROVIDER', 'firestore')}
 
 
 @app.post("/analyze-homework/", response_model=AnalyzeHomeworkResponse)

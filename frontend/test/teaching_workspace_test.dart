@@ -113,6 +113,16 @@ void main() {
       expect(store.packs.single.ready, isFalse);
       await tap(tester, find.byTooltip('Preview pack'));
       expect(find.byKey(const Key('pack-reviewed')), findsNothing);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('download-worksheet')),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(ListView).last,
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       expect(
         tester
             .widget<FilledButton>(find.byKey(const Key('download-worksheet')))
@@ -202,16 +212,35 @@ void main() {
       }
       for (final title in [
         'My assessments',
-        'Needs attention',
-        'Teaching plans',
-        'Due work',
+        'What to do next',
         'Assessment drafts',
       ]) {
+        final heading = find.descendant(of: home, matching: find.text(title));
+        if (heading.evaluate().isEmpty) {
+          await tester.scrollUntilVisible(
+            heading,
+            220,
+            scrollable: find
+                .descendant(of: home, matching: find.byType(Scrollable))
+                .first,
+          );
+        }
+        await tester.ensureVisible(heading);
+        await tester.pumpAndSettle();
+        expect(heading, findsOneWidget);
+        final section = find
+            .ancestor(of: heading, matching: find.byType(Column))
+            .first;
         expect(
-          find.descendant(of: home, matching: find.text(title)),
+          find.descendant(of: section, matching: find.text('—')),
           findsOneWidget,
         );
       }
+      await tester.drag(
+        find.descendant(of: home, matching: find.byType(Scrollable)).first,
+        const Offset(0, 10000),
+      );
+      await tester.pumpAndSettle();
       expect(
         find.descendant(of: home, matching: find.byType(ListTile)),
         findsNothing,
@@ -228,15 +257,11 @@ void main() {
         find.text('Start with the class you already marked.'),
         findsNothing,
       );
-      expect(find.text('Create assessment'), findsOneWidget);
-      expect(
-        find.descendant(of: home, matching: find.text('—')),
-        findsNWidgets(5),
-      );
+      expect(find.byKey(const Key('home-create-assessment')), findsOneWidget);
       await screenshot(tester, key, 'home-empty-narrow');
       await tap(tester, find.byKey(const ValueKey('home-section-attention')));
-      expect(find.text('Needs attention'), findsOneWidget);
-      expect(find.text('—'), findsNWidgets(5));
+      expect(find.text('What to do next'), findsOneWidget);
+      expect(find.text('—'), findsWidgets);
       expect(find.byType(AssessmentTodayPage), findsOneWidget);
       await tap(tester, find.text('Discover').last);
       await screenshot(tester, key, 'teach-narrow');

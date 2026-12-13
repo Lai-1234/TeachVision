@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'theme/app_theme.dart';
 import 'features/teaching/teaching_workspace.dart';
 import 'features/teaching/teaching_widgets.dart';
+import 'features/teaching/cloud_workspace.dart';
+import 'features/teaching/teaching_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,11 +43,25 @@ class AuthGate extends StatefulWidget {
 }
 
 class _AuthGateState extends State<AuthGate> {
-  late final Future<FirebaseApp?> _account = _initialize();
-  Future<FirebaseApp?> _initialize() async {
-    if (kIsWeb && Uri.base.queryParameters['preview'] == 'teaching') {
-      return null;
+  late Future<FirebaseApp?> _account = _initialize();
+  TeachingStore? _store;
+  String? _uid;
+  TeachingStore _storeFor(User user) {
+    if (_uid != user.uid) {
+      _store?.dispose();
+      _uid = user.uid;
+      _store = CloudWorkspace(user.uid).createStore();
     }
+    return _store!;
+  }
+
+  @override
+  void dispose() {
+    _store?.dispose();
+    super.dispose();
+  }
+
+  Future<FirebaseApp?> _initialize() async {
     try {
       return await initializeAccount();
     } catch (_) {
@@ -88,23 +103,66 @@ class _AuthGateState extends State<AuthGate> {
         );
       }
       if (snapshot.data == null) {
-        return TeachingWorkspace(onAccount: _openAccount);
+        return Scaffold(
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const TeachVisionLogo(),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Could not connect to teacher accounts. Your local records are preserved.',
+                  ),
+                  TextButton(
+                    onPressed: () => setState(() => _account = _initialize()),
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
       }
       return StreamBuilder<User?>(
         stream: FirebaseAuth.instance.userChanges(),
         builder: (context, auth) {
           final user = auth.data ?? FirebaseAuth.instance.currentUser;
+          if (user == null || user.isAnonymous) {
+            return Scaffold(
+              body: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const TeachVisionLogo(size: 28),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'Sign in to open your classes and assessments.',
+                      ),
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: _openAccount,
+                        child: const Text('Teacher sign in'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }
           return TeachingWorkspace(
-            key: ValueKey(user?.uid ?? 'guest'),
-            scope: user?.uid ?? 'guest',
-            displayName: user?.displayName?.isNotEmpty == true
-                ? user!.displayName!
-                : user?.email?.split('@').first ?? 'Teacher',
-            email: user?.email,
-            onAccount: user == null ? _openAccount : null,
-            onSignOut: user == null
-                ? null
-                : () => FirebaseAuth.instance.signOut(),
+            store: _storeFor(user),
+            key: ValueKey(user.uid),
+            scope: user.uid,
+            displayName: user.displayName?.isNotEmpty == true
+                ? user.displayName!
+                : user.email?.split('@').first ?? 'Teacher',
+            email: user.email,
+            onAccount: null,
+            onSignOut: () => FirebaseAuth.instance.signOut(),
           );
         },
       );
@@ -238,7 +296,7 @@ class _TeacherAccountPageState extends State<TeacherAccountPage> {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'TeachVision is for teachers. Teaching work is saved in this browser for each account; signing in does not transfer guest work or sync it to another device.',
+                  'Sign in to open your private classes, assessments and pupil work. A local recovery copy is kept if an online save fails.',
                   style: TextStyle(color: AppColors.muted, height: 1.5),
                 ),
                 const SizedBox(height: 20),

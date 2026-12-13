@@ -1,3 +1,4 @@
+import 'pilot_test_helpers.dart' show selectFractionScope;
 import 'package:teachvision/features/assessment/analysis_overview.dart';
 import 'dart:io';
 import 'package:flutter/services.dart';
@@ -171,6 +172,7 @@ void main() {
       await tap(find.byKey(const Key('assessment-due')));
       await tap(find.text('OK'));
       await tap(find.text('OK'));
+      await selectFractionScope(tester);
       await tap(find.byKey(const Key('assessment-setup-next')));
       await tester.enterText(
         find.byKey(const Key('setup-paper-text')),
@@ -197,7 +199,7 @@ void main() {
       await tester.pumpAndSettle();
       await tap(find.text('Analysis').last);
       expect(find.text('No results yet'), findsNothing);
-      expect(find.text('Mean score'), findsOneWidget);
+      expect(find.text('Average score'), findsOneWidget);
       expect(find.text('\u2014'), findsWidgets);
       expect(find.byType(LinearProgressIndicator), findsNothing);
       expect(find.text('Download assessment report'), findsNothing);
@@ -224,7 +226,8 @@ void main() {
         contains('3/4'),
       );
       await tap(find.byKey(const Key('assessment-setup-next')));
-      expect(find.byKey(const Key('setup-paper-text')), findsNothing);
+      expect(find.byKey(const Key('assessment-setup-error')), findsOneWidget);
+      expect(store.assessment(id).setupComplete, isFalse);
       await tester.enterText(
         find.byKey(const Key('setup-scheme-text')),
         'Q1. 6. Six eighths fit into three quarters.',
@@ -236,7 +239,7 @@ void main() {
       expect(store.assessment(id).setupComplete, isTrue);
       expect(find.text('Analysis and group suggestions'), findsNothing);
       expect(find.text('Download assessment report'), findsNothing);
-      await tap(find.byKey(const Key('edit-marks')));
+      await tap(find.byKey(const Key('bulk-marks')));
       await tap(find.byKey(const Key('results-manual')));
       await tester.enterText(find.byKey(const Key('mark-a')), '19');
       await tap(find.byKey(const Key('save-marks')));

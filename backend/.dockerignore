@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*key*.json
+serviceAccount*.json
+venv
+.venv
+__pycache__
+.pytest_cache
+*.log
+test_*.py

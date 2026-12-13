@@ -1,3 +1,4 @@
+import 'workspace_archives_page.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import 'teaching_models.dart';
@@ -26,22 +27,13 @@ class TeacherProfilePage extends StatelessWidget {
   TeacherProfile get profile =>
       store.teacherProfile ??
       TeacherProfile(
-        name: displayName == 'Teacher' ? 'Cikgu Nur Aina' : displayName,
-        email: email?.isNotEmpty == true ? email! : 'aina@example.com',
-        school: 'SK Seri Murni',
+        name: displayName,
+        email: email ?? '',
+        school: '',
         subject: store.text('Mathematics', 'Matematik'),
         year: store.text('Year 6', 'Tahun 6'),
-        experience: store.text('5 years', '5 tahun'),
-        qualification: store.text(
-          'Bachelor of Education (Mathematics)',
-          'Ijazah Sarjana Muda Pendidikan (Matematik)',
-        ),
-        bio: store.text(
-          'Helping pupils build confidence in mathematics, one small step at a time.',
-          'Membantu murid membina keyakinan dalam matematik, selangkah demi selangkah.',
-        ),
-        demo: true,
       );
+
   @override
   Widget build(BuildContext context) {
     final p = profile;
@@ -134,19 +126,6 @@ class TeacherProfilePage extends StatelessWidget {
                   ),
                 ],
               ),
-              if (p.demo) ...[
-                const SizedBox(height: 12),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TeachingTag(
-                    t(
-                      'Demo profile · edit your details',
-                      'Profil contoh · sunting butiran anda',
-                    ),
-                    color: AppColors.amber,
-                  ),
-                ),
-              ],
               if (p.bio.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Text(p.bio, style: const TextStyle(height: 1.5)),
@@ -215,6 +194,20 @@ class TeacherProfilePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               teachingSection(t('My teaching', 'Pengajaran saya')),
+              if (store.cloudBacked)
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => WorkspaceArchivesPage(
+                        uid: store.scope,
+                        language: store.settings.language,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.inventory_2_outlined),
+                  label: Text(t('Saved archives', 'Arkib tersimpan')),
+                ),
               OutlinedButton.icon(
                 onPressed: openSettings,
                 icon: const Icon(Icons.language),

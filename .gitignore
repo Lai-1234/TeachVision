@@ -26,6 +26,7 @@ firebase-admin-key.json
 
 # Node (tooling, if any)
 node_modules/
+.wrangler/
 
 # OS / logs
 .DS_Store

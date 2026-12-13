@@ -39,7 +39,7 @@ class TpCurriculumPicker extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'SK $sk — ${language == 'ms' ? tpContentStandards[sk]!.$2 : tpContentStandards[sk]!.$1}',
+                  '${language == 'ms' ? 'Standard Kandungan' : 'Content Standard'} (SK) $sk — ${language == 'ms' ? tpContentStandards[sk]!.$2 : tpContentStandards[sk]!.$1}',
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),
@@ -119,7 +119,12 @@ String tpScopeLabel(
 ) {
   final topic = tpTopic(topicCode);
   if (topic == null) {
-    return language == 'ms' ? 'Matematik keseluruhan' : 'Overall mathematics';
+    final codes = skillIds
+        .map((id) => curriculumSkill(id)?.code ?? id)
+        .join(', ');
+    return language == 'ms'
+        ? 'Kelompok kemahiran pentaksiran${codes.isEmpty ? '' : ' · $codes'}'
+        : 'Assessment skill group${codes.isEmpty ? '' : ' · $codes'}';
   }
   final codes = skillIds
       .map((id) => curriculumSkill(id)?.code ?? id)
@@ -146,8 +151,8 @@ class TpInformation extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           language == 'ms'
-              ? 'Pertimbangan guru berdasarkan Standard Prestasi dan bukti pembelajaran. Markah, keperluan pembelajaran dan TP direkod secara berasingan. Peraturan imbasan bawah 40% ialah peraturan aplikasi, bukan tahap rasmi KPM.'
-              : 'The teacher’s judgement against performance descriptors and learning evidence. Marks, learning needs and TP are recorded separately. The below-40% scan rule is an app rule, not an official KPM mastery level.',
+              ? 'Buka pentaksiran untuk melihat ringkasan dan merekod pertimbangan bagi kemahirannya.'
+              : 'Open an assessment to review its summary and record a judgement for its skills.',
         ),
       ],
     ),

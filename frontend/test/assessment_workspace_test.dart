@@ -1,3 +1,5 @@
+import 'pilot_test_helpers.dart' show selectFractionScope;
+import 'unified_marking_test.dart' show guide, aiDraft;
 import 'package:teachvision/features/assessment/analysis_overview.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -46,6 +48,11 @@ void main() {
       final list = find.byType(AnalysisOverviewPage).evaluate().isNotEmpty
           ? find.byType(AnalysisOverviewPage)
           : find.byType(ListView).last;
+      final scroll = find
+          .descendant(of: list, matching: find.byType(Scrollable))
+          .first;
+      await tester.drag(scroll, const Offset(0, 10000));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
         finder,
         300,
@@ -102,6 +109,21 @@ void main() {
       await phone(tester);
       final store = await teachingFixture(MemoryTeachingStorage()),
           key = GlobalKey();
+      store.marking.runnerOverride = (store, a, r, f) async => r == null
+          ? guide
+          : {
+              ...aiDraft(),
+              'needs': [
+                {
+                  'skillId': curriculumSkills
+                      .firstWhere((s) => s.code == '2.1.1')
+                      .id,
+                  'note': 'Needs to model eighths in three quarters.',
+                  'evidence':
+                      'Fictional teacher observation and mocked pupil work.',
+                },
+              ],
+            };
       await tester.pumpWidget(app(store, key));
       await screenshot(tester, key, 'home-en');
       await tap(tester, find.byKey(const Key('home-create-assessment')));
@@ -113,13 +135,14 @@ void main() {
       await tap(tester, find.byKey(const Key('assessment-due')));
       await tap(tester, find.text('OK'));
       await tap(tester, find.text('OK'));
+      await selectFractionScope(tester);
       await tap(tester, find.byKey(const Key('assessment-setup-next')));
       await screenshot(tester, key, 'setup-question-en');
       await tester.enterText(
         find.byKey(const Key('setup-paper-text')),
         'Q1. 3/4 divided by 1/8',
       );
-      await tap(tester, find.byKey(const Key('assessment-setup-next')));
+      await visible(tester, find.byKey(const Key('setup-scheme-text')));
       await screenshot(tester, key, 'setup-scheme-en');
       await tester.enterText(
         find.byKey(const Key('setup-scheme-text')),
@@ -130,7 +153,7 @@ void main() {
       await tap(tester, find.byKey(const Key('assessment-setup-next')));
       await tap(tester, find.byKey(const Key('dialog-confirm')));
       final id = store.assessments.single.id;
-      await tap(tester, find.byKey(const Key('edit-marks')));
+      await tap(tester, find.byKey(const Key('bulk-marks')));
       await tap(tester, find.byKey(const Key('results-manual')));
       for (final (p, mark) in [('a', '19'), ('b', '30'), ('c', '40')]) {
         final finder = find.byKey(ValueKey('mark-$p'));
@@ -145,72 +168,59 @@ void main() {
       await screenshot(tester, key, 'home-populated-en');
       await tap(tester, find.byKey(ValueKey('home-assessment-$id')));
       await tap(tester, find.text('Ben'));
-      await tap(tester, find.text('Weak topics and remarks'));
-      await tap(tester, find.byKey(const Key('weak-skill')));
       final skill = curriculumSkills.firstWhere((s) => s.code == '2.1.1');
-      await tap(tester, find.text(skill.label('en')).last);
-      await tester.enterText(
-        find.byKey(const Key('weak-note')),
-        'Needs to model eighths in three quarters.',
-      );
-      await tap(tester, find.text('Add observation'));
-      await tap(tester, find.byKey(const Key('save-weakness')));
-      await tester.pageBack();
-      await tester.pumpAndSettle();
+      Future<void> completeMarking(String pupil, String note) async {
+        final notes = find.byKey(const Key('marking-notes'));
+        await visible(tester, notes);
+        await tester.enterText(notes, note);
+        final correct = find.byKey(const Key('marking-correct'));
+        await visible(tester, correct);
+        await tester.tap(correct);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('1').last);
+        await tester.pumpAndSettle();
+        final total = find.byKey(const Key('marking-total'));
+        await visible(tester, total);
+        await tester.enterText(total, '2');
+        await tap(tester, find.byKey(const Key('marking-save')));
+        await tap(
+          tester,
+          find.widgetWithText(
+            CheckboxListTile,
+            'Needs to model eighths in three quarters.',
+          ),
+        );
+        await tap(tester, find.byKey(Key('combined-reviewed-$pupil')));
+        await tap(tester, find.byKey(Key('combined-confirm-$pupil')));
+      }
+
+      await completeMarking('b', 'Needs to model eighths in three quarters.');
       expect(
         suggestedStudyGroups(store.assessment(id))[skill.id]!.map((p) => p.id),
         ['b'],
       );
-      // Mocked provider evidence; binary persistence and the real HTTP contract have separate tests.
       final r = store.assessment(id).result('a');
       await store.putResult(
         id,
         r.copyWith(
-          stage: ScanStage.awaitingReview,
-          files: [
-            const EvidenceFile(
+          files: const [
+            EvidenceFile(
               id: 'test_scan',
               name: 'synthetic-work.jpg',
               mime: 'image/jpeg',
               size: 100,
             ),
           ],
-          findings: [
-            ScanFinding(
-              question: 'Q1',
-              page: 1,
-              observed: '3/4 divided by 1/8 = 3/32',
-              interpretation: 'Check the meaning of division.',
-              alternative: 'Could be a copying slip.',
-              check: 'Model eighths.',
-              skillId: skill.id,
-            ),
-          ],
+          stage: ScanStage.uploaded,
         ),
       );
       await tester.pumpAndSettle();
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-      await tap(tester, find.text('Analysis').last);
-      await tap(tester, find.byKey(ValueKey('analysis-detail-$id')));
       await tap(tester, find.text('Review pupil work'));
       await tap(tester, find.text('Aina'));
-      await tap(tester, find.text('Confirm this learning need'));
-      final note = find.byKey(const Key('review-note'));
-      await visible(tester, note);
-      await tester.enterText(
-        note,
-        'All uploaded pages checked; Q1 needs a fraction model.',
-      );
-      await tap(tester, find.byKey(const Key('save-scan-review')));
-      await tap(tester, find.byKey(const Key('dialog-confirm')));
-      await tester.pump(const Duration(seconds: 4));
+      await completeMarking('a', 'Fictional Q1 work needs a fraction model.');
       expect(store.assessment(id).reviewedRequired, 1);
       expect(store.assessment(id).result('a').marks, '19');
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-      await tester.pageBack();
-      await tester.pumpAndSettle();
+      expect(store.tpJudgements.length, 2);
       await screenshot(tester, key, 'analysis-en');
       await tap(tester, find.text('Review group and materials'));
       await tap(tester, find.text('Save group'));

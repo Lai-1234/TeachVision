@@ -47,6 +47,12 @@
       --on-dark-muted: #647078;
     }
     html, body { margin: 0; background: var(--bg-deep); color: var(--ink); }
+    /* Keep native picker hosts out of the visible Flutter page. */
+    flt-file-picker-inputs, #__file_picker_web-file-input {
+      position: fixed !important; left: -10000px !important; top: -10000px !important;
+      width: 0 !important; height: 0 !important; overflow: hidden !important;
+      opacity: 0 !important; pointer-events: none !important;
+    }
     #startup { position: fixed; inset: 0; z-index: 10000; display: grid;
       place-items: center; padding: 28px; font: 16px/1.5 system-ui, sans-serif;
       background: #FFFFFF; }

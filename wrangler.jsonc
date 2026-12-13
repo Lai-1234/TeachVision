@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "teachvision",
+  "compatibility_date": "2026-12-13",
+  "tsconfig": "./tsconfig.cloudflare.json",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./frontend/build/cloudflare",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": { "enabled": false }
+}

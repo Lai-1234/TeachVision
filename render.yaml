@@ -1,0 +1,31 @@
+# Import this repository as a Render Blueprint; review that plan stays free.
+services:
+  - type: web
+    name: teachvision-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: WORKSPACE_PROVIDER
+        value: supabase
+      - key: ENABLE_STORAGE
+        value: "false"
+      - key: GEMINI_MODEL_NAME
+        value: gemini-2.5-flash
+      - key: SUPABASE_EVIDENCE_BUCKET
+        value: teacher-evidence
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: FIREBASE_ADMIN_JSON
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

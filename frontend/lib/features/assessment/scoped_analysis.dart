@@ -1,5 +1,6 @@
 import '../teaching/teaching_models.dart';
 import 'assessment_models.dart';
+import 'assessment_progress.dart';
 import 'curriculum_catalog.dart';
 
 /// Every distribution counts one latest scored result per pupil in the scope.
@@ -66,6 +67,28 @@ class ScopedAnalysis {
   final latest = <String, (ClassAssessment, ClassPupil, double, ScoreBand)>{};
   final trend = <(ClassAssessment, double, int)>[];
   final needs = <String, Set<String>>{};
+  List<(ClassAssessment, ClassPupil)> get pendingReviews => [
+    for (final a in exams)
+      for (final p in a.pupils)
+        if (roster.containsKey(p.id) && needsTeacherReview(a, p.id)) (a, p),
+  ];
+  int get pendingPupils => pendingReviews.map((r) => r.$2.id).toSet().length;
+  int get optionalUnreviewed => exams.fold(
+    0,
+    (count, a) =>
+        count +
+        a.pupils
+            .where(
+              (p) =>
+                  roster.containsKey(p.id) &&
+                  a.band(p.id) != ScoreBand.notAssessed &&
+                  a.band(p.id) != ScoreBand.priority &&
+                  a.result(p.id).stage != ScanStage.awaitingReview &&
+                  (a.result(p.id).stage != ScanStage.reviewed ||
+                      a.result(p.id).reviewedAt == null),
+            )
+            .length,
+  );
   double? get mean => latest.isEmpty
       ? null
       : latest.values.fold<double>(0, (sum, r) => sum + r.$3) / latest.length;

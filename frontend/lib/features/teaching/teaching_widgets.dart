@@ -76,7 +76,7 @@ class TeachingCard extends StatelessWidget {
   const TeachingCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(18),
+    this.padding = const EdgeInsets.all(AppSpace.md),
     this.accent = AppColors.brand,
   });
   final Widget child;
@@ -87,16 +87,70 @@ class TeachingCard extends StatelessWidget {
     color: AppColors.surface,
     clipBehavior: Clip.antiAlias,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(18),
-      side: BorderSide(color: accent.withValues(alpha: .18)),
+      borderRadius: BorderRadius.circular(AppSpace.radius),
+      side: const BorderSide(color: AppColors.border),
     ),
-    child: Container(
-      decoration: BoxDecoration(
-        border: Border(left: BorderSide(color: accent, width: 3)),
+    child: Padding(padding: padding, child: child),
+  );
+}
+
+class TeachingActionSurface extends StatefulWidget {
+  const TeachingActionSurface({
+    super.key,
+    required this.child,
+    required this.onTap,
+    this.actionKey,
+  });
+  final Widget child;
+  final VoidCallback? onTap;
+  final Key? actionKey;
+  @override
+  State<TeachingActionSurface> createState() => _TeachingActionSurfaceState();
+}
+
+class _TeachingActionSurfaceState extends State<TeachingActionSurface> {
+  bool _focused = false;
+  @override
+  Widget build(BuildContext context) => Material(
+    color: AppColors.surface,
+    clipBehavior: Clip.antiAlias,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppSpace.radius),
+      side: BorderSide(
+        color: _focused ? AppColors.brand : AppColors.border,
+        width: _focused ? 2 : 1,
       ),
-      padding: padding,
-      child: child,
     ),
+    child: InkWell(
+      key: widget.actionKey,
+      onTap: widget.onTap,
+      onFocusChange: (v) => setState(() => _focused = v),
+      child: widget.child,
+    ),
+  );
+}
+
+class TeachingStatus extends StatelessWidget {
+  const TeachingStatus(this.text, {super.key, required this.color});
+  final String text;
+  final Color color;
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      ExcludeSemantics(child: Icon(Icons.circle, size: 9, color: color)),
+      const SizedBox(width: 6),
+      Flexible(
+        child: Text(
+          text,
+          style: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: AppColors.ink,
+          ),
+        ),
+      ),
+    ],
   );
 }
 
@@ -134,25 +188,41 @@ class TeachingPageBody extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.children,
+    this.action,
   });
   final String title, subtitle;
   final List<Widget> children;
+  final Widget? action;
   @override
   Widget build(BuildContext context) => Align(
     alignment: Alignment.topCenter,
     child: ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 900),
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 90),
+        key: ValueKey('teaching-page-$title'),
+        padding: const EdgeInsets.fromLTRB(AppSpace.page, 8, AppSpace.page, 24),
         children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w800,
-              color: AppColors.ink,
+          if (title.isNotEmpty)
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                ),
+                ?action,
+              ],
             ),
-          ),
           if (subtitle.isNotEmpty) ...[
             const SizedBox(height: 7),
             Text(
@@ -160,7 +230,8 @@ class TeachingPageBody extends StatelessWidget {
               style: const TextStyle(color: AppColors.muted, height: 1.4),
             ),
           ],
-          const SizedBox(height: 22),
+          if (title.isNotEmpty || subtitle.isNotEmpty)
+            const SizedBox(height: 12),
           ...children,
         ],
       ),

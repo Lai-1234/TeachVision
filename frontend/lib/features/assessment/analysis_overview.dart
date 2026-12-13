@@ -1,10 +1,11 @@
+import 'assessment_marking_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../../theme/app_theme.dart';
 import '../teaching/teaching_store.dart';
-import '../teaching/teaching_models.dart';
 import '../teaching/teaching_widgets.dart';
 import 'assessment_models.dart';
+import 'assessment_progress.dart';
 import 'assessment_pages.dart';
 import 'curriculum_catalog.dart';
 import 'scoped_analysis.dart';
@@ -36,15 +37,19 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
   @override
   Widget build(BuildContext context) {
     final s = widget.store;
-    final eligible = s.assessments.where((a) => a.setupComplete).toList();
+    final eligible = s.assessments
+        .where((a) => a.setupComplete && s.visibleClass(a.classId))
+        .toList();
     final choices = <String, String>{
       if (_scope == AnalysisScope.assessment)
         for (final a in eligible)
-          a.id: '${s.classById(a.classId)?.name ?? ''} · ${a.name}',
+          a.id:
+              '${s.classById(a.classId)?.name ?? ''}${a.studyGroupName == null ? '' : ' · ${a.studyGroupName}'} · ${a.name}',
       if (_scope == AnalysisScope.classRoom)
-        for (final c in s.classes) c.id: c.name,
+        for (final c in s.classes.where((c) => s.visibleClass(c.id)))
+          c.id: c.name,
       if (_scope == AnalysisScope.studyGroup)
-        for (final g in s.groups)
+        for (final g in s.groups.where((g) => s.visibleClass(g.classId)))
           g.id: '${s.classById(g.classId)?.name ?? ''} · ${g.name}',
     };
     final id = choices.containsKey(_selected)
@@ -59,7 +64,9 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
             ? s.classById(id ?? '')?.pupils.map((p) => p.id).toSet()
             : null);
     final data = ScopedAnalysis(
-      id == null ? [] : s.assessments,
+      id == null
+          ? []
+          : s.assessments.where((a) => s.visibleClass(a.classId)).toList(),
       classId:
           group?.classId ?? (_scope == AnalysisScope.classRoom ? id : null),
       pupilIds: pupilIds,
@@ -98,15 +105,116 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
               )
               .length,
     );
-    final pending = <(ClassAssessment, ClassPupil)>[
-      for (final a in data.exams)
-        for (final p in a.pupils)
-          if (data.roster.containsKey(p.id) &&
-              a.band(p.id) == ScoreBand.priority &&
-              (a.result(p.id).stage != ScanStage.reviewed ||
-                  a.result(p.id).reviewedAt == null))
-            (a, p),
-    ];
+    final pending = data.pendingReviews;
+    final rankedNeeds = data.needs.entries.toList()
+      ..sort((a, b) {
+        final n = b.value.length.compareTo(a.value.length);
+        return n == 0 ? a.key.compareTo(b.key) : n;
+      });
+    void reviewWork() => assessmentPush(
+      context,
+      Scaffold(
+        appBar: AppBar(
+          title: Text(t('Work needing review', 'Kerja perlu disemak')),
+        ),
+        body: ListenableBuilder(
+          listenable: s,
+          builder: (context, _) {
+            final work = pending
+                .where(
+                  (r) => needsTeacherReview(s.assessment(r.$1.id), r.$2.id),
+                )
+                .toList();
+            final pupils = work.map((r) => r.$2.id).toSet().length;
+            return ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(
+                  '$pupils ${t(pupils == 1 ? 'pupil' : 'pupils', 'murid')} · ${work.length} ${t(work.length == 1 ? 'piece of work' : 'pieces of work', 'hasil kerja')}',
+                ),
+                if (work.isEmpty)
+                  Text(
+                    t(
+                      'No work waiting for review.',
+                      'Tiada kerja menunggu semakan.',
+                    ),
+                  ),
+                for (final (a, p) in work)
+                  ListTile(
+                    title: Text(p.name),
+                    subtitle: Text(
+                      '${a.name} · ${s.assessment(a.id).band(p.id) == ScoreBand.priority ? t('Required review: below 40%', 'Semakan wajib: bawah 40%') : t('AI draft awaiting review', 'Draf AI menunggu semakan')}',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => assessmentPush(
+                      context,
+                      AssessmentMarkingPage(
+                        store: s,
+                        examId: a.id,
+                        pupilId: p.id,
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+    void scoreContext() => showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(t('About these scores', 'Tentang markah ini')),
+        content: SingleChildScrollView(
+          child: Text(
+            '${t('Pupils with marks', 'Murid dengan markah')}: ${data.latest.length}/${data.roster.length}.\n${t('Latest available scored result per pupil, ordered by assessment creation date. Absent and unmarked results are not zero and do not replace an earlier score. Different assessments may have different difficulty.', 'Keputusan bermarkah terkini setiap murid mengikut tarikh pentaksiran dicipta. Tidak hadir dan belum ditanda bukan sifar dan tidak menggantikan markah terdahulu. Kesukaran pentaksiran mungkin berbeza.')}',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(t('Close', 'Tutup')),
+          ),
+        ],
+      ),
+    );
+    void supportPupils() => assessmentPush(
+      context,
+      Scaffold(
+        appBar: AppBar(
+          title: Text(
+            t('Priority support · below 40%', 'Sokongan keutamaan · bawah 40%'),
+          ),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(
+              t(
+                'A score band guides support; it is not a diagnosis or TP.',
+                'Jalur markah memandu sokongan; bukan diagnosis atau TP.',
+              ),
+            ),
+            for (final r in data.latest.values.where(
+              (r) => r.$4 == ScoreBand.priority,
+            ))
+              ListTile(
+                title: Text(r.$2.name),
+                subtitle: Text('${r.$1.name} · ${r.$3.toStringAsFixed(1)}%'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => assessmentPush(
+                  context,
+                  AssessmentMarkingPage(
+                    store: s,
+                    examId: r.$1.id,
+                    pupilId: r.$2.id,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
     Widget needRow(MapEntry<String, Set<String>> entry) => ListTile(
       contentPadding: EdgeInsets.zero,
       title: Text(
@@ -143,7 +251,11 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
                       Navigator.pop(dialogContext);
                       assessmentPush(
                         context,
-                        PupilReviewPage(store: s, examId: a.id, pupilId: p.id),
+                        AssessmentMarkingPage(
+                          store: s,
+                          examId: a.id,
+                          pupilId: p.id,
+                        ),
                       );
                     },
                   ),
@@ -178,7 +290,7 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
               ),
           ],
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           key: ValueKey('analysis-selector-${_scope.name}-$id'),
           initialValue: id,
@@ -203,52 +315,118 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
               ? null
               : (v) => setState(() => _selected = v),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+            final columns = constraints.maxWidth >= 700 && scale <= 1.3
+                ? 4
+                : constraints.maxWidth >= 300 && scale <= 1.3
+                ? 2
+                : 1;
+            final tiles = [
+              _stat(
+                t('Average score', 'Purata markah'),
+                data.mean == null ? '—' : '${data.mean!.toStringAsFixed(1)}%',
+                AppColors.brand,
+                scoreContext,
+              ),
+              _stat(
+                t('Pupils with marks', 'Murid dengan markah'),
+                '${data.latest.length}/${data.roster.length}',
+                AppColors.brand,
+                scoreContext,
+              ),
+              _stat(
+                t('Pupils needing review', 'Murid perlu disemak'),
+                '${data.pendingPupils}',
+                AppColors.amberInk,
+                pending.isEmpty ? null : reviewWork,
+              ),
+              _stat(
+                t('Priority support · <40%', 'Sokongan utama · <40%'),
+                '${data.count(ScoreBand.priority)}',
+                AppColors.dangerInk,
+                data.count(ScoreBand.priority) == 0 ? null : supportPupils,
+              ),
+            ];
+            return Column(
+              key: const Key('analysis-metrics'),
+              children: [
+                for (var i = 0; i < tiles.length; i += columns)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (
+                            var j = i;
+                            j < i + columns && j < tiles.length;
+                            j++
+                          ) ...[
+                            if (j > i) const SizedBox(width: 8),
+                            Expanded(child: tiles[j]),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+        Text(
+          _scope == AnalysisScope.assessment
+              ? '${t('Selected assessment', 'Pentaksiran terpilih')} · n=${data.latest.length}'
+              : '${t('Latest available marks', 'Markah terkini tersedia')} · n=${data.latest.length}',
+          style: const TextStyle(fontSize: 12, color: AppColors.body),
+        ),
+        const SizedBox(height: 8),
         TeachingCard(
+          key: const Key('analysis-review-status'),
+          accent: pending.isNotEmpty ? AppColors.amberInk : AppColors.brand,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              TeachingStatus(
+                pending.isNotEmpty
+                    ? '${data.pendingPupils} ${t(data.pendingPupils == 1 ? 'pupil needs review' : 'pupils need review', 'murid perlu disemak')} · ${pending.length} ${t(pending.length == 1 ? 'piece of work' : 'pieces of work', 'hasil kerja')}'
+                    : t(
+                        data.exams.isEmpty
+                            ? 'No assessment data yet'
+                            : 'No mandatory reviews waiting',
+                        data.exams.isEmpty
+                            ? 'Belum ada data pentaksiran'
+                            : 'Tiada semakan wajib menunggu',
+                      ),
+                color: data.exams.isEmpty
+                    ? AppColors.body
+                    : pending.isNotEmpty
+                    ? AppColors.amberInk
+                    : AppColors.tealInk,
+              ),
+              const SizedBox(height: 4),
               Text(
-                _scope == AnalysisScope.assessment
+                pending.isNotEmpty || data.optionalUnreviewed > 0
                     ? t(
-                        'Selected assessment and its pupil roster',
-                        'Pentaksiran terpilih dan senarai muridnya',
+                        'Some pupil work has not been reviewed. Learning analysis may be incomplete.',
+                        'Sebahagian kerja murid belum disemak. Analisis pembelajaran mungkin tidak lengkap.',
                       )
                     : t(
-                        'Selected pupils: latest available marks; recorded needs across their assessments.',
-                        'Murid terpilih: markah terkini tersedia; keperluan direkod merentas pentaksiran mereka.',
+                        'No recorded need does not mean mastery.',
+                        'Tiada keperluan direkod bukan bermaksud penguasaan.',
                       ),
               ),
-              const SizedBox(height: 8),
-              Text(
-                '${t('Required reviews outstanding', 'Semakan wajib belum selesai')}: ${required - reviewed}',
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-              Text(
-                t(
-                  'Unscanned or unreviewed work has incomplete diagnostic coverage. No recorded need does not mean mastery.',
-                  'Kerja belum diimbas atau disemak mempunyai liputan diagnostik tidak lengkap. Tiada keperluan direkod bukan bermaksud penguasaan.',
-                ),
-              ),
-              const SizedBox(height: 12),
               if (pending.isNotEmpty)
-                FilledButton.icon(
+                TextButton.icon(
                   key: const Key('analysis-next-action'),
-                  onPressed: () => assessmentPush(
-                    context,
-                    PupilReviewPage(
-                      store: s,
-                      examId: pending.first.$1.id,
-                      pupilId: pending.first.$2.id,
-                    ),
-                  ),
+                  onPressed: reviewWork,
                   icon: const Icon(Icons.rate_review_outlined),
-                  label: Text(
-                    t('Review required pupil work', 'Semak kerja murid wajib'),
-                  ),
+                  label: Text(t('Review pupil work', 'Semak kerja murid')),
                 )
               else if (data.exams.isNotEmpty)
-                FilledButton.icon(
+                TextButton.icon(
                   key: const Key('analysis-next-action'),
                   onPressed: () => assessmentPush(
                     context,
@@ -258,14 +436,14 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
                             initialId: data.exams.last.id,
                             pupilIds: data.roster.keys.toSet(),
                           )
-                        : ResultsMethodPage(store: s, id: data.exams.last.id),
+                        : AssessmentMarkingPage(store:s,examId:data.exams.last.id,pupilId:data.exams.last.pupils.firstWhere((p)=>data.roster.containsKey(p.id)).id),
                   ),
                   icon: const Icon(Icons.arrow_forward),
                   label: Text(
                     hasData
                         ? t(
-                            'Review needs and suggested groups',
-                            'Semak keperluan dan cadangan kumpulan',
+                            'Open learning needs',
+                            'Buka keperluan pembelajaran',
                           )
                         : t('Record marks first', 'Rekod markah dahulu'),
                   ),
@@ -280,48 +458,53 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
             ],
           ),
         ),
-        const SizedBox(height: 20),
-        Wrap(
-          spacing: 12,
-          runSpacing: 12,
+        ExpansionTile(
+          key: const Key('analysis-about'),
+          tilePadding: EdgeInsets.zero,
+          title: Text(t('About these results', 'Tentang keputusan ini')),
           children: [
-            _stat(
-              t('Pupils with marks', 'Murid dengan markah'),
-              hasData
-                  ? '${data.latest.length}/${data.roster.length}'
-                  : '\u2014',
-              AppColors.brand,
+            Text(
+              t(
+                'Marks, learning needs and TP are separate. Unreviewed work limits what can be concluded. No recorded need does not mean mastery. Historical needs may no longer describe the pupil today.',
+                'Markah, keperluan pembelajaran dan TP adalah berasingan. Kerja belum disemak mengehadkan kesimpulan. Tiada keperluan direkod bukan bermaksud penguasaan. Keperluan lama mungkin tidak lagi menggambarkan murid hari ini.',
+              ),
             ),
-            _stat(
-              t('Mean score', 'Purata markah'),
-              data.mean == null ? '—' : '${data.mean!.toStringAsFixed(1)}%',
-              AppColors.teal,
+            Text(
+              '${t('Required reviews completed', 'Semakan wajib selesai')}: $reviewed/$required · ${t('Optional work without a confirmed review', 'Kerja pilihan tanpa semakan disahkan')}: ${data.optionalUnreviewed}',
             ),
-            _stat(
-              t('Assessments', 'Pentaksiran'),
-              data.exams.isEmpty ? '—' : '${data.exams.length}',
-              AppColors.amber,
+            Text(
+              t(
+                'Optional scans at 40% or above are not mandatory. Common needs count distinct pupils with teacher remarks or teacher-confirmed scan evidence, across this scope.',
+                'Imbasan pilihan pada 40% ke atas tidak diwajibkan. Keperluan lazim mengira murid unik dengan catatan guru atau bukti imbasan disahkan guru dalam skop ini.',
+              ),
             ),
-            _stat(
-              t('Required scans reviewed', 'Imbasan wajib disemak'),
-              required == 0 ? '\u2014' : '$reviewed/$required',
-              AppColors.brandLight,
+            TextButton(
+              onPressed: scoreContext,
+              child: Text(
+                t(
+                  'Score calculation and missing marks',
+                  'Pengiraan dan markah tiada',
+                ),
+              ),
             ),
           ],
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 8),
         TeachingCard(
           accent: AppColors.amber,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               teachingSection(
-                t('Recorded learning needs', 'Keperluan pembelajaran direkod'),
+                t(
+                  'Common recorded learning needs',
+                  'Keperluan pembelajaran lazim direkod',
+                ),
               ),
               Text(
                 t(
-                  'Unique pupils per skill across selected assessments. Only teacher-confirmed scan findings and teacher remarks are included. An unrecorded need does not mean mastery.',
-                  'Murid unik setiap kemahiran dalam pentaksiran terpilih. Hanya dapatan imbasan disahkan guru dan catatan guru dikira. Tiada rekod keperluan tidak bermaksud penguasaan.',
+                  'Teacher-recorded evidence · distinct pupils per skill. Tap to inspect.',
+                  'Bukti direkod guru · murid unik setiap kemahiran. Ketik untuk semak.',
                 ),
                 style: const TextStyle(
                   fontSize: 12,
@@ -339,13 +522,13 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
                     ),
                   ),
                 ),
-              ...data.needs.entries.take(3).map(needRow),
+              ...rankedNeeds.take(3).map(needRow),
               if (data.needs.length > 3)
                 ExpansionTile(
                   title: Text(
                     '${t('More recorded skills', 'Kemahiran lain direkod')} (${data.needs.length - 3})',
                   ),
-                  children: data.needs.entries.skip(3).map(needRow).toList(),
+                  children: rankedNeeds.skip(3).map(needRow).toList(),
                 ),
             ],
           ),
@@ -627,24 +810,25 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
     );
   }
 
-  Widget _stat(String title, String value, Color color) => ConstrainedBox(
-    constraints: const BoxConstraints(minWidth: 130),
-    child: TeachingCard(
-      accent: color,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.w800,
-              color: color,
-            ),
+  Widget _stat(String title, String value, Color color, VoidCallback? onTap) =>
+      TeachingActionSurface(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: color,
+                ),
+              ),
+              Text(title, style: const TextStyle(fontSize: 13)),
+            ],
           ),
-          Text(title, style: const TextStyle(fontSize: 12)),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
 }

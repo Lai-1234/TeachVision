@@ -64,7 +64,7 @@ class _TeachingClassesPageState extends State<TeachingClassesPage> {
 
   @override
   Widget build(BuildContext context) => TeachingPageBody(
-    title: widget.store.text('Class & Group', 'Kelas & Kumpulan'),
+    title: widget.store.text('Classes', 'Kelas'),
     subtitle: '',
     children: [
       Wrap(
@@ -96,21 +96,21 @@ class _TeachingClassesPageState extends State<TeachingClassesPage> {
         ],
       ),
       const SizedBox(height: 20),
-      SegmentedButton<bool>(
-        segments: [
-          ButtonSegment(
-            value: false,
-            icon: const Icon(Icons.school_outlined),
-            label: Text(widget.store.text('Classes', 'Kelas')),
-          ),
-          ButtonSegment(
-            value: true,
-            icon: const Icon(Icons.groups_outlined),
-            label: Text(widget.store.text('Study groups', 'Kumpulan belajar')),
-          ),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final groups in [false, true])
+            ChoiceChip(
+              selected: _showGroups == groups,
+              label: Text(
+                groups
+                    ? widget.store.text('Study groups', 'Kumpulan belajar')
+                    : widget.store.text('Classes', 'Kelas'),
+              ),
+              onSelected: (_) => setState(() => _showGroups = groups),
+            ),
         ],
-        selected: {_showGroups},
-        onSelectionChanged: (v) => setState(() => _showGroups = v.single),
       ),
       const SizedBox(height: 20),
       if (!_showGroups) ...[
@@ -517,6 +517,40 @@ class ClassDetailPage extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 16),
+            teachingSection(
+              store.text('Class assessments', 'Pentaksiran kelas'),
+            ),
+            for (final exam in store.assessments.where(
+              (a) => a.classId == classId && a.setupComplete,
+            ))
+              ListTile(
+                key: ValueKey('class-assessment-${exam.id}'),
+                title: Text(exam.name),
+                subtitle: Text(
+                  exam.studyGroupName ??
+                      store.text('Whole class', 'Seluruh kelas'),
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => AssessmentAnalysisPage(
+                      store: store,
+                      initialId: exam.id,
+                    ),
+                  ),
+                ),
+              ),
+            if (!store.assessments.any(
+              (a) => a.classId == classId && a.setupComplete,
+            ))
+              Text(
+                store.text(
+                  'No assessments assigned yet.',
+                  'Belum ada pentaksiran ditugaskan.',
+                ),
+              ),
           ],
         ),
       );

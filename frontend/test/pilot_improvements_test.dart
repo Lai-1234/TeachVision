@@ -1,3 +1,4 @@
+import 'package:teachvision/features/assessment/assessment_marking_page.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -13,7 +14,6 @@ import 'package:teachvision/features/assessment/analysis_overview.dart';
 import 'package:teachvision/features/assessment/curriculum_catalog.dart';
 import 'package:teachvision/features/assessment/evidence_repository.dart';
 import 'package:teachvision/features/assessment/review_coordinator.dart';
-import 'package:teachvision/features/mastery/tp_models.dart';
 import 'package:teachvision/features/mastery/tp_pages.dart';
 import 'package:teachvision/features/teaching/teaching_store.dart';
 import 'package:teachvision/features/teaching/teaching_workspace.dart';
@@ -321,7 +321,7 @@ void main() {
       expect(find.textContaining('Unconfirmed suggestion'), findsNothing);
       await tester.tap(find.textContaining('Aina · Fictional checkpoint'));
       await tester.pumpAndSettle();
-      expect(find.byType(PupilReviewPage), findsOneWidget);
+      expect(find.byType(AssessmentMarkingPage), findsOneWidget);
     },
   );
 
@@ -479,72 +479,41 @@ void main() {
   );
 
   testWidgets(
-    'multi-topic TP requires a topic choice and distinguishes saved undetermined',
+    'assessment TP entry reuses the saved scope without another topic picker',
     (tester) async {
       final s = await reviewFixture(MemoryTeachingStorage());
+      await s.setMissingAssessmentSkills('exam', [
+        curriculumSkills.first.id,
+        curriculumSkills.last.id,
+      ]);
+      await s.putAssessment(
+        s
+            .assessment('exam')
+            .copyWith(
+              guidance: const {
+                'summary': 'Two-topic fictional assessment.',
+                'questionCount': 2,
+                'checks': [
+                  {'id': 'reason', 'prompt': 'Did the pupil explain a method?'},
+                ],
+              },
+            ),
+      );
       await tester.pumpWidget(
         MaterialApp(
           home: TpReviewPage(
             store: s,
             classId: 'class',
             pupilId: 'a',
-            initialSkillIds: [
-              curriculumSkills.firstWhere((s) => s.code.startsWith('1.')).id,
-              curriculumSkills.firstWhere((s) => s.code.startsWith('2.')).id,
-            ],
+            examId: 'exam',
           ),
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('tp-choose-topic')), findsOneWidget);
-      final dropdown = tester.widget<DropdownButtonFormField<String>>(
-        find.byKey(const Key('tp-topic')),
-      );
-      expect(dropdown.initialValue, isNull);
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: TpClassPanel(
-              store: s,
-              classId: 'class',
-              pupilIds: {'a'},
-              showAcrossAssessments: true,
-            ),
-          ),
-        ),
-      );
-      await tester.tap(find.byKey(const Key('tp-class-class')));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('No judgement recorded'), findsOneWidget);
-      await s.recordTp(
-        classId: 'class',
-        pupilId: 'a',
-        tpScope: TpScope.overall,
-        level: null,
-        descriptor: '',
-        curriculumReference: 'Fictional reference',
-        reason: 'More evidence needed',
-        teacherName: 'Fictional teacher',
-        learningReviewed: false,
-      );
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: TpClassPanel(
-              key: const Key('updated'),
-              store: s,
-              classId: 'class',
-              pupilIds: {'a'},
-              showAcrossAssessments: true,
-            ),
-          ),
-        ),
-      );
-      await tester.tap(find.byKey(const Key('tp-class-class')));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('No judgement recorded'), findsNothing);
-      expect(find.textContaining('Not yet determined'), findsOneWidget);
-      expect(find.textContaining('across assessments'), findsOneWidget);
+      expect(find.byType(AssessmentMarkingPage), findsOneWidget);
+      expect(find.byKey(const Key('tp-topic')), findsNothing);
+      expect(find.text('Overall mathematics'), findsNothing);
+      expect(s.tpJudgements, isEmpty);
     },
   );
 
@@ -589,6 +558,8 @@ void main() {
             200,
             scrollable: find.byType(Scrollable).first,
           );
+          await tester.ensureVisible(find.byKey(const Key('tutorial-next')));
+          await tester.pumpAndSettle();
           await tester.tap(find.byKey(const Key('tutorial-next')));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
@@ -625,9 +596,7 @@ void main() {
         expect(find.byKey(const Key('analysis-next-action')), findsOneWidget);
         expect(
           find.textContaining(
-            language == 'en'
-                ? 'Required reviews outstanding'
-                : 'Semakan wajib belum selesai',
+            language == 'en' ? 'pupil needs review' : 'murid perlu disemak',
           ),
           findsOneWidget,
         );

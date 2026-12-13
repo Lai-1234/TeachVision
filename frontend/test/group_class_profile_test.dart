@@ -204,12 +204,13 @@ void main() {
       await tap(tester, find.text('Profile').last);
       await capture(tester, key, 'profile-en');
       expect(find.textContaining('JSON'), findsNothing);
-      expect(find.text('Cikgu Nur Aina'), findsOneWidget);
+      expect(find.text('Teacher'), findsWidgets);
       await tap(tester, find.byKey(const Key('edit-teacher-profile')));
       await tester.enterText(
         find.byKey(const Key('teacher-name')),
         'Cikgu Farah',
       );
+      await tester.enterText(find.byKey(const Key('teacher-school')), 'Fictional primary school');
       await tap(tester, find.byKey(const Key('save-teacher-profile')));
       expect(store.teacherProfile!.name, 'Cikgu Farah');
       expect(find.text('Cikgu Farah'), findsOneWidget);

@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+abstract final class AppSpace {
+  static const xs = 4.0, sm = 8.0, md = 12.0, page = 16.0, lg = 24.0, xl = 32.0;
+  static const radius = 14.0, touch = 48.0;
+}
+
 /// Matte titanium colours: white surfaces with restrained steel, bronze,
 /// copper and green accents. Existing token names preserve component styling.
 abstract final class AppColors {
@@ -13,14 +18,14 @@ abstract final class AppColors {
   static const danger = Color(0xFF82565D);
   static const amber = Color(0xFF8D745B);
 
-  static const background = Color(0xFFFFFFFF);
+  static const background = Color(0xFFF5F7FB);
   static const surface = Colors.white;
   static const surfaceTint = Color(0xFFFFFFFF);
   static const ink = Color(0xFF262C30);
   static const body = Color(0xFF454E54);
   static const muted = Color(0xFF647078);
   static const border = Color(0xFFDFE3E5);
-  static const outline = Color(0xFFA7B0B5);
+  static const outline = Color(0xFF758189);
   static const onDark = Colors.white;
   static const onDarkMuted = Color(0xB3FFFFFF);
   static const glass = Color(0x12FFFFFF);
@@ -96,16 +101,36 @@ abstract final class TeachVisionTheme {
     );
     final fieldBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
-      borderSide: const BorderSide(color: AppColors.border),
+      borderSide: const BorderSide(color: AppColors.outline),
     );
 
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.background,
       canvasColor: AppColors.surface,
-      textTheme: base.textTheme.apply(
-        bodyColor: AppColors.ink,
-        displayColor: AppColors.ink,
-      ),
+      textTheme: base.textTheme
+          .apply(bodyColor: AppColors.ink, displayColor: AppColors.ink)
+          .copyWith(
+            headlineLarge: base.textTheme.headlineLarge!.copyWith(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: AppColors.ink,
+            ),
+            headlineMedium: base.textTheme.headlineMedium!.copyWith(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: AppColors.ink,
+            ),
+            headlineSmall: base.textTheme.headlineSmall!.copyWith(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: AppColors.ink,
+            ),
+            titleLarge: base.textTheme.titleLarge!.copyWith(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: AppColors.ink,
+            ),
+          ),
       dividerColor: AppColors.border,
       cardTheme: const CardThemeData(
         color: AppColors.surface,
@@ -126,7 +151,7 @@ abstract final class TeachVisionTheme {
         backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
         indicatorColor: const Color(0xFFE9EEF1),
-        height: 76,
+        height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
             color: states.contains(WidgetState.selected)
@@ -148,6 +173,7 @@ abstract final class TeachVisionTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          minimumSize: const Size(48, 48),
           backgroundColor: AppColors.gold,
           foregroundColor: AppColors.onDark,
           disabledBackgroundColor: AppColors.border,
@@ -163,6 +189,7 @@ abstract final class TeachVisionTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
+          minimumSize: const Size(48, 48),
           foregroundColor: AppColors.brand,
           backgroundColor: AppColors.surfaceTint,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
@@ -174,6 +201,7 @@ abstract final class TeachVisionTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
+          minimumSize: const Size(48, 48),
           foregroundColor: AppColors.brand,
           backgroundColor: AppColors.surfaceTint,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),

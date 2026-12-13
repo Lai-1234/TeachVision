@@ -70,6 +70,7 @@ class _YearSixDiscoverPageState extends State<YearSixDiscoverPage> {
         const SizedBox(height: 20),
         DropdownButtonFormField<String>(
           key: const Key('discover-language'),
+          isExpanded: true,
           initialValue: lang,
           decoration: InputDecoration(
             labelText: t('Materials language', 'Bahasa bahan'),

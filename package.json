@@ -1,0 +1,14 @@
+{
+  "name": "teachvision-deployment",
+  "private": true,
+  "engines": { "node": ">=22.22.0" },
+  "scripts": {
+    "test:database": "node --test scripts/test_supabase_schema.mjs",
+    "cloud:check": "wrangler deploy --dry-run",
+    "cloud:deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "wrangler": "4.173.1"
+  }
+}

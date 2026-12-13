@@ -217,7 +217,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('No results yet'), findsNothing);
         expect(
-          find.text(language == 'ms' ? 'Purata markah' : 'Mean score'),
+          find.text(language == 'ms' ? 'Purata markah' : 'Average score'),
           findsOneWidget,
         );
         await openPilotDetails(tester, 'analysis-score-details');
@@ -384,8 +384,8 @@ void main() {
             .barGroups,
         isEmpty,
       );
-      await revealPilot(tester, find.text('Mean score'));
-      expect(find.text('Mean score'), findsOneWidget);
+      await revealPilot(tester, find.text('Average score'));
+      expect(find.text('Average score'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

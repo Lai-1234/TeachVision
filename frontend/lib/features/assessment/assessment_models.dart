@@ -202,7 +202,9 @@ class PupilResult {
     this.error = '',
     this.reviewedAt,
     this.history = const [],
+    this.marking = const {},
   });
+  final Map<String, dynamic> marking;
   final String pupilId, origin, reviewNote, error;
   final String? marks;
   final ResultStatus status;
@@ -225,7 +227,9 @@ class PupilResult {
     DateTime? reviewedAt,
     bool clearReview = false,
     List<Map<String, dynamic>>? history,
+    Map<String, dynamic>? marking,
   }) => PupilResult(
+    marking: marking ?? this.marking,
     pupilId: pupilId,
     marks: status != null && status != ResultStatus.marked
         ? null
@@ -243,6 +247,7 @@ class PupilResult {
   );
   Map<String, dynamic> toJson() => {
     'pupilId': pupilId,
+    'marking': marking,
     'marks': marks,
     'status': status.name,
     'origin': origin,
@@ -257,6 +262,7 @@ class PupilResult {
   };
   factory PupilResult.fromJson(Map<String, dynamic> j) => PupilResult(
     pupilId: j['pupilId'] as String,
+    marking: Map<String, dynamic>.from(j['marking'] as Map? ?? {}),
     marks: j['marks'] as String?,
     status: ResultStatus.values.byName(j['status'] as String),
     origin: j['origin'] as String? ?? 'manual',
@@ -300,7 +306,13 @@ class ClassAssessment {
     this.dueAt,
     this.completedAt,
     this.skillIds = const [],
+    this.studyGroupId,
+    this.studyGroupName,
+    this.setupFlowVersion = 1,
+    this.questionDraft,
+    this.guidance,
   });
+  final Map<String, dynamic>? guidance;
   final String id, classId, name, maximum;
   final List<ClassPupil> pupils;
   final SchoolSettings settings;
@@ -312,6 +324,17 @@ class ClassAssessment {
   final int setupStep;
   final String paperText, schemeText;
   final List<String> skillIds;
+  final String? studyGroupId, studyGroupName;
+  final int setupFlowVersion;
+  final Map<String, dynamic>? questionDraft;
+  int get setupTotalSteps => 3;
+  int get setupDisplayStep => setupFlowVersion >= 2
+      ? setupStep.clamp(0, 2)
+      : setupStep >= 3
+      ? 2
+      : setupStep > 0
+      ? 1
+      : 0;
   bool get hasPaper => paper != null || paperText.trim().isNotEmpty;
   bool get hasScheme => scheme != null || schemeText.trim().isNotEmpty;
   bool get canAnalyse => setupComplete && scoredCount > 0;
@@ -348,7 +371,15 @@ class ClassAssessment {
     DateTime? dueAt,
     DateTime? completedAt,
     List<String>? skillIds,
+    String? studyGroupId,
+    String? studyGroupName,
+    bool clearStudyGroup = false,
+    int? setupFlowVersion,
+    Map<String, dynamic>? questionDraft,
+    bool clearQuestionDraft = false,
+    Map<String, dynamic>? guidance,
   }) => ClassAssessment(
+    guidance: guidance ?? this.guidance,
     id: id,
     classId: classId ?? this.classId,
     name: name ?? this.name,
@@ -366,6 +397,14 @@ class ClassAssessment {
     dueAt: dueAt ?? this.dueAt,
     completedAt: completedAt ?? this.completedAt,
     skillIds: skillIds ?? this.skillIds,
+    studyGroupId: clearStudyGroup ? null : studyGroupId ?? this.studyGroupId,
+    studyGroupName: clearStudyGroup
+        ? null
+        : studyGroupName ?? this.studyGroupName,
+    setupFlowVersion: setupFlowVersion ?? this.setupFlowVersion,
+    questionDraft: clearQuestionDraft
+        ? null
+        : questionDraft ?? this.questionDraft,
   );
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -385,8 +424,16 @@ class ClassAssessment {
     'dueAt': dueAt?.toIso8601String(),
     'completedAt': completedAt?.toIso8601String(),
     'skillIds': skillIds,
+    'studyGroupId': studyGroupId,
+    'studyGroupName': studyGroupName,
+    'setupFlowVersion': setupFlowVersion,
+    'questionDraft': questionDraft,
+    'guidance': guidance,
   };
   factory ClassAssessment.fromJson(Map<String, dynamic> j) => ClassAssessment(
+    guidance: j['guidance'] == null
+        ? null
+        : Map<String, dynamic>.from(j['guidance'] as Map),
     id: j['id'] as String,
     classId: j['classId'] as String,
     name: j['name'] as String,
@@ -402,6 +449,12 @@ class ClassAssessment {
     paperText: j['paperText'] as String? ?? '',
     schemeText: j['schemeText'] as String? ?? '',
     skillIds: List<String>.from(j['skillIds'] as List? ?? []),
+    studyGroupId: j['studyGroupId'] as String?,
+    studyGroupName: j['studyGroupName'] as String?,
+    setupFlowVersion: j['setupFlowVersion'] as int? ?? 1,
+    questionDraft: j['questionDraft'] == null
+        ? null
+        : Map<String, dynamic>.from(j['questionDraft'] as Map),
     dueAt: DateTime.tryParse(j['dueAt'] as String? ?? ''),
     completedAt: DateTime.tryParse(j['completedAt'] as String? ?? ''),
     pupils: (j['pupils'] as List)

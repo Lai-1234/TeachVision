@@ -411,8 +411,8 @@ void main() {
         expect(
           find.text(
             language == 'ms'
-                ? 'Analisis kerja tersimpan'
-                : 'Analyse saved work',
+                ? 'Tanda kerja murid'
+                : 'Mark pupil work',
           ),
           findsOneWidget,
         );

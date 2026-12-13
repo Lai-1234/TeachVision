@@ -10,41 +10,43 @@ Teachers enter marks, check AI suggestions and make the final decisions. The app
 
 | Workspace | Features |
 | --- | --- |
-| **Assessments** | Create and resume assessment drafts; attach a question paper and answer scheme as text, images or PDFs; confirm and lock setup; enter marks manually or import results; attach marked pupil work and review AI suggestions. |
+| **Assessments** | Mark each pupil in one form with teacher notes, marks/partial credit, correct counts, conditional photos and teacher-confirmed AI/TP suggestions. Choose a class or study group; resume a three-stage draft; add questions and answers together as text, images or PDFs, or create a teacher-reviewed AI question draft; confirm and lock setup; enter/import marks and review marked pupil work. |
 | **Analysis** | Explore assessment, class and study-group results, score bands, learning-needs heatmaps, evidence and follow-up records. Absent and unmarked results remain distinct from zero. |
-| **Class & Group** | Manage classes and pupil rosters, create temporary study groups, assign teaching materials and record follow-up observations. |
+| **Classes** | Manage classes and pupil rosters, create temporary study groups, assign teaching materials and record follow-up observations. |
 | **Discover** | Browse original English and Bahasa Melayu teaching materials and questions across eight topics and 38 learning standards; bookmark resources; compile editable worksheets from the question bank. |
 | **Profile** | Manage teacher details and language settings, access teaching records, reopen the guided tutorial, and sign up or sign in through Firebase Authentication. |
 
 The workspace also supports PDF exports and teacher-recorded **Tahap Penguasaan (TP1-TP6)** judgements with evidence, reasons and history. Marks and AI findings never automatically determine TP.
 
-AI review accepts marked-work images with the assessment paper and scheme, returns tentative findings with visible evidence and checking tasks, and requires teacher confirmation. The current worksheet builder uses the question bank; it does not generate questions through AI.
+AI review accepts marked-work images with the assessment paper and scheme, returns tentative findings with visible evidence and checking tasks, and requires teacher confirmation. In assessment setup, a separate AI draft feature can create new objective, subjective or mixed questions from a teacher request and the selected audience's recorded needs. Questions, answers and marks require teacher review before application. Discover's worksheet builder still compiles the existing question bank; it does not call the new generator.
 
 ## How it works
 
 ```text
-Flutter teacher workspace
-  |-- Local workspace records and evidence files on the current device/browser
-  |-- Firebase Authentication for optional teacher accounts
-  |-- FastAPI /review-assessment/
-        |-- Validates attachments, response schema and curriculum references
-        |-- Calls Google Gemini for draft review suggestions
-        `-- Returns findings for teacher review and local saving
+Flutter teacher workspace (Cloudflare static hosting)
+  |-- Firebase Authentication: existing teacher accounts, required sign-in
+  |-- Browser/device recovery copy
+  `-- Authenticated FastAPI backend (Render deployment prepared)
+        |-- Supabase PostgreSQL: private account workspace and archives
+        |-- Supabase private Storage: immutable assessment/pupil files
+        `-- Gemini: draft suggestions; teacher confirms TP and learning needs
 ```
 
-The active teaching workspace stores records locally, separately for guest mode and each account. Signing in does not migrate guest records or synchronise work across devices. Existing Firestore/Storage services and earlier API routes remain in the repository, but they are not a description of how the current workspace stores its teaching records.
+The local app now uses Supabase for private records/files after 20 live synthetic API checks. All 123 existing Firestore documents are checksum-verified in a restricted historical archive. **Public frontend/API hosting is still pending; the local app needs the laptop running.** Firebase Storage billing is not required by the Supabase path. Firebase Authentication remains in place to preserve teacher identities; this is not a Supabase Auth migration. See the [14 December migration report](docs/plans/teachvision-supabase-migration-2026-12-14.md). Reopen a workspace to load another device's updates; revision checks prevent stale saves from silently replacing newer work.
+
+See [cloud setup and migration](docs/plans/teachvision-cloud-deployment-2026-12-13.md) for account setup, safe migration, deployment commands, actual checks and remaining live verification.
 
 ## Technology
 
 - **Frontend:** Flutter, Dart, Material Design, charts, local evidence storage and PDF generation.
 - **Backend:** Python, FastAPI, Uvicorn and Pydantic.
 - **AI:** Google Gemini through `google-genai`; the default configured model is `gemini-2.5-flash`.
-- **Accounts and existing integrations:** Firebase Authentication, Firestore and Cloud Storage.
+- **Cloud target:** Cloudflare static assets, Render FastAPI, Supabase PostgreSQL/private Storage, existing Firebase Authentication.
 - **Checks:** Flutter analysis and tests; Python pytest tests.
 
 ## Run locally
 
-The project was checked locally with Flutter 3.47.8, Dart 3.13.7 and Python 3.13.14. The frontend requires Dart `^3.12.0`; backend dependencies are listed in `backend/requirements.txt` and are not version-pinned.
+The frontend requires Dart `^3.12.0`; tested direct backend dependencies are pinned in `backend/requirements.txt`. Cloudflare deployment tooling requires Node 22.22 or newer. Docker targets Python 3.12; the image still needs a real Docker build check.
 
 ### 1. Open the teacher workspace
 
@@ -55,9 +57,9 @@ flutter pub get
 flutter run -d chrome --web-port 8080 --dart-define=APP_ENV=dev
 ```
 
-Open `http://localhost:8080/?preview=teaching` for the guest preview. A fictional demo workspace is installed once per local workspace; it contains synthetic pupil work and prewritten example findings. Installing the demo does not call the AI provider. See [Demo data](frontend/DEMO_DATA.md).
+Open `http://localhost:8080/` and sign in with your teacher account. The working app does not install fictional records. Existing example records are archived separately when older browser work is imported.
 
-Local records, teaching materials and the question-bank worksheet builder can be explored without the AI backend. AI review requires the backend and provider access. Account features require a configured Firebase project; configure your own project with FlutterFire rather than relying on the checked-in development configuration.
+The working workspace requires its authenticated backend. AI features also require Gemini access. The checked-in Firebase configuration identifies the existing development account project; it does not contain an admin secret.
 
 ### 2. Start the AI backend
 
@@ -69,7 +71,7 @@ python -m venv venv
 Copy-Item .env.example .env
 ```
 
-Set `GEMINI_API_KEY` in `.env`, configure your Firebase storage bucket and allowed origins, and place your Firebase service-account key at `backend/firebase-admin-key.json`. These private files are ignored by Git. The current backend startup requires both Gemini configuration and the Firebase admin key, including for the active review route.
+Set `GEMINI_API_KEY`, allowed origins and the Supabase URL/server secret in `.env`, and place your Firebase service-account key at `backend/firebase-admin-key.json`. The current workspace uses `WORKSPACE_PROVIDER=supabase`; the older Firestore adapter remains available for development/migration. Follow the cloud guide when configuring a new project. Private configuration is ignored by Git. The active workspace does not require a Firebase Storage bucket.
 
 ```powershell
 .\venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1 --port 8001
@@ -98,19 +100,23 @@ From `backend`, using the configured local environment:
 .\venv\Scripts\python.exe -m pytest -q
 ```
 
-The review tests mock provider responses. The existing `test_main.py` also constructs a Firebase credential object during import, so its current test setup needs the local admin-key file even though Firebase service calls are mocked.
+Automated backend tests mock credentials, Firebase calls, hosted Storage and AI responses; no admin-key file or paid AI request is needed. SQL checks execute the real Supabase migration in disposable PostgreSQL via `npm run test:database`. These checks do not establish teacher usability or AI accuracy.
 
 ## Prototype status
 
 The implemented workflow includes assessment setup, results import, AI-review confirmation, scoped analysis, teaching assignments, follow-up records, TP recording and PDF export. English and Bahasa Melayu materials are implemented; Chinese and Tamil packs are not.
 
-Automated checks and a bounded synthetic live smoke run do not establish diagnostic accuracy, teacher time savings or improved pupil learning. Teacher evaluation, physical-device checks and production hardening remain separate work. The current backend retains earlier endpoints that need authentication and ownership hardening before public deployment or real pupil use. TP records are local teacher judgements, not an official KPM submission system.
+Automated checks and bounded synthetic live smoke runs do not establish diagnostic accuracy, teacher time savings or improved pupil learning. Teacher evaluation, physical-device checks and production deployment remain separate work. The cloud API requires teacher authentication, and the retired Firestore-writing endpoints are disabled whenever Supabase is selected. TP records are teacher judgements saved with the account's workspace, not an official KPM submission system.
 
 ## Project guide
 
 - [Current workflow and storage limits](frontend/TEACHING_PREVIEW.md)
 - [Pilot implementation and verification](docs/plans/teachvision-pilot-improvements-verification.md)
 - [Synthetic live AI-review baseline](docs/plans/teachvision-pilot-live-baseline.md)
+- [Assessment and visual refresh record](docs/plans/teachvision-assessment-refresh-2026-12-12.md)
+- [HCI refresh implementation and verification](docs/plans/teachvision-hci-results-2026-12-13.md)
+- [Unified marking and Firebase implementation record](docs/plans/teachvision-unified-marking-2026-12-13.md)
+- [Cloudflare/Supabase deployment and migration](docs/plans/teachvision-cloud-deployment-2026-12-13.md)
 - [Teacher-recorded TP design](docs/specs/2026-11-15-teacher-tp-recording.md)
 - [Curriculum research and provenance](docs/research/year6-2026-10-21/README.md)
 - [Earlier readiness review](docs/project-status-2026-11-14.md) - historical findings and remaining deployment work.

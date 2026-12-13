@@ -1,3 +1,4 @@
+import '../assessment/assessment_marking_page.dart';
 import 'package:flutter/material.dart';
 import '../assessment/assessment_pages.dart';
 import '../assessment/assessment_models.dart';
@@ -6,7 +7,7 @@ import 'progress_pages.dart';
 import 'teaching_store.dart';
 import 'teaching_widgets.dart';
 
-const teachingTutorialVersion = 1;
+const teachingTutorialVersion = 2;
 
 class TeachingTutorialPage extends StatefulWidget {
   const TeachingTutorialPage({
@@ -47,7 +48,7 @@ class _TeachingTutorialPageState extends State<TeachingTutorialPage> {
               )
               .firstOrNull ??
           a.pupils.first;
-      page = PupilReviewPage(store: s, examId: a.id, pupilId: p.id);
+      page = AssessmentMarkingPage(store: s, examId: a.id, pupilId: p.id);
     }
     if (_step == 5 && s.interventions.isNotEmpty) {
       page = InterventionDetailPage(store: s, id: s.interventions.first.id);
@@ -80,8 +81,8 @@ class _TeachingTutorialPageState extends State<TeachingTutorialPage> {
       (
         t('Prepare an assessment', 'Sediakan pentaksiran'),
         t(
-          'Add the question paper and answer scheme. Drafts save as you work; confirmation locks the setup. Selecting curriculum standards does not determine TP.',
-          'Tambah kertas soalan dan skema jawapan. Draf disimpan semasa bekerja; pengesahan mengunci persediaan. Memilih standard kurikulum tidak menentukan TP.',
+          'Choose a class or study group. Add questions and answers on one page, or generate an AI draft. Review AI questions and answers before applying. Final confirmation locks the setup.',
+          'Pilih kelas atau kumpulan. Tambah soalan dan jawapan pada satu halaman, atau jana draf AI. Semak soalan dan jawapan AI sebelum guna. Pengesahan akhir mengunci persediaan.',
         ),
       ),
       (

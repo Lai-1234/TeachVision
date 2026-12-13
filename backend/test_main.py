@@ -7,6 +7,8 @@ from unittest.mock import MagicMock, patch
 
 # Patch firebase_admin before main.py is imported so it doesn't need real credentials
 with patch("firebase_admin.initialize_app"), \
+     patch("deployment.account_credentials", return_value=MagicMock()), \
+     patch("firebase_admin.credentials.Certificate", side_effect=AssertionError("Tests must not read an admin key")), \
      patch("firebase_admin.firestore.client", return_value=MagicMock()), \
      patch("firebase_admin.storage.bucket", return_value=MagicMock()):
     from main import QuestionDiagnosis, extract_json_object, extract_json_array
