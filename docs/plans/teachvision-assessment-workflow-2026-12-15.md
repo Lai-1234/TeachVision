@@ -47,3 +47,11 @@ Physical iPhone Safari keyboard/safe-area behaviour, real camera/file picking, l
 Automated success does not establish classroom usability or AI accuracy. Live AI content generation was not required for this UI release.
 
 Final static analysis reported no issues. After the 226-test full run, all 13 focused workflow tests passed, including an additional TP help test verifying TP1?TP6 remain accessible and website addresses are absent.
+
+## Published build
+Implementation commit 608de61 is pushed to GitHub main.
+Cloudflare deployment eaa5450f-9359-49a0-b196-28ed297de22e completed successfully.
+Production JavaScript SHA256 is 03a82a8d5335b057ec6a31d8a9e584568b256ebc6292310c89b76f7f6602231a.
+The live manifest and downloaded JavaScript matched the local release build.
+Public app https://teachvision.teachvision-deployment.workers.dev
+The existing Render backend continues serving the API.
