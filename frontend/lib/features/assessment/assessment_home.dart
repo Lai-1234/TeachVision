@@ -1,5 +1,4 @@
 import '../teaching/pack_activity.dart';
-import 'assessment_marking_page.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../teaching/teaching_store.dart';
@@ -9,20 +8,22 @@ import 'assessment_setup.dart';
 import 'assessment_pages.dart';
 import 'assessment_progress.dart';
 
+enum _AssessmentList { current, drafts, completed }
+
 class AssessmentTodayPage extends StatefulWidget {
-  const AssessmentTodayPage({super.key, required this.store});
+  const AssessmentTodayPage({super.key, required this.store})
+    : _list = _AssessmentList.current;
+  const AssessmentTodayPage._collection(this.store, this._list);
+  final _AssessmentList _list;
   final TeachingStore store;
   @override
   State<AssessmentTodayPage> createState() => _AssessmentTodayPageState();
 }
 
 class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
-  final _expanded = <String>{'assessments', 'drafts'};
-  String _query = '',
-      _status = 'progress',
-      _class = '',
-      _group = '',
-      _sort = 'latest';
+  int _shown = 3;
+  bool _searchOpen = false;
+  String _query = '', _class = '', _group = '', _sort = 'latest';
   bool _filters = false;
   bool? _lastDemoView;
   final _search = TextEditingController();
@@ -34,123 +35,46 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
 
   TeachingStore get store => widget.store;
   String t(String en, String ms) => store.text(en, ms);
-  Widget section(
-    String id,
-    String title,
-    List<Widget> rows,
-    Color accent, {
-    String? detail,
-  }) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Material(
-          color: AppColors.section,
-          borderRadius: BorderRadius.circular(12),
-          child: InkWell(
-            key: ValueKey('home-section-$id'),
-            borderRadius: BorderRadius.circular(12),
-            onTap: () => setState(
-              () => _expanded.contains(id)
-                  ? _expanded.remove(id)
-                  : _expanded.add(id),
-            ),
-            child: Semantics(
-              expanded: _expanded.contains(id),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Text(
-                            title,
-                            style: AppType.section.copyWith(
-                              color: AppColors.purple,
-                            ),
-                          ),
-                          if (detail != null)
-                            Text(detail, style: AppType.supporting),
-                        ],
-                      ),
-                    ),
-                    Text(
-                      '${rows.length}',
-                      style: AppType.action.copyWith(color: accent),
-                    ),
-                    const SizedBox(width: 6),
-                    Icon(
-                      _expanded.contains(id)
-                          ? Icons.expand_less
-                          : Icons.expand_more,
-                      size: 20,
-                    ),
-                  ],
-                ),
-              ),
+  bool get home => widget._list == _AssessmentList.current;
+
+  void openCollection(_AssessmentList list) {
+    assessmentPush(
+      context,
+      ListenableBuilder(
+        listenable: store,
+        builder: (_, _) => Scaffold(
+          appBar: AppBar(
+            title: Text(
+              list == _AssessmentList.drafts
+                  ? t('Drafts', 'Draf')
+                  : t('Completed assessments', 'Pentaksiran selesai'),
             ),
           ),
+          body: AssessmentTodayPage._collection(store, list),
         ),
-        if (rows.isEmpty && _expanded.contains(id))
-          const Padding(
-            padding: EdgeInsets.all(14),
-            child: Text('—', style: TextStyle(color: AppColors.muted)),
-          )
-        else if (_expanded.contains(id)) ...[
-          const SizedBox(height: 8),
-          Material(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(12),
-            child: Column(
-              children: [
-                for (var i = 0; i < rows.length; i++) ...[
-                  if (i > 0)
-                    const Divider(height: 1, indent: 16, endIndent: 16),
-                  rows[i],
-                ],
-              ],
-            ),
-          ),
-        ],
-      ],
-    ),
-  );
-  Widget examRow(ClassAssessment exam) {
-    final p = AssessmentProgress(exam);
-    final name = exam.name.isEmpty
+      ),
+    );
+  }
+
+  Widget examRow(ClassAssessment exam, DateTime now) {
+    final progress = AssessmentProgress(exam);
+    final name = exam.name.trim().isEmpty
         ? t('Untitled assessment', 'Pentaksiran tanpa tajuk')
         : exam.name;
-    final audience = [
-      store.classById(exam.classId)?.name ?? '',
-      if (exam.studyGroupName != null) exam.studyGroupName!,
-    ].where((v) => v.isNotEmpty).join(' · ');
-    final status = TeachingStatus(
-      p.label(store.settings),
-      color: p.state == AssessmentProgressState.completed
-          ? AppColors.tealInk
-          : p.state == AssessmentProgressState.inProgress
-          ? AppColors.amberInk
-          : AppColors.body,
-    );
-    final marked = Text(
-      exam.setupComplete
-          ? '${t('Marked', 'Ditanda')} ${p.marked}/${exam.pupils.length}${p.absent == 0 ? '' : ' · ${p.absent} ${t('absent', 'tidak hadir')}'}'
-          : '${t('Setup', 'Persediaan')} ${exam.setupDisplayStep + 1}/3',
-      style: const TextStyle(fontSize: 13),
-    );
-    final date = Text(
-      exam.dueAt == null
-          ? t('No due date', 'Tiada tarikh akhir')
-          : '${t('Due', 'Tarikh akhir')} ${teachingDateTime(exam.dueAt!).split(',').first}',
-      style: const TextStyle(fontSize: 13, color: AppColors.body),
-    );
+    final audience = store.classById(exam.classId)?.name ?? '';
+    final due = exam.dueAt;
+    final dueSoon =
+        home &&
+        due != null &&
+        !due.isBefore(now) &&
+        due.isBefore(now.add(const Duration(days: 7)));
+    final color = switch (progress.state) {
+      AssessmentProgressState.completed => AppColors.tealInk,
+      AssessmentProgressState.inProgress => AppColors.amberInk,
+      _ => AppColors.muted,
+    };
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.only(bottom: 6),
       child: TeachingActionSurface(
         actionKey: ValueKey(
           'home-${exam.setupComplete ? 'assessment' : 'draft'}-${exam.id}',
@@ -162,83 +86,60 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
               : AssessmentSetupPage(store: store, id: exam.id),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: LayoutBuilder(
-            builder: (context, c) {
-              if (c.maxWidth >= 640 &&
-                  MediaQuery.textScalerOf(context).scale(14) <= 19) {
-                return Row(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      flex: 4,
-                      child: Text(
-                        name,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
+                    Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        if (audience.isNotEmpty)
+                          Text(audience, style: AppType.supporting),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ExcludeSemantics(
+                              child: Icon(Icons.circle, size: 8, color: color),
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                progress.label(store.settings),
+                                style: AppType.supporting,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(flex: 3, child: Text(audience)),
-                    Expanded(
-                      flex: 3,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [status, const SizedBox(height: 4), marked],
-                      ),
-                    ),
-                    Expanded(flex: 2, child: date),
-                    const Icon(Icons.chevron_right),
-                  ],
-                );
-              }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          name,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                        if (dueSoon)
+                          Text(
+                            t('Due soon', 'Hampir tamat'),
+                            style: AppType.supporting.copyWith(
+                              color: AppColors.amberInk,
+                            ),
                           ),
-                        ),
-                      ),
-                      const Icon(Icons.chevron_right),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 6,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(audience, style: const TextStyle(fontSize: 13)),
-                      status,
-                      marked,
-                      date,
-                    ],
-                  ),
-                  if (exam.setupComplete)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: LinearProgressIndicator(
-                        value: p.fraction,
-                        minHeight: 4,
-                        backgroundColor: AppColors.border,
-                        semanticsLabel: t(
-                          'Pupils with marks',
-                          'Murid dengan markah',
-                        ),
-                        semanticsValue: '${(p.fraction * 100).round()}%',
-                      ),
+                      ],
                     ),
-                ],
-              );
-            },
+                  ],
+                ),
+              ),
+              const SizedBox(width: 4),
+              const Icon(Icons.chevron_right, size: 18, color: AppColors.muted),
+            ],
           ),
         ),
       ),
@@ -252,41 +153,22 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
       _group = '';
       _lastDemoView = store.showDemoRecords;
     }
-    final reviews = <Widget>[
-      for (final a in store.assessments.where(
-        (a) => a.setupComplete && store.visibleClass(a.classId),
-      ))
-        for (final p in a.pupils)
-          if (needsTeacherReview(a, p.id))
-            ListTile(
-              key: ValueKey('home-review-${a.id}-${p.id}'),
-              title: Text(p.name),
-              subtitle: Text(
-                '${a.name} · ${a.result(p.id).files.isEmpty ? t('Add work or notes', 'Tambah kerja atau catatan') : t('Check pupil work', 'Semak kerja murid')}',
-              ),
-              onTap: () => assessmentPush(
-                context,
-                AssessmentMarkingPage(
-                  store: store,
-                  examId: a.id,
-                  pupilId: p.id,
-                ),
-              ),
-            ),
-    ];
-    final visible = store.assessments
-        .where((a) => store.visibleClass(a.classId))
-        .toList();
-    final list = visible.where((a) => a.setupComplete).where((a) {
+    final list = store.assessments.where((a) {
+      if (!store.visibleClass(a.classId)) return false;
       final state = AssessmentProgress(a).state;
-      return ('${a.name} ${store.classById(a.classId)?.name ?? ''} ${a.studyGroupName ?? ''}'
-              .toLowerCase()
-              .contains(_query.trim().toLowerCase())) &&
+      final belongs = switch (widget._list) {
+        _AssessmentList.drafts => state == AssessmentProgressState.draft,
+        _AssessmentList.completed => state == AssessmentProgressState.completed,
+        _AssessmentList.current =>
+          state == AssessmentProgressState.ready ||
+              state == AssessmentProgressState.inProgress,
+      };
+      return belongs &&
           (_class.isEmpty || a.classId == _class) &&
           (_group.isEmpty || a.studyGroupId == _group) &&
-          (_status == 'completed'
-              ? state == AssessmentProgressState.completed
-              : state != AssessmentProgressState.completed);
+          '${a.name} ${store.classById(a.classId)?.name ?? ''} ${a.studyGroupName ?? ''}'
+              .toLowerCase()
+              .contains(_query.trim().toLowerCase());
     }).toList();
     list.sort((a, b) {
       int order;
@@ -304,118 +186,129 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
       return order == 0 ? a.id.compareTo(b.id) : order;
     });
     final now = DateTime.now();
-    final dueSoon = visible
-        .where(
-          (a) =>
-              a.setupComplete &&
-              a.dueAt != null &&
-              !a.dueAt!.isBefore(now) &&
-              a.dueAt!.isBefore(now.add(const Duration(days: 7))) &&
-              AssessmentProgress(a).state != AssessmentProgressState.completed,
-        )
-        .length;
     final activeFilters =
         (_class.isNotEmpty ? 1 : 0) +
         (_group.isNotEmpty ? 1 : 0) +
         (_sort != 'latest' ? 1 : 0);
     return TeachingPageBody(
-      title: t('Assessments', 'Pentaksiran'),
+      title: home ? t('Assessments', 'Pentaksiran') : '',
       subtitle: '',
-      action: FilledButton.icon(
-        key: const Key('home-create-assessment'),
-        onPressed: () => startAssessment(context, store),
-        icon: const Icon(Icons.add),
-        label: Text(t('New', 'Baharu')),
-      ),
-      children: [
-        TeachingCard(
-          backgroundColor: AppColors.mint,
-          child: Wrap(
-            spacing: 12,
-            runSpacing: 10,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              const Icon(Icons.auto_stories_outlined, color: AppColors.brand),
-              Text(
-                t('Teaching packs', 'Pek pengajaran'),
-                style: AppType.section,
-              ),
-              OutlinedButton.icon(
-                key: const Key('home-applied-packs'),
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => TeachingPackActivityPage(store: store),
+      action: home
+          ? IconButton.filled(
+              key: const Key('home-create-assessment'),
+              tooltip: t('New assessment', 'Pentaksiran baharu'),
+              onPressed: () => startAssessment(context, store),
+              icon: const Icon(Icons.add),
+            )
+          : null,
+      footer: home
+          ? Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                if (list.length > _shown)
+                  TextButton(
+                    key: const Key('assessment-more'),
+                    onPressed: () => setState(() => _shown += 3),
+                    child: Text(t('Show more', 'Tunjukkan lagi')),
+                  ),
+                TextButton(
+                  key: const Key('assessment-completed'),
+                  onPressed: () => openCollection(_AssessmentList.completed),
+                  child: Text(
+                    t('Completed assessments', 'Pentaksiran selesai'),
                   ),
                 ),
-                icon: const Icon(Icons.assignment_turned_in_outlined),
-                label: Text(
-                  '${t('Applied packs', 'Pek digunakan')} (${store.interventions.where(store.visibleIntervention).length})',
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              child: TextField(
-                key: const Key('assessment-search'),
-                controller: _search,
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText: t('Search assessments', 'Cari pentaksiran'),
-                  suffixIcon: _query.isEmpty
-                      ? null
-                      : IconButton(
-                          tooltip: t('Clear search', 'Padam carian'),
-                          onPressed: () {
-                            _search.clear();
-                            setState(() => _query = '');
-                          },
-                          icon: const Icon(Icons.close),
-                        ),
-                ),
-                onChanged: (v) => setState(() => _query = v),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Semantics(
-              expanded: _filters,
-              child: Badge(
-                isLabelVisible: activeFilters > 0,
-                label: Text('$activeFilters'),
-                child: IconButton.outlined(
-                  key: const Key('assessment-filters'),
-                  tooltip:
-                      "${t('Filters', 'Tapis')}${activeFilters == 0 ? '' : ' ($activeFilters)'}",
-                  isSelected: _filters,
-                  onPressed: () => setState(() => _filters = !_filters),
-                  icon: const Icon(Icons.tune),
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
+              ],
+            )
+          : null,
+      children: [
         Wrap(
-          spacing: 6,
+          spacing: 8,
           runSpacing: 4,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            for (final status in ['progress', 'completed'])
-              ChoiceChip(
-                key: ValueKey('assessment-status-$status'),
-                selected: _status == status,
-                label: Text(switch (status) {
-                  'progress' => t('In progress', 'Dalam proses'),
-                  _ => t('Completed', 'Selesai'),
-                }),
-                onSelected: (_) => setState(() => _status = status),
+            if (home)
+              OutlinedButton(
+                key: const Key('home-applied-packs'),
+                onPressed: () => assessmentPush(
+                  context,
+                  TeachingPackActivityPage(store: store),
+                ),
+                child: Text(t('Teaching pack', 'Pek pengajaran')),
+              ),
+            IconButton(
+              key: const Key('assessment-search-toggle'),
+              tooltip: _searchOpen
+                  ? t('Close search', 'Tutup carian')
+                  : t('Search assessments', 'Cari pentaksiran'),
+              isSelected: _searchOpen,
+              onPressed: () => setState(() {
+                _searchOpen = !_searchOpen;
+                if (!_searchOpen) {
+                  _search.clear();
+                  _query = '';
+                  _shown = 3;
+                }
+              }),
+              icon: Icon(_searchOpen ? Icons.search_off : Icons.search),
+            ),
+            Badge(
+              isLabelVisible: activeFilters > 0,
+              label: Text('$activeFilters'),
+              child: IconButton(
+                key: const Key('assessment-filters'),
+                tooltip: t('Filters', 'Penapis'),
+                isSelected: _filters,
+                onPressed: () => setState(() => _filters = !_filters),
+                icon: const Icon(Icons.tune),
+              ),
+            ),
+            if (home)
+              TextButton(
+                key: const Key('assessment-drafts'),
+                onPressed: () => openCollection(_AssessmentList.drafts),
+                child: Text(t('Drafts', 'Draf')),
               ),
           ],
+        ),
+        AnimatedSize(
+          alignment: Alignment.topCenter,
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 200),
+          curve: Curves.easeOutCubic,
+          child: !_searchOpen
+              ? const SizedBox.shrink()
+              : Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: TextField(
+                    autofocus: true,
+                    key: const Key('assessment-search'),
+                    controller: _search,
+                    textInputAction: TextInputAction.search,
+                    decoration: InputDecoration(
+                      hintText: t('Search assessments', 'Cari pentaksiran'),
+                      prefixIcon: const Icon(Icons.search),
+                      suffixIcon: _query.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: t('Clear search', 'Padam carian'),
+                              icon: const Icon(Icons.close),
+                              onPressed: () => setState(() {
+                                _search.clear();
+                                _query = '';
+                                _shown = 3;
+                              }),
+                            ),
+                    ),
+                    onChanged: (value) => setState(() {
+                      _query = value;
+                      _shown = 3;
+                    }),
+                  ),
+                ),
         ),
         if (_filters) ...[
           const SizedBox(height: 8),
@@ -516,39 +409,42 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
             ),
           ),
         const SizedBox(height: 12),
-        section(
-          'assessments',
-          t('My assessments', 'Pentaksiran saya'),
-          list.map(examRow).toList(),
-          AppColors.brand,
-          detail: dueSoon == 0
-              ? null
-              : "${t('Due soon', 'Hampir tamat')} $dueSoon",
-        ),
-        if (list.isEmpty && visible.any((a) => a.setupComplete))
+        if (home)
           Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Text(
-              t(
-                'No assessments match these filters.',
-                'Tiada pentaksiran sepadan dengan penapis.',
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Semantics(
+              header: true,
+              child: Text(
+                t('My assessments', 'Pentaksiran saya'),
+                style: AppType.section,
               ),
             ),
           ),
-        section(
-          'attention',
-          t('What to do next', 'Apa seterusnya'),
-          reviews,
-          AppColors.amber,
-        ),
-        section(
-          'drafts',
-          t('Assessment drafts', 'Draf pentaksiran'),
-          visible.where((a) => !a.setupComplete).map(examRow).toList(),
-          AppColors.brand,
-        ),
-        const SizedBox(height: 12),
-        PackActivity(store: store),
+        for (final exam in list.take(home ? _shown : list.length))
+          examRow(exam, now),
+        if (list.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(
+              _query.isNotEmpty || _class.isNotEmpty || _group.isNotEmpty
+                  ? t(
+                      'No assessments match these filters.',
+                      'Tiada pentaksiran sepadan dengan penapis.',
+                    )
+                  : switch (widget._list) {
+                      _AssessmentList.current => t(
+                        'No current assessments.',
+                        'Tiada pentaksiran semasa.',
+                      ),
+                      _AssessmentList.drafts => t('No drafts.', 'Tiada draf.'),
+                      _AssessmentList.completed => t(
+                        'No completed assessments.',
+                        'Tiada pentaksiran selesai.',
+                      ),
+                    },
+              style: AppType.supporting,
+            ),
+          ),
       ],
     );
   }

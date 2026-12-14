@@ -196,7 +196,7 @@ void main() {
   );
 
   testWidgets(
-    'Snap has visible creation, clickable sections and quiet empty lists on a narrow phone',
+    'Compact assessment home exposes creation, search and separate collections on a narrow phone',
     (tester) async {
       await size(tester, 320);
       final store = MemoryTeachingStorage().create();
@@ -210,62 +210,27 @@ void main() {
         await tester.tap(find.byKey(const Key('tutorial-offer-skip')));
         await tester.pumpAndSettle();
       }
-      for (final title in [
-        'My assessments',
-        'What to do next',
-        'Assessment drafts',
-      ]) {
-        final heading = find.descendant(of: home, matching: find.text(title));
-        if (heading.evaluate().isEmpty) {
-          await tester.scrollUntilVisible(
-            heading,
-            220,
-            scrollable: find
-                .descendant(of: home, matching: find.byType(Scrollable))
-                .first,
-          );
-        }
-        await tester.ensureVisible(heading);
-        await tester.pumpAndSettle();
-        expect(heading, findsOneWidget);
-        final section = find
-            .ancestor(of: heading, matching: find.byType(Column))
-            .first;
-        expect(
-          find.descendant(of: section, matching: find.text('—')),
-          title == 'What to do next' ? findsNothing : findsOneWidget,
-        );
-      }
-      await tester.drag(
-        find.descendant(of: home, matching: find.byType(Scrollable)).first,
-        const Offset(0, 10000),
-      );
-      await tester.pumpAndSettle();
       expect(
-        find.descendant(of: home, matching: find.byType(ListTile)),
-        findsNothing,
-      );
-      expect(
-        find.descendant(of: home, matching: find.byType(FilledButton)),
+        find.descendant(of: home, matching: find.text('My assessments')),
         findsOneWidget,
       );
-      expect(
-        find.descendant(
-          of: home,
-          matching: find.byKey(const Key('home-applied-packs')),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.text('Start with the class you already marked.'),
-        findsNothing,
-      );
+      expect(find.text('What to do next'), findsNothing);
       expect(find.byKey(const Key('home-create-assessment')), findsOneWidget);
+      expect(find.byKey(const Key('home-applied-packs')), findsOneWidget);
+      expect(find.byKey(const Key('assessment-search')), findsNothing);
+      await tap(tester, find.byKey(const Key('assessment-search-toggle')));
+      expect(find.byKey(const Key('assessment-search')), findsOneWidget);
+      await tap(tester, find.byKey(const Key('assessment-search-toggle')));
+      expect(find.byKey(const Key('assessment-search')), findsNothing);
       await screenshot(tester, key, 'home-empty-narrow');
-      await tap(tester, find.byKey(const ValueKey('home-section-attention')));
-      expect(find.text('What to do next'), findsOneWidget);
-      expect(find.text('—'), findsWidgets);
-      expect(find.byType(AssessmentTodayPage), findsOneWidget);
+      await tap(tester, find.byKey(const Key('assessment-drafts')));
+      expect(find.text('No drafts.'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tap(tester, find.byKey(const Key('assessment-completed')));
+      expect(find.text('No completed assessments.'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
       await tap(tester, find.text('Discover').last);
       await screenshot(tester, key, 'teach-narrow');
     },

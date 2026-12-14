@@ -17,6 +17,7 @@ import '../teaching/teaching_widgets.dart';
 import 'review_coordinator.dart';
 import '../teaching/workflow_help.dart';
 import 'assessment_setup.dart';
+import 'assessment_progress.dart';
 import 'assessment_models.dart';
 import 'assessment_marking_page.dart';
 import 'combined_review_card.dart';
@@ -210,6 +211,9 @@ class AssessmentDetailPage extends StatelessWidget {
           ),
         );
       }
+      final review = a.pupils.where((p) => needsTeacherReview(a, p.id)).firstOrNull;
+      final unmarked = a.pupils.where((p) => a.result(p.id).status == ResultStatus.unmarked).firstOrNull;
+      final next = review ?? unmarked;
       return Scaffold(
         appBar: AppBar(title: Text(a.name)),
         body: TeachingPageBody(
@@ -217,6 +221,20 @@ class AssessmentDetailPage extends StatelessWidget {
           subtitle:
               '${store.classById(a.classId)?.name ?? ''}${a.studyGroupName == null ? '' : ' · ${a.studyGroupName}'} · ${a.pupils.length} ${_t(store, 'pupils', 'murid')} · /${a.maximum}',
           children: [
+            teachingSection(_t(store, 'What to do next', 'Apa seterusnya')),
+            OutlinedButton.icon(
+              key: const Key('assessment-next-action'),
+              onPressed: () => assessmentPush(context, next == null
+                ? AssessmentAnalysisPage(store: store, initialId: id)
+                : AssessmentMarkingPage(store: store, examId: id, pupilId: next.id)),
+              icon: const Icon(Icons.arrow_forward, size: 18),
+              label: Text(review != null
+                ? _t(store, 'Review work by ${review.name}', 'Semak kerja ${review.name}')
+                : unmarked != null
+                ? _t(store, 'Mark work by ${unmarked.name}', 'Tanda kerja ${unmarked.name}')
+                : _t(store, 'View assessment results', 'Lihat keputusan pentaksiran')),
+            ),
+            const SizedBox(height: 12),
             if (a.skillIds.isEmpty)
               OutlinedButton.icon(
                 onPressed: () => assessmentPush(
@@ -311,53 +329,6 @@ class AssessmentDetailPage extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            FilledButton.icon(
-              key: const Key('assessment-next-action'),
-              onPressed: () {
-                if (a.scoredCount == 0) {
-                  if(a.pupils.isNotEmpty) assessmentPush(context,AssessmentMarkingPage(store:store,examId:a.id,pupilId:a.pupils.first.id));
-                } else {
-                  final next = a.pupils
-                      .where(
-                        (p) =>
-                            a.band(p.id) == ScoreBand.priority &&
-                            (a.result(p.id).stage != ScanStage.reviewed ||
-                                a.result(p.id).reviewedAt == null),
-                      )
-                      .firstOrNull;
-                  assessmentPush(
-                    context,
-                    next == null
-                        ? AssessmentAnalysisPage(store: store, initialId: id)
-                        : AssessmentMarkingPage(
-                            store: store,
-                            examId: id,
-                            pupilId: next.id,
-                          ),
-                  );
-                }
-              },
-              icon: const Icon(Icons.arrow_forward),
-              label: Text(
-                a.scoredCount == 0
-                    ? _t(
-                        store,
-                        'Next: mark pupil work',
-                        'Seterusnya: tanda kerja murid',
-                      )
-                    : a.reviewedRequired < a.requiredReviews.length
-                    ? _t(
-                        store,
-                        'Next: review required work',
-                        'Seterusnya: semak kerja wajib',
-                      )
-                    : _t(
-                        store,
-                        'Next: view learning needs',
-                        'Seterusnya: lihat keperluan pembelajaran',
-                      ),
-              ),
-            ),
             const SizedBox(height: 20),
             teachingSection(
               _t(store, 'Pupil work and remarks', 'Kerja dan catatan murid'),

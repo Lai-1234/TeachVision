@@ -204,19 +204,8 @@ void main() {
       expect(find.byType(LinearProgressIndicator), findsNothing);
       expect(find.text('Download assessment report'), findsNothing);
       await tap(find.text('Assessments').last);
+      await tap(find.byKey(const Key('assessment-drafts')));
       final draft = find.byKey(ValueKey('home-draft-$id'));
-      await tester.scrollUntilVisible(
-        draft,
-        200,
-        scrollable: find
-            .descendant(
-              of: find.byType(AnalysisOverviewPage).evaluate().isNotEmpty
-                  ? find.byType(AnalysisOverviewPage)
-                  : find.byType(ListView).last,
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
       await tap(draft);
       expect(
         tester
@@ -243,6 +232,9 @@ void main() {
       await tap(find.byKey(const Key('results-manual')));
       await tester.enterText(find.byKey(const Key('mark-a')), '19');
       await tap(find.byKey(const Key('save-marks')));
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('No drafts.'), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
       await tap(find.text('Analysis').last);

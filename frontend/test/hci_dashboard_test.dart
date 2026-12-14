@@ -197,12 +197,32 @@ void main() {
           ),
         );
       }
+      final done = original.copyWith(
+        results: {
+          ...original.results,
+          'a': original
+              .result('a')
+              .copyWith(stage: ScanStage.reviewed, reviewedAt: DateTime(2026)),
+        },
+      );
+      await s.putAssessment(clone(done, 'complete'));
       await tester.pumpWidget(
         MaterialApp(
           theme: TeachVisionTheme.light,
           home: Scaffold(body: AssessmentTodayPage(store: s)),
         ),
       );
+      await tester.pumpAndSettle();
+      expect(find.byType(TeachingActionSurface), findsNWidgets(3));
+      expect(find.byKey(const Key('home-assessment-complete')), findsNothing);
+      await tester.ensureVisible(find.byKey(const Key('assessment-more')));
+      await tester.tap(find.byKey(const Key('assessment-more')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('home-assessment-copy-34')), findsOneWidget);
+      await tester.ensureVisible(
+        find.byKey(const Key('assessment-search-toggle')),
+      );
+      await tester.tap(find.byKey(const Key('assessment-search-toggle')));
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(const Key('assessment-search')),
@@ -217,15 +237,12 @@ void main() {
         find.byKey(const ValueKey('home-assessment-copy-2')),
         findsNothing,
       );
-      await tester.tap(
-        find.byKey(const ValueKey('assessment-status-completed')),
-      );
+      await tester.ensureVisible(find.byKey(const Key('assessment-completed')));
+      await tester.tap(find.byKey(const Key('assessment-completed')));
       await tester.pumpAndSettle();
-      expect(find.text('No assessments match these filters.'), findsOneWidget);
-      expect(find.byKey(const ValueKey('assessment-status-all')), findsNothing);
-      await tester.tap(
-        find.byKey(const ValueKey('assessment-status-progress')),
-      );
+      expect(find.byKey(const Key('home-assessment-complete')), findsOneWidget);
+      expect(find.byType(TeachingActionSurface), findsOneWidget);
+      await tester.pageBack();
       await tester.pumpAndSettle();
       await tester.ensureVisible(
         find.byKey(const ValueKey('home-assessment-copy-3')),
@@ -241,7 +258,7 @@ void main() {
             .text,
         'Checkpoint 03',
       );
-      expect(s.assessments.length, 41);
+      expect(s.assessments.length, 42);
       await tester.ensureVisible(find.byKey(const Key('assessment-search')));
       await tester.enterText(
         find.byKey(const Key('assessment-search')),
@@ -280,6 +297,71 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('compact cards and scrolling wordmark work on a small phone', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 465);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final store = await analysisFixture();
+    store.tutorialOfferVersion = teachingTutorialVersion;
+    final exam = store.assessment('exam');
+    final title =
+        'Read and write the numbers to ten million using a place-value chart';
+    await store.putAssessment(
+      clone(
+        exam.copyWith(
+          name: title,
+          dueAt: DateTime.now().add(const Duration(days: 2)),
+        ),
+        'long',
+        at: DateTime(2026, 2),
+      ),
+    );
+    for (var i = 0; i < 5; i++) {
+      await store.putAssessment(
+        clone(
+          exam.copyWith(name: 'Practice $i'),
+          'set-$i',
+          at: DateTime(2025, 1, i + 1),
+        ),
+      );
+    }
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: TeachVisionTheme.light,
+        home: TeachingWorkspace(store: store),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Due soon'), findsOneWidget);
+    final label = tester.widget<Text>(find.text(title));
+    expect(label.maxLines, 1);
+    expect(label.overflow, TextOverflow.ellipsis);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    final scroll = find.descendant(
+      of: find.byType(AssessmentTodayPage),
+      matching: find.byType(Scrollable),
+    );
+    final header = find.byKey(const Key('workspace-wordmark'));
+    expect(tester.getSize(header).height, 48);
+    await tester.drag(scroll, const Offset(0, -200));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(header).height, 0);
+    await tester.drag(scroll, const Offset(0, 200));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(header).height, 48);
+    await tester.tap(find.byKey(const Key('home-assessment-long')));
+    await tester.pumpAndSettle();
+    expect(find.text('What to do next'), findsOneWidget);
+    expect(find.text('Review work by Aina'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('assessment-next-action')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('marking-notes')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'review queue removes resolved work and keeps optional drafts pending',
     (tester) async {

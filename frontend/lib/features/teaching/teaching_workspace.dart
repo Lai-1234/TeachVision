@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import '../../theme/app_theme.dart';
 import '../assessment/assessment_pages.dart';
 import '../assessment/analysis_overview.dart';
@@ -69,6 +70,26 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
       widget.store ??
       TeachingStore(scope: widget.scope, includeDemoData: false);
   int _tab = 0;
+  bool _hideWordmark = false;
+
+  void _selectTab(int tab) => setState(() {
+    _tab = tab;
+    _hideWordmark = false;
+  });
+
+  bool _onScroll(UserScrollNotification event) {
+    if (event.depth != 0 ||
+        event.metrics.axis != Axis.vertical ||
+        event.direction == ScrollDirection.idle) {
+      return false;
+    }
+    final hide =
+        event.direction == ScrollDirection.reverse &&
+        event.metrics.maxScrollExtent > 0;
+    if (hide != _hideWordmark) setState(() => _hideWordmark = hide);
+    return false;
+  }
+
   bool _offerDismissed = false;
 
   void _tutorial() => open(
@@ -76,7 +97,7 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
       store: _store,
       onOpenTab: (tab) {
         Navigator.pop(context);
-        setState(() => _tab = tab);
+        _selectTab(tab);
       },
     ),
   );
@@ -166,7 +187,7 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
             displayName: widget.displayName,
             email: widget.email,
             openSettings: () => open(SchoolSettingsPage(store: _store)),
-            openLibrary: () => setState(() => _tab = 3),
+            openLibrary: () => _selectTab(3),
             openRecords: () => open(
               Scaffold(
                 appBar: AppBar(
@@ -182,14 +203,29 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
         ],
       );
       return Scaffold(
-        appBar: AppBar(
-          toolbarHeight: 48,
-          title: const TeachVisionLogo(size: 20),
-        ),
         body: SafeArea(
-          top: false,
           child: Column(
             children: [
+              ClipRect(
+                child: AnimatedAlign(
+                  key: const Key('workspace-wordmark'),
+                  alignment: Alignment.topCenter,
+                  heightFactor: _hideWordmark ? 0 : 1,
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 200),
+                  curve: Curves.easeOutCubic,
+                  child: SizedBox(
+                    height: 48,
+                    child: AppBar(
+                      primary: false,
+                      automaticallyImplyLeading: false,
+                      toolbarHeight: 48,
+                      title: const TeachVisionLogo(size: 20),
+                    ),
+                  ),
+                ),
+              ),
               if (_store.saveError != null)
                 MaterialBanner(
                   content: Semantics(
@@ -256,7 +292,7 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
                       NavigationRail(
                         selectedIndex: _tab,
                         labelType: NavigationRailLabelType.all,
-                        onDestinationSelected: (v) => setState(() => _tab = v),
+                        onDestinationSelected: _selectTab,
                         destinations: [
                           for (var i = 0; i < labels.length; i++)
                             NavigationRailDestination(
@@ -271,7 +307,12 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
                             ),
                         ],
                       ),
-                    Expanded(child: pages),
+                    Expanded(
+                      child: NotificationListener<UserScrollNotification>(
+                        onNotification: _onScroll,
+                        child: pages,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -310,7 +351,7 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
                                           vertical: 8,
                                         ),
                                       ),
-                                      onPressed: () => setState(() => _tab = i),
+                                      onPressed: () => _selectTab(i),
                                       child: Column(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
@@ -338,7 +379,7 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
                       )
                     : NavigationBar(
                         selectedIndex: _tab,
-                        onDestinationSelected: (v) => setState(() => _tab = v),
+                        onDestinationSelected: _selectTab,
                         destinations: [
                           for (var i = 0; i < labels.length; i++)
                             NavigationDestination(

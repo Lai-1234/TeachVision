@@ -421,11 +421,23 @@ void main() {
         findsNothing,
       );
       await capture('assessments');
-      await tap(
-        find.byKey(const Key('home-section-assessments')),
-      ); // collapse, reveal tasks
-      await tap(find.byKey(const Key('home-section-attention')));
+      final assessment = find
+          .byWidgetPredicate(
+            (w) =>
+                w.key is ValueKey<String> &&
+                (w.key! as ValueKey<String>).value.startsWith(
+                  'home-assessment-',
+                ),
+          )
+          .first;
+      await tap(assessment);
+      expect(
+        find.text(language == 'ms' ? 'Apa seterusnya' : 'What to do next'),
+        findsOneWidget,
+      );
       await capture('tasks');
+      await tester.pageBack();
+      await tester.pumpAndSettle();
       await tap(find.text(language == 'ms' ? 'Analisis' : 'Analysis').last);
       await openPilotDetails(tester, 'analysis-score-details');
       expect(find.byType(BarChart), findsOneWidget);

@@ -191,51 +191,77 @@ class TeachingPageBody extends StatelessWidget {
     required this.subtitle,
     required this.children,
     this.action,
+    this.footer,
   });
   final String title, subtitle;
   final List<Widget> children;
-  final Widget? action;
+  final Widget? action, footer;
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.topCenter,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 900),
-      child: ListView(
-        key: ValueKey('teaching-page-$title'),
-        padding: const EdgeInsets.fromLTRB(AppSpace.page, 8, AppSpace.page, 24),
-        children: [
-          if (title.isNotEmpty)
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 12,
-              runSpacing: 8,
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(title, style: AppType.page),
-                ),
-                ?action,
-              ],
-            ),
-          if (subtitle.isNotEmpty) ...[
-            const SizedBox(height: 7),
-            Text(
-              subtitle,
-              style: const TextStyle(color: AppColors.muted, height: 1.4),
-            ),
+  Widget build(BuildContext context) {
+    final content = <Widget>[
+      if (title.isNotEmpty)
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 8,
+          children: [
+            Semantics(header: true, child: Text(title, style: AppType.page)),
+            ?action,
           ],
-          if (title.isNotEmpty || subtitle.isNotEmpty)
-            const SizedBox(height: 12),
-          for (final child in children)
-            if (child is ButtonStyleButton)
-              Align(alignment: AlignmentDirectional.centerStart, child: child)
-            else
-              child,
-        ],
+        ),
+      if (subtitle.isNotEmpty) ...[
+        const SizedBox(height: 7),
+        Text(
+          subtitle,
+          style: const TextStyle(color: AppColors.muted, height: 1.4),
+        ),
+      ],
+      if (title.isNotEmpty || subtitle.isNotEmpty) const SizedBox(height: 12),
+      for (final child in children)
+        if (child is ButtonStyleButton)
+          Align(alignment: AlignmentDirectional.centerStart, child: child)
+        else
+          child,
+    ];
+    final key = ValueKey('teaching-page-$title');
+    const padding = EdgeInsets.fromLTRB(AppSpace.page, 8, AppSpace.page, 24);
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 900),
+        child: footer == null
+            ? ListView(key: key, padding: padding, children: content)
+            : CustomScrollView(
+                key: key,
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpace.page,
+                      8,
+                      AppSpace.page,
+                      0,
+                    ),
+                    sliver: SliverList.list(children: content),
+                  ),
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpace.page,
+                          vertical: 6,
+                        ),
+                        child: SizedBox(width: double.infinity, child: footer),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class TeachingEmpty extends StatelessWidget {
