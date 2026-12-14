@@ -79,7 +79,7 @@ void main() {
       expect(
         firstBottom,
         lessThan(
-          tester.getTopLeft(find.byKey(const Key('workspace-storage'))).dy,
+          tester.getTopLeft(find.byKey(const Key('workspace-navigation'))).dy,
         ),
       );
     }
@@ -115,7 +115,7 @@ void main() {
       expect(
         reviewBottom!,
         lessThan(
-          tester.getTopLeft(find.byKey(const Key('workspace-storage'))).dy,
+          tester.getTopLeft(find.byKey(const Key('workspace-navigation'))).dy,
         ),
       );
     }

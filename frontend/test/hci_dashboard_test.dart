@@ -363,12 +363,8 @@ void main() {
             reason: '$label at $width/$scale',
           );
         }
-        await tester.tap(find.byKey(const Key('workspace-storage')));
-        await tester.pumpAndSettle();
-        expect(
-          find.text(language == 'en' ? 'Saved locally' : 'Disimpan setempat'),
-          findsWidgets,
-        );
+        expect(find.byKey(const Key('workspace-storage')), findsNothing);
+        expect(find.text('Saved online'), findsNothing);
         expect(tester.takeException(), isNull);
       },
     );

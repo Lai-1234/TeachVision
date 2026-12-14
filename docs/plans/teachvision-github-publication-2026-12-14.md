@@ -23,3 +23,10 @@ history. Render should select that updated `main` branch and `render.yaml`.
 This publishes source code. Render/Cloudflare public deployment is a separate
 step. Automated checks do not establish teacher usability or AI accuracy;
 physical iPhone testing and teacher evaluation remain pending.
+
+Subsequent publication: `7e1e833` published the app/storage changes, and
+`83de6d0` configured the published frontend origin in Render. The hosted app is
+now [live on Cloudflare](https://teachvision.teachvision-deployment.workers.dev)
+with `https://teachvision-api.onrender.com` as its API. The
+[account examples report](teachvision-account-examples-2026-12-14.md) records the
+subsequent single-account data installation and removal of the storage footer.

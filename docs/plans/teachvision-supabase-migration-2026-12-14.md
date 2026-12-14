@@ -13,8 +13,11 @@ verified. No Firestore data was deleted or overwritten.
 in ignored `backend/.env`. The secret was accepted by the real Data/Storage APIs;
 20 synthetic authenticated API checks passed before setting
 `WORKSPACE_PROVIDER=supabase` and starting the regular app. Existing Firebase
-teacher sign-in is retained. Cloudflare/Render public hosting is still pending,
-so the local app/API still depend on this laptop being on.
+teacher sign-in is retained. Cloudflare/Render public hosting subsequently went
+live at [TeachVision](https://teachvision.teachvision-deployment.workers.dev),
+using `https://teachvision-api.onrender.com`. The same 20 synthetic checks passed
+against the hosted API. The hosted app does not depend on this laptop being on.
+See the [account examples update](teachvision-account-examples-2026-12-14.md).
 
 ## Applied migrations
 

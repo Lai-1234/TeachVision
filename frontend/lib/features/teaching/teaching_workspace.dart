@@ -10,7 +10,6 @@ import 'teacher_profile_page.dart';
 import 'teaching_models.dart';
 import 'teaching_store.dart';
 import 'tutorial_page.dart';
-import 'teaching_widgets.dart';
 
 class TeachVisionLogo extends StatelessWidget {
   const TeachVisionLogo({super.key, this.size = 25});
@@ -108,73 +107,6 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
 
   void open(Widget page) =>
       Navigator.push(context, MaterialPageRoute(builder: (_) => page));
-  void _storageInfo(
-    String Function(String, String) t,
-  ) => showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (context) => SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              _store.saveError != null
-                  ? t('Unable to save', 'Tidak dapat menyimpan')
-                  : _store.saving
-                  ? t(
-                      _store.cloudBacked ? 'Saving online…' : 'Saving locally…',
-                      _store.cloudBacked
-                          ? 'Menyimpan dalam talian…'
-                          : 'Menyimpan setempat…',
-                    )
-                  : t(
-                      _store.cloudBacked ? 'Saved online' : 'Saved locally',
-                      _store.cloudBacked
-                          ? 'Disimpan dalam talian'
-                          : 'Disimpan setempat',
-                    ),
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              t(
-                _store.cloudBacked
-                    ? 'Records and attachments are stored privately online for your signed-in account. Reopen the workspace to load updates from another device. A local recovery copy is retained.'
-                    : 'Records are stored in this browser on this device. They are not backed up online or synchronised to another device.',
-                _store.cloudBacked
-                    ? 'Rekod dan lampiran disimpan secara peribadi dalam talian untuk akaun anda. Buka semula ruang kerja untuk kemas kini peranti lain. Salinan pemulihan setempat dikekalkan.'
-                    : 'Rekod disimpan dalam pelayar pada peranti ini. Tiada sandaran dalam talian atau penyegerakan ke peranti lain.',
-              ),
-            ),
-            if (_store.saveError != null) ...[
-              const SizedBox(height: 12),
-              Text(_store.saveError!),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  _store.save();
-                },
-                child: Text(t('Retry', 'Cuba semula')),
-              ),
-            ],
-            const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: Text(t('Close', 'Tutup')),
-              ),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _store,
@@ -265,7 +197,7 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
                     child: Text(
                       t(
                         _store.cloudBacked
-                            ? 'Not saved online. Keep this page open and retry.'
+                            ? 'Unable to save. Keep this page open and retry.'
                             : 'Unable to save locally. Your latest changes may be lost.',
                         _store.cloudBacked
                             ? 'Belum disimpan dalam talian. Kekalkan halaman ini dan cuba semula.'
@@ -347,56 +279,11 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
           ),
         ),
         bottomNavigationBar: Material(
+          key: const Key('workspace-navigation'),
           color: AppColors.surface,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SafeArea(
-                top: false,
-                bottom: rail,
-                child: Center(
-                  child: Semantics(
-                    liveRegion: true,
-                    child: TextButton(
-                      key: const Key('workspace-storage'),
-                      style: TextButton.styleFrom(
-                        backgroundColor: Colors.transparent,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
-                        ),
-                      ),
-                      onPressed: () => _storageInfo(t),
-                      child: TeachingStatus(
-                        _store.saveError != null
-                            ? t('Unable to save', 'Tidak dapat menyimpan')
-                            : _store.saving
-                            ? t(
-                                _store.cloudBacked
-                                    ? 'Saving online…'
-                                    : 'Saving locally…',
-                                _store.cloudBacked
-                                    ? 'Menyimpan dalam talian…'
-                                    : 'Menyimpan setempat…',
-                              )
-                            : t(
-                                _store.cloudBacked
-                                    ? 'Saved online'
-                                    : 'Saved locally',
-                                _store.cloudBacked
-                                    ? 'Disimpan dalam talian'
-                                    : 'Disimpan setempat',
-                              ),
-                        color: _store.saveError != null
-                            ? AppColors.dangerInk
-                            : _store.saving
-                            ? AppColors.amberInk
-                            : AppColors.tealInk,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
               if (!rail)
                 textScale > 1.3 || width < 360
                     ? SafeArea(

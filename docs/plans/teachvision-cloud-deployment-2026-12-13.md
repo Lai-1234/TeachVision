@@ -3,15 +3,21 @@
 ## Current outcome
 
 Cloudflare static hosting, Supabase PostgreSQL/private file storage, and a Render
-FastAPI deployment are implemented in source. **Public hosting is not live.**
+FastAPI deployment are implemented and **public hosting is live as of 14 December**:
+[TeachVision](https://teachvision.teachvision-deployment.workers.dev), using
+`https://teachvision-api.onrender.com`. The laptop is no longer needed for the
+hosted app. Render Free can sleep between uses. HTTPS, production build identity,
+backend CORS and the Firebase authorised domain were verified. Physical iPhone
+and teacher usability testing remain outstanding.
 Supabase MCP is now connected for project `qgorxmydggockvojwhwr`. On 14 December,
 the schema/private bucket were applied and all 123 existing Firestore documents
 were copied and checksum-verified into a restricted historical archive. See the
 [actual migration report](teachvision-supabase-migration-2026-12-14.md).
 The backend Supabase secret is now saved privately and verified. The local app
-uses Supabase after 20 successful live synthetic API checks. Cloudflare/Render
-public hosting is still pending. No billing plan was enabled. The local app
-still requires the laptop to stay on until both frontend and API are hosted.
+uses Supabase after 20 successful live synthetic API checks. Those checks also
+passed against the hosted Render API. No billing plan was enabled. The sections
+below preserve the initial 13 December preparation results; see the
+[account examples update](teachvision-account-examples-2026-12-14.md) for the latest release.
 
 Firebase **Authentication stays in place** to preserve existing teacher UIDs and
 passwords. The Firebase Storage billing screen concerns file storage; moving
@@ -200,10 +206,10 @@ service, Cloudflare publication, Render container build, account migration, real
 pupil migration or physical iPhone test had been performed. The subsequent
 [14 December migration/cutover report](teachvision-supabase-migration-2026-12-14.md)
 records the now-completed Supabase schema, archival copy and live runtime/file
-checks; public hosting and physical iPhone testing remain pending.
+checks. Public hosting subsequently completed on 14 December; physical iPhone testing remains pending.
 PGlite tests validate SQL execution and database permissions;
 HTTP fakes validate the adapter contract, not Supabase's hosted service. Docker
-is not installed on this laptop, so the image remains unbuilt. No AI calls were
+is not installed on this laptop; Render subsequently built the Docker image successfully. No AI calls were
 made in this storage/deployment phase. Automated checks do not prove usability,
 security of an unconfigured live project, or AI accuracy.
 
