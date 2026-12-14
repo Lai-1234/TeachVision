@@ -224,53 +224,97 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
             )
           : null,
       children: [
+        if (home) ...[
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              key: const Key('home-applied-packs'),
+              onPressed: () => assessmentPush(
+                context,
+                TeachingPackActivityPage(store: store),
+              ),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(0, 48),
+                backgroundColor: AppColors.section,
+                side: const BorderSide(color: AppColors.border),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.auto_stories_outlined, size: 20),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      t('Teaching pack', 'Pek pengajaran'),
+                      style: const TextStyle(fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right, size: 18),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
         Wrap(
-          spacing: 8,
-          runSpacing: 4,
+          alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
           children: [
             if (home)
-              OutlinedButton(
-                key: const Key('home-applied-packs'),
-                onPressed: () => assessmentPush(
-                  context,
-                  TeachingPackActivityPage(store: store),
+              Semantics(
+                header: true,
+                child: Text(
+                  t('My assessments', 'Pentaksiran saya'),
+                  style: AppType.section,
                 ),
-                child: Text(t('Teaching pack', 'Pek pengajaran')),
               ),
-            IconButton(
-              key: const Key('assessment-search-toggle'),
-              tooltip: _searchOpen
-                  ? t('Close search', 'Tutup carian')
-                  : t('Search assessments', 'Cari pentaksiran'),
-              isSelected: _searchOpen,
-              onPressed: () => setState(() {
-                _searchOpen = !_searchOpen;
-                if (!_searchOpen) {
-                  _search.clear();
-                  _query = '';
-                  _shown = 3;
-                }
-              }),
-              icon: Icon(_searchOpen ? Icons.search_off : Icons.search),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                IconButton(
+                  key: const Key('assessment-search-toggle'),
+                  tooltip: _searchOpen
+                      ? t('Close search', 'Tutup carian')
+                      : t('Search assessments', 'Cari pentaksiran'),
+                  isSelected: _searchOpen,
+                  onPressed: () => setState(() {
+                    _searchOpen = !_searchOpen;
+                    if (!_searchOpen) {
+                      _search.clear();
+                      _query = '';
+                      _shown = 3;
+                    }
+                  }),
+                  icon: Icon(_searchOpen ? Icons.search_off : Icons.search),
+                ),
+                Badge(
+                  isLabelVisible: activeFilters > 0,
+                  label: Text('$activeFilters'),
+                  child: IconButton(
+                    key: const Key('assessment-filters'),
+                    tooltip: t('Filters', 'Penapis'),
+                    isSelected: _filters,
+                    onPressed: () => setState(() => _filters = !_filters),
+                    icon: const Icon(Icons.tune),
+                  ),
+                ),
+                if (home)
+                  TextButton(
+                    key: const Key('assessment-drafts'),
+                    onPressed: () => openCollection(_AssessmentList.drafts),
+                    child: Text(t('Drafts', 'Draf')),
+                  ),
+              ],
             ),
-            Badge(
-              isLabelVisible: activeFilters > 0,
-              label: Text('$activeFilters'),
-              child: IconButton(
-                key: const Key('assessment-filters'),
-                tooltip: t('Filters', 'Penapis'),
-                isSelected: _filters,
-                onPressed: () => setState(() => _filters = !_filters),
-                icon: const Icon(Icons.tune),
-              ),
-            ),
-            if (home)
-              TextButton(
-                key: const Key('assessment-drafts'),
-                onPressed: () => openCollection(_AssessmentList.drafts),
-                child: Text(t('Drafts', 'Draf')),
-              ),
           ],
         ),
         AnimatedSize(
@@ -408,18 +452,7 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
               child: Text(t('Clear filters', 'Padam penapis')),
             ),
           ),
-        const SizedBox(height: 12),
-        if (home)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Semantics(
-              header: true,
-              child: Text(
-                t('My assessments', 'Pentaksiran saya'),
-                style: AppType.section,
-              ),
-            ),
-          ),
+        const SizedBox(height: 6),
         for (final exam in list.take(home ? _shown : list.length))
           examRow(exam, now),
         if (list.isEmpty)

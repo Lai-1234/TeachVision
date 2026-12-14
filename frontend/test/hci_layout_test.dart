@@ -72,6 +72,12 @@ void main() {
       final filter = tester.getRect(
         find.byKey(const Key('assessment-filters')),
       );
+      final pack = tester.getRect(find.byKey(const Key('home-applied-packs')));
+      final row = tester.getRect(find.byKey(const Key('home-assessment-exam')));
+      expect(pack.left, row.left);
+      expect(pack.right, row.right);
+      expect(pack.height, greaterThanOrEqualTo(48));
+      expect(search.top - pack.bottom, greaterThanOrEqualTo(8));
       expect(filter.left - search.right, greaterThanOrEqualTo(8));
       expect((filter.center.dy - search.center.dy).abs(), lessThan(1));
       expect(find.byKey(const Key('assessment-search')), findsNothing);
