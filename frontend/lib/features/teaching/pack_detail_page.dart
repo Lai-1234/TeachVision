@@ -43,7 +43,18 @@ class _PackDetailPageState extends State<PackDetailPage> {
   @override
   void initState() {
     super.initState();
-    if (!widget.readOnly) scheduleMicrotask(() => widget.store.putPack(_pack));
+    if (!widget.readOnly) {
+      scheduleMicrotask(() {
+        _pack = _pack.copyWith(
+          module: {
+            ..._pack.module,
+            'openedAt': DateTime.now().toIso8601String(),
+          },
+          ready: _pack.ready,
+        );
+        widget.store.putPack(_pack);
+      });
+    }
   }
 
   void _update(TeachingPack pack) {

@@ -1,3 +1,5 @@
+import '../teaching/pack_module_form.dart';
+import '../teaching/pack_module_page.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../teaching/teaching_store.dart';
@@ -33,6 +35,64 @@ class _YearSixDiscoverPageState extends State<YearSixDiscoverPage> {
       title: widget.store.text('Discover', 'Teroka'),
       subtitle: '',
       children: [
+        TeachingCard(
+          backgroundColor: AppColors.mint,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              teachingSection(t('AI teaching packs', 'Pek pengajaran AI')),
+              Text(
+                t(
+                  'Prepare, teach, assess and follow up on Year 6 learning.',
+                  'Sediakan, ajar, taksir dan susuli pembelajaran Tahun 6.',
+                ),
+              ),
+              const SizedBox(height: 8),
+              FilledButton.icon(
+                key: const Key('discover-create-pack'),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => PackModuleForm(store: widget.store),
+                  ),
+                ),
+                icon: const Icon(Icons.auto_awesome_outlined),
+                label: Text(t('Create teaching pack', 'Cipta pek pengajaran')),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        if (widget.store.packs.any((p) => p.templateId == 'ai-cycle-v1')) ...[
+          teachingSection(t('My teaching packs', 'Pek pengajaran saya')),
+          for (final p in widget.store.packs.where(
+            (p) =>
+                p.templateId == 'ai-cycle-v1' &&
+                '${p.title} ${p.topic}'.toLowerCase().contains(
+                  _query.toLowerCase(),
+                ),
+          ))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: TeachingActionSurface(
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        PackModulePage(store: widget.store, initialPack: p),
+                  ),
+                ),
+                child: ListTile(
+                  title: Text(p.title),
+                  subtitle: Text(
+                    '${p.language} | ${p.ready ? t('Reviewed', 'Disemak') : t('Draft', 'Draf')}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                ),
+              ),
+            ),
+        ],
+        teachingSection(t('Curriculum resources', 'Sumber kurikulum')),
         Wrap(
           spacing: 8,
           runSpacing: 8,

@@ -71,6 +71,8 @@ from assessment_generation import add_assessment_generation
 add_assessment_generation(app, gemini_client, GEMINI_MODEL_NAME)
 from cloud_workspace import add_cloud_workspace
 add_cloud_workspace(app, workspace_repository(db))
+from teaching_pack_generation import add_teaching_pack_generation
+add_teaching_pack_generation(app, gemini_client, GEMINI_MODEL_NAME)
 from analysis_summary import add_analysis_summary
 add_analysis_summary(app, gemini_client, GEMINI_MODEL_NAME)
 from combined_marking import add_combined_marking
@@ -382,7 +384,7 @@ def read_root() -> dict[str, str]:
 def health():
     # Liveness only: never sends pupil data, makes a paid AI request, or claims
     # Supabase is healthy without a real authenticated read/write check.
-    return {'status': 'ok', 'analysisSummary': True, 'release': os.getenv('API_RELEASE', 'local'), 'workspaceProvider': os.getenv('WORKSPACE_PROVIDER', 'firestore')}
+    return {'status': 'ok', 'analysisSummary': True, 'teachingPacks': True, 'release': os.getenv('API_RELEASE', 'local'), 'workspaceProvider': os.getenv('WORKSPACE_PROVIDER', 'firestore')}
 
 
 @app.post("/analyze-homework/", response_model=AnalyzeHomeworkResponse)

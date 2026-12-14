@@ -1,3 +1,4 @@
+import '../teaching/pack_activity.dart';
 import 'assessment_marking_page.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
@@ -517,6 +518,8 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
           visible.where((a) => !a.setupComplete).map(examRow).toList(),
           AppColors.brand,
         ),
+        const SizedBox(height: 12),
+        PackActivity(store: store),
       ],
     );
   }

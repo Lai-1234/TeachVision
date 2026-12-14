@@ -40,6 +40,7 @@ class TeachingPack {
     this.sourceNote = '',
     this.prerequisite = false,
     this.teachingNotes = '',
+    this.module = const {},
   });
   final String id, templateId, title, topic, difficulty, language;
   final String observation, explanation, example;
@@ -50,6 +51,7 @@ class TeachingPack {
   final String sourceNote;
   final bool prerequisite;
   final String teachingNotes;
+  final Map<String, dynamic> module;
 
   TeachingPack copyWith({
     String? id,
@@ -62,8 +64,10 @@ class TeachingPack {
     bool? ready,
     String? teachingNotes,
     List<String>? skillIds,
+    Map<String, dynamic>? module,
   }) => TeachingPack(
     id: id ?? this.id,
+    module: module ?? this.module,
     templateId: templateId,
     title: title ?? this.title,
     topic: topic,
@@ -105,6 +109,7 @@ class TeachingPack {
 
   Map<String, dynamic> toJson() => {
     'id': id,
+    'module': module,
     'templateId': templateId,
     'title': title,
     'topic': topic,
@@ -124,6 +129,7 @@ class TeachingPack {
   };
   factory TeachingPack.fromJson(Map<String, dynamic> j) => TeachingPack(
     id: j['id'] as String,
+    module: Map<String, dynamic>.from(j['module'] as Map? ?? {}),
     templateId: j['templateId'] as String,
     title: j['title'] as String,
     topic: j['topic'] as String,
@@ -278,10 +284,12 @@ class TeachingIntervention {
     this.checks = const [],
     this.classId,
     this.assignmentKind = 'pack',
+    this.cycle = const {},
   });
   final String id, groupId, groupName, className, observation;
   final String? classId;
   final String assignmentKind;
+  final Map<String, dynamic> cycle;
   bool get isWholeClass => groupId.isEmpty && classId != null;
   // Preserve the teaching target even when the live group is edited later.
   final String? assessmentId, skillId;
@@ -317,6 +325,8 @@ class TeachingIntervention {
     DateTime? deliveredAt,
     DateTime? dueAt,
     List<FollowUpCheck>? checks,
+    Map<String, dynamic>? cycle,
+    String? assessmentId,
   }) => TeachingIntervention(
     id: id,
     groupId: groupId,
@@ -328,7 +338,8 @@ class TeachingIntervention {
     pupils: pupils,
     pack: pack,
     createdAt: createdAt,
-    assessmentId: assessmentId,
+    assessmentId: assessmentId ?? this.assessmentId,
+    cycle: cycle ?? this.cycle,
     skillId: skillId,
     deliveredAt: deliveredAt ?? this.deliveredAt,
     dueAt: dueAt ?? this.dueAt,
@@ -336,6 +347,7 @@ class TeachingIntervention {
   );
   Map<String, dynamic> toJson() => {
     'id': id,
+    'cycle': cycle,
     'groupId': groupId,
     'classId': classId,
     'assignmentKind': assignmentKind,
@@ -355,6 +367,7 @@ class TeachingIntervention {
     Map<String, dynamic> j,
   ) => TeachingIntervention(
     id: j['id'] as String,
+    cycle: Map<String, dynamic>.from(j['cycle'] as Map? ?? {}),
     groupId: j['groupId'] as String,
     classId: j['classId'] as String?,
     assignmentKind: j['assignmentKind'] as String? ?? 'pack',

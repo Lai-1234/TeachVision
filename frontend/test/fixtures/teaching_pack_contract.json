@@ -1,0 +1,248 @@
+{
+  "title": "Fraction division lesson",
+  "components": [
+    {
+      "key": "lessonPlan",
+      "title": "lessonPlan",
+      "visuals": [],
+      "body": "Teacher-reviewed conceptual explanation and visual fraction activity.",
+      "questions": [],
+      "activities": [
+        {
+          "minutes": 30,
+          "title": "Model and discuss",
+          "description": "Use fraction strips."
+        },
+        {
+          "minutes": 30,
+          "title": "Practise and check",
+          "description": "Explain a new example."
+        }
+      ]
+    },
+    {
+      "key": "diagnostic",
+      "title": "diagnostic",
+      "visuals": [],
+      "body": "Teacher-reviewed conceptual explanation and visual fraction activity.",
+      "questions": [
+        {
+          "prompt": "Calculate 1 + 1.",
+          "answer": "2",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "1+1"
+        },
+        {
+          "prompt": "Calculate 2 + 1.",
+          "answer": "3",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "2+1"
+        },
+        {
+          "prompt": "Calculate 3 + 1.",
+          "answer": "4",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "3+1"
+        }
+      ],
+      "activities": []
+    },
+    {
+      "key": "notes",
+      "title": "notes",
+      "visuals": [
+        {
+          "kind": "fractionBars",
+          "title": "Compare equal parts",
+          "caption": "Each whole has four equal parts.",
+          "labels": [
+            "One half",
+            "One quarter"
+          ],
+          "values": [
+            2,
+            1
+          ],
+          "denominator": 4
+        }
+      ],
+      "body": "Teacher-reviewed conceptual explanation and visual fraction activity.",
+      "questions": [],
+      "activities": []
+    },
+    {
+      "key": "slides",
+      "title": "slides",
+      "visuals": [
+        {
+          "kind": "fractionBars",
+          "title": "Compare equal parts",
+          "caption": "Each whole has four equal parts.",
+          "labels": [
+            "One half",
+            "One quarter"
+          ],
+          "values": [
+            2,
+            1
+          ],
+          "denominator": 4
+        }
+      ],
+      "body": "Teacher-reviewed conceptual explanation and visual fraction activity.",
+      "questions": [],
+      "activities": []
+    },
+    {
+      "key": "examples",
+      "title": "examples",
+      "visuals": [
+        {
+          "kind": "fractionBars",
+          "title": "Compare equal parts",
+          "caption": "Each whole has four equal parts.",
+          "labels": [
+            "One half",
+            "One quarter"
+          ],
+          "values": [
+            2,
+            1
+          ],
+          "denominator": 4
+        }
+      ],
+      "body": "Teacher-reviewed conceptual explanation and visual fraction activity.",
+      "questions": [],
+      "activities": []
+    },
+    {
+      "key": "practice",
+      "title": "practice",
+      "visuals": [],
+      "body": "Teacher-reviewed conceptual explanation and visual fraction activity.",
+      "questions": [
+        {
+          "prompt": "Calculate 4 + 1.",
+          "answer": "5",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "4+1"
+        },
+        {
+          "prompt": "Calculate 5 + 1.",
+          "answer": "6",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "5+1"
+        },
+        {
+          "prompt": "Calculate 6 + 1.",
+          "answer": "7",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "6+1"
+        },
+        {
+          "prompt": "Calculate 7 + 1.",
+          "answer": "8",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "7+1"
+        },
+        {
+          "prompt": "Calculate 8 + 1.",
+          "answer": "9",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "8+1"
+        },
+        {
+          "prompt": "Calculate 9 + 1.",
+          "answer": "10",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "9+1"
+        }
+      ],
+      "activities": []
+    },
+    {
+      "key": "assessment",
+      "title": "assessment",
+      "visuals": [],
+      "body": "Teacher-reviewed conceptual explanation and visual fraction activity.",
+      "questions": [
+        {
+          "prompt": "Calculate 10 + 1.",
+          "answer": "11",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "10+1"
+        },
+        {
+          "prompt": "Calculate 11 + 1.",
+          "answer": "12",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "11+1"
+        },
+        {
+          "prompt": "Calculate 12 + 1.",
+          "answer": "13",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "12+1"
+        },
+        {
+          "prompt": "Calculate 13 + 1.",
+          "answer": "14",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "13+1"
+        },
+        {
+          "prompt": "Calculate 14 + 1.",
+          "answer": "15",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "14+1"
+        }
+      ],
+      "activities": []
+    },
+    {
+      "key": "reassessment",
+      "title": "reassessment",
+      "visuals": [],
+      "body": "Teacher-reviewed conceptual explanation and visual fraction activity.",
+      "questions": [
+        {
+          "prompt": "Calculate 15 + 1.",
+          "answer": "16",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "15+1"
+        },
+        {
+          "prompt": "Calculate 16 + 1.",
+          "answer": "17",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "16+1"
+        },
+        {
+          "prompt": "Calculate 17 + 1.",
+          "answer": "18",
+          "marks": 2,
+          "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+          "expression": "17+1"
+        }
+      ],
+      "activities": []
+    }
+  ]
+}

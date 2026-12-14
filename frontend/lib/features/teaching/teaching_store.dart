@@ -936,6 +936,71 @@ class TeachingStore extends ChangeNotifier {
     return intervention;
   }
 
+  Future<bool> savePackCycle(
+    TeachingIntervention value, {
+    ClassAssessment? assessment,
+  }) async {
+    final classroom = classById(value.classId ?? '');
+    final existing = interventions.any((i) => i.id == value.id);
+    if (classroom == null ||
+        value.pupils.isEmpty ||
+        (!existing &&
+            value.pupils.any(
+              (p) => !classroom.pupils.any((c) => c.id == p.id),
+            ))) {
+      throw ArgumentError('Check the class and pupil roster.');
+    }
+    if (assessment != null &&
+        (assessment.classId != classroom.id ||
+            assessment.skillIds.isEmpty ||
+            assessment.skillIds.any((id) => curriculumSkill(id) == null))) {
+      throw ArgumentError('Check the assessment skills.');
+    }
+    _pending++;
+    saving = true;
+    _changed();
+    var ok = false;
+    final operation = _tail.then((_) async {
+      final previous = interventions.where((i) => i.id == value.id).firstOrNull;
+      final records = [value, ...interventions.where((i) => i.id != value.id)];
+      final exams = [...assessments];
+      if (assessment != null && !exams.any((a) => a.id == assessment.id)) {
+        exams.add(assessment);
+      }
+      final snapshot = {
+        ...toJson(),
+        'interventions': records.map((i) => i.toJson()).toList(),
+        'assessments': exams.map((a) => a.toJson()).toList(),
+      };
+      try {
+        await _write(jsonEncode(snapshot));
+        // Preserve edits made while the write was pending.
+        final current = interventions
+            .where((i) => i.id == value.id)
+            .firstOrNull;
+        if (identical(current, previous)) {
+          interventions.removeWhere((i) => i.id == value.id);
+          interventions.insert(0, value);
+        }
+        if (assessment != null &&
+            !assessments.any((a) => a.id == assessment.id)) {
+          assessments.add(assessment);
+        }
+        saveError = null;
+        ok = true;
+      } catch (_) {
+        saveError =
+            'The teaching cycle could not be saved. Retry to preserve your changes.';
+      }
+    });
+    _tail = operation;
+    await operation;
+    _pending--;
+    saving = _pending > 0;
+    _changed();
+    return ok;
+  }
+
   Future<bool> putIntervention(TeachingIntervention intervention) {
     interventions.removeWhere((i) => i.id == intervention.id);
     interventions.insert(0, intervention);
