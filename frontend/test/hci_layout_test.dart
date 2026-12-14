@@ -110,7 +110,7 @@ void main() {
     await tester.tap(find.text('Analysis').last);
     await tester.pumpAndSettle();
     await capture('analysis-390');
-    final metric = find.text('Pupils with marks');
+    final metric = find.text('Marked pupils');
     if (metric.evaluate().isEmpty) {
       await tester.scrollUntilVisible(
         metric,

@@ -13,55 +13,60 @@ class TpClassPanel extends StatelessWidget {
     required this.classId,
     this.pupilIds,
     this.showAcrossAssessments = false,
+    this.embedded = false,
   });
   final TeachingStore store;
   final String classId;
   final Set<String>? pupilIds;
-  final bool showAcrossAssessments;
+  final bool showAcrossAssessments, embedded;
   @override
   Widget build(BuildContext context) {
     final classroom = store.classById(classId);
     if (classroom == null) return const SizedBox.shrink();
     final language = store.settings.language;
-    return TeachingCard(
-      child: ExpansionTile(
-        key: ValueKey('tp-class-$classId'),
-        tilePadding: EdgeInsets.zero,
-        title: Text(store.text('Teacher-recorded TP', 'TP direkod guru')),
-        subtitle: Text(
-          '${classroom.name} · ${store.text('Separate from marks and learning needs', 'Berasingan daripada markah dan keperluan pembelajaran')}',
-        ),
-        children: [
-          if (showAcrossAssessments)
-            Text(
-              store.text(
-                'Latest TP judgements across assessments for these pupils; not TP for this assessment or an average.',
-                'Pertimbangan TP terkini merentas pentaksiran bagi murid ini; bukan TP pentaksiran ini atau purata.',
-              ),
+    final panel = ExpansionTile(
+      leading: embedded
+          ? const Icon(Icons.fact_check_outlined, size: 20)
+          : null,
+      key: ValueKey('tp-class-$classId'),
+      tilePadding: EdgeInsets.zero,
+      title: Text(store.text('Teacher-recorded TP', 'TP direkod guru')),
+      subtitle: embedded
+          ? null
+          : Text(
+              '${classroom.name} · ${store.text('Separate from marks and learning needs', 'Berasingan daripada markah dan keperluan pembelajaran')}',
             ),
-          for (final pupil in classroom.pupils.where(
-            (p) => pupilIds?.contains(p.id) ?? true,
-          ))
-            ListTile(
-              key: ValueKey('tp-pupil-${pupil.id}'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(pupil.name),
-              subtitle: Text(_summary(store, classId, pupil.id, language)),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => TpPupilPage(
-                    store: store,
-                    classId: classId,
-                    pupilId: pupil.id,
-                  ),
+      children: [
+        if (showAcrossAssessments)
+          Text(
+            store.text(
+              'Latest TP judgements across assessments for these pupils; not TP for this assessment or an average.',
+              'Pertimbangan TP terkini merentas pentaksiran bagi murid ini; bukan TP pentaksiran ini atau purata.',
+            ),
+          ),
+        for (final pupil in classroom.pupils.where(
+          (p) => pupilIds?.contains(p.id) ?? true,
+        ))
+          ListTile(
+            key: ValueKey('tp-pupil-${pupil.id}'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(pupil.name),
+            subtitle: Text(_summary(store, classId, pupil.id, language)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => TpPupilPage(
+                  store: store,
+                  classId: classId,
+                  pupilId: pupil.id,
                 ),
               ),
             ),
-        ],
-      ),
+          ),
+      ],
     );
+    return embedded ? panel : TeachingCard(child: panel);
   }
 
   String _summary(

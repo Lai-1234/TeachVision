@@ -1,4 +1,4 @@
-import 'pilot_test_helpers.dart' show selectFractionScope;
+import 'pilot_test_helpers.dart' show selectFractionScope, openPilotDetails;
 import 'package:teachvision/features/assessment/analysis_overview.dart';
 import 'dart:io';
 import 'package:flutter/services.dart';
@@ -239,6 +239,7 @@ void main() {
       await tester.pumpAndSettle();
       await tap(find.text('Analysis').last);
       expect(find.textContaining('October checkpoint'), findsWidgets);
+      await openPilotDetails(tester, 'analysis-assessment-details');
       await tap(find.byKey(ValueKey('analysis-detail-$id')));
       await tap(find.byKey(const Key('assessment-report-details')));
       expect(find.text('Download assessment report'), findsOneWidget);

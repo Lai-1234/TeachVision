@@ -170,6 +170,7 @@ void main() {
         );
         await tap(find.byTooltip(language == 'ms' ? 'Tutup' : 'Close'));
 
+        await openPilotDetails(tester, 'analysis-assessment-details');
         await tap(find.byKey(const Key('analysis-detail-exam')));
         await openPilotDetails(tester, 'assessment-score-details');
         expect(find.textContaining('1/1'), findsWidgets);

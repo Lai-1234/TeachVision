@@ -310,9 +310,15 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await revealPilot(tester, find.text('${manual.label('en')} (1)'));
-      expect(find.text('${tentative.label('en')} (1)'), findsNothing);
-      await tester.tap(find.text('${manual.label('en')} (1)'));
+      await revealPilot(
+        tester,
+        find.byKey(ValueKey('analysis-need-${manual.id}')),
+      );
+      expect(
+        find.byKey(ValueKey('analysis-need-${tentative.id}')),
+        findsNothing,
+      );
+      await tester.tap(find.byKey(ValueKey('analysis-need-${manual.id}')));
       await tester.pumpAndSettle();
       expect(
         find.textContaining('Fictional teacher observation'),
@@ -596,7 +602,7 @@ void main() {
         expect(find.byKey(const Key('analysis-next-action')), findsOneWidget);
         expect(
           find.textContaining(
-            language == 'en' ? 'pupil needs review' : 'murid perlu disemak',
+            language == 'en' ? 'Records to complete' : 'Rekod belum lengkap',
           ),
           findsOneWidget,
         );

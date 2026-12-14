@@ -201,28 +201,6 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
               icon: const Icon(Icons.add),
             )
           : null,
-      footer: home
-          ? Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                if (list.length > _shown)
-                  TextButton(
-                    key: const Key('assessment-more'),
-                    onPressed: () => setState(() => _shown += 3),
-                    child: Text(t('Show more', 'Tunjukkan lagi')),
-                  ),
-                TextButton(
-                  key: const Key('assessment-completed'),
-                  onPressed: () => openCollection(_AssessmentList.completed),
-                  child: Text(
-                    t('Completed assessments', 'Pentaksiran selesai'),
-                  ),
-                ),
-              ],
-            )
-          : null,
       children: [
         if (home) ...[
           SizedBox(
@@ -476,6 +454,27 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
                       ),
                     },
               style: AppType.supporting,
+            ),
+          ),
+        if (home)
+          Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (list.length > _shown)
+                  TextButton(
+                    key: const Key('assessment-more'),
+                    onPressed: () => setState(() => _shown += 3),
+                    child: Text(t('Show more', 'Tunjukkan lagi')),
+                  ),
+                TextButton(
+                  key: const Key('assessment-completed'),
+                  onPressed: () => openCollection(_AssessmentList.completed),
+                  child: Text(
+                    t('Completed assessments', 'Pentaksiran selesai'),
+                  ),
+                ),
+              ],
             ),
           ),
       ],

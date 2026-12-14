@@ -107,7 +107,10 @@ class AnalysisAiSummary extends StatefulWidget {
   State<AnalysisAiSummary> createState() => _AnalysisAiSummaryState();
 }
 
-class _AnalysisAiSummaryState extends State<AnalysisAiSummary> {
+class _AnalysisAiSummaryState extends State<AnalysisAiSummary>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
   bool _busy = false;
   String? _error;
   Map<String, dynamic>? _summary;
@@ -206,8 +209,8 @@ class _AnalysisAiSummaryState extends State<AnalysisAiSummary> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final rows = pupils;
-    final marked = rows.where((p) => p['score'] != null).length;
     final attention = rows
         .where(
           (p) =>
@@ -232,75 +235,19 @@ class _AnalysisAiSummaryState extends State<AnalysisAiSummary> {
       ),
     );
     return TeachingCard(
-      backgroundColor: AppColors.mint,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           teachingSection(t('AI teaching summary', 'Ringkasan pengajaran AI')),
-          Text(
-            t(
-              'See who needs help and choose your next action.',
-              'Lihat murid yang perlukan bantuan dan pilih tindakan seterusnya.',
-            ),
-          ),
-          const SizedBox(height: 12),
-          if (rows.isNotEmpty)
-            Semantics(
-              label: t(
-                '$marked of ${rows.length} pupils have marks',
-                '$marked daripada ${rows.length} murid mempunyai markah',
-              ),
-              child: LinearProgressIndicator(
-                value: rows.isEmpty ? 0 : marked / rows.length,
-                minHeight: 6,
-              ),
-            ),
-          const SizedBox(height: 8),
-          Text(
-            t(
-              '$marked/${rows.length} pupils have marks',
-              '$marked/${rows.length} murid mempunyai markah',
-            ),
-            style: AppType.supporting,
-          ),
-          heading(
-            Icons.checklist,
-            t('What is missing?', 'Apa yang belum lengkap?'),
-          ),
-          Wrap(
-            spacing: 12,
-            runSpacing: 8,
-            children: [
-              for (final item in [
-                ('unmarked', t('Unmarked work', 'Kerja belum ditanda')),
-                ('photosNeeded', t('Photos needed', 'Foto diperlukan')),
-                ('reviewsNeeded', t('Teacher reviews', 'Semakan guru')),
-                ('absent', t('Absent records', 'Rekod tidak hadir')),
-              ])
-                TeachingStatus(
-                  '${rows.fold<int>(0, (n, p) => n + (p[item.$1] as int))} \u00b7 ${item.$2}',
-                  color: rows.any((p) => p[item.$1] > 0)
-                      ? AppColors.amberInk
-                      : AppColors.tealInk,
-                ),
-            ],
-          ),
-          Text(
-            t(
-              'Photos are required below 40%. Absent work stays separate from marks.',
-              'Foto diwajibkan bawah 40%. Kerja tidak hadir berasingan daripada markah.',
-            ),
-            style: AppType.supporting,
-          ),
           if (attention.isNotEmpty)
             ExpansionTile(
               tilePadding: EdgeInsets.zero,
               title: Text(
                 t(
-                  'Who needs attention? (${attention.length})',
-                  'Siapa perlu perhatian? (${attention.length})',
+                  'Pupils to follow up (${attention.length})',
+                  'Murid untuk susulan (${attention.length})',
                 ),
-                style: AppType.section,
+                style: const TextStyle(fontSize: 14),
               ),
               children: [
                 for (final p in attention)

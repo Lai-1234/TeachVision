@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'analysis_ai_summary.dart';
+import 'analysis_records.dart';
 import 'assessment_marking_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -42,17 +43,22 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
     final eligible = s.assessments
         .where((a) => a.setupComplete && s.visibleClass(a.classId))
         .toList();
-    final choices = <String, String>{
+    final choices = <String, (String, String)>{
       if (_scope == AnalysisScope.assessment)
         for (final a in eligible)
-          a.id:
-              '${s.classById(a.classId)?.name ?? ''}${a.studyGroupName == null ? '' : ' · ${a.studyGroupName}'} · ${a.name}',
+          a.id: (
+            a.name,
+            [
+              s.classById(a.classId)?.name ?? '',
+              if (a.studyGroupName != null) a.studyGroupName!,
+            ].where((v) => v.isNotEmpty).join(' \u00b7 '),
+          ),
       if (_scope == AnalysisScope.classRoom)
         for (final c in s.classes.where((c) => s.visibleClass(c.id)))
-          c.id: c.name,
+          c.id: (c.name, ''),
       if (_scope == AnalysisScope.studyGroup)
         for (final g in s.groups.where((g) => s.visibleClass(g.classId)))
-          g.id: '${s.classById(g.classId)?.name ?? ''} · ${g.name}',
+          g.id: (g.name, s.classById(g.classId)?.name ?? ''),
     };
     final id = choices.containsKey(_selected)
         ? _selected
@@ -191,621 +197,729 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
         ),
       ),
     );
-    Widget needRow(MapEntry<String, Set<String>> entry) => ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: Text(
-        '${curriculumSkill(entry.key)!.label(s.settings.language)} (${entry.value.length})',
-      ),
-      subtitle: Text(
-        t('Open recorded pupil evidence', 'Buka bukti murid direkod'),
-      ),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () => showDialog<void>(
-        context: context,
-        builder: (dialogContext) => SimpleDialog(
-          title: Text(curriculumSkill(entry.key)!.label(s.settings.language)),
-          children: [
-            for (final a in data.exams.reversed)
-              for (final p in a.pupils.where((p) => entry.value.contains(p.id)))
-                for (final n
-                    in a
-                        .result(p.id)
-                        .needs
-                        .where(
-                          (n) =>
-                              n.skillId == entry.key &&
-                              (n.origin != 'scan' ||
-                                  a.result(p.id).stage == ScanStage.reviewed),
-                        ))
-                  ListTile(
-                    title: Text('${p.name} · ${a.name}'),
-                    subtitle: Text(
-                      '${n.origin == 'scan' ? t('Teacher-confirmed scan finding', 'Dapatan imbasan disahkan guru') : t('Teacher remark', 'Catatan guru')}\n${n.note}\n${n.evidence}',
-                    ),
-                    trailing: const Icon(Icons.open_in_new),
-                    onTap: () {
-                      Navigator.pop(dialogContext);
-                      assessmentPush(
-                        context,
-                        AssessmentMarkingPage(
-                          store: s,
-                          examId: a.id,
-                          pupilId: p.id,
-                        ),
-                      );
-                    },
-                  ),
-          ],
-        ),
-      ),
-    );
-    return TeachingPageBody(
-      title: t('Analysis', 'Analisis'),
-      subtitle: '',
-      children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final v in AnalysisScope.values)
-              ChoiceChip(
-                key: ValueKey('analysis-scope-${v.name}'),
-                selected: _scope == v,
-                label: Text(switch (v) {
-                  AnalysisScope.assessment => t('Assessment', 'Pentaksiran'),
-                  AnalysisScope.classRoom => t('Class', 'Kelas'),
-                  AnalysisScope.studyGroup => t(
-                    'Study group',
-                    'Kumpulan belajar',
-                  ),
-                }),
-                onSelected: (_) => setState(() {
-                  _scope = v;
-                  _selected = null;
-                }),
-              ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
-          key: ValueKey('analysis-selector-${_scope.name}-$id'),
-          initialValue: id,
-          hint: const Text('\u2014'),
-          disabledHint: const Text('\u2014'),
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: switch (_scope) {
-              AnalysisScope.assessment => t('Assessment', 'Pentaksiran'),
-              AnalysisScope.classRoom => t('Class', 'Kelas'),
-              AnalysisScope.studyGroup => t('Study group', 'Kumpulan belajar'),
-            },
-          ),
-          items: [
-            for (final e in choices.entries)
-              DropdownMenuItem(
-                value: e.key,
-                child: Text(e.value, overflow: TextOverflow.ellipsis),
-              ),
-          ],
-          onChanged: choices.isEmpty
-              ? null
-              : (v) => setState(() => _selected = v),
-        ),
-        const SizedBox(height: 12),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
-            final columns = constraints.maxWidth >= 700 && scale <= 1.3
-                ? 4
-                : constraints.maxWidth >= 300 && scale <= 1.3
-                ? 2
-                : 1;
-            final tiles = [
-              _stat(
-                t('Average score', 'Purata markah'),
-                data.mean == null ? '—' : '${data.mean!.toStringAsFixed(1)}%',
-                AppColors.brand,
-                scoreContext,
-              ),
-              _stat(
-                t('Pupils with marks', 'Murid dengan markah'),
-                '${data.latest.length}/${data.roster.length}',
-                AppColors.brand,
-                scoreContext,
-              ),
-              _stat(
-                t('Pupils needing review', 'Murid perlu disemak'),
-                '${data.pendingPupils}',
-                AppColors.amberInk,
-                pending.isEmpty ? null : reviewWork,
-              ),
-              _stat(
-                t('Priority support · <40%', 'Sokongan utama · <40%'),
-                '${data.count(ScoreBand.priority)}',
-                AppColors.dangerInk,
-                data.count(ScoreBand.priority) == 0 ? null : supportPupils,
-              ),
-            ];
-            return Column(
-              key: const Key('analysis-metrics'),
-              children: [
-                for (var i = 0; i < tiles.length; i += columns)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (
-                            var j = i;
-                            j < i + columns && j < tiles.length;
-                            j++
-                          ) ...[
-                            if (j > i) const SizedBox(width: 8),
-                            Expanded(child: tiles[j]),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
-        Text(
-          _scope == AnalysisScope.assessment
-              ? '${t('Selected assessment', 'Pentaksiran terpilih')} · n=${data.latest.length}'
-              : '${t('Latest available marks', 'Markah terkini tersedia')} · n=${data.latest.length}',
-          style: const TextStyle(fontSize: 12, color: AppColors.body),
-        ),
-        const SizedBox(height: 8),
-        TeachingCard(
-          key: const Key('analysis-review-status'),
-          accent: pending.isNotEmpty ? AppColors.amberInk : AppColors.brand,
+    void help() => showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(t('Understanding these results', 'Memahami keputusan ini')),
+        content: SingleChildScrollView(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TeachingStatus(
-                pending.isNotEmpty
-                    ? '${data.pendingPupils} ${t(data.pendingPupils == 1 ? 'pupil needs review' : 'pupils need review', 'murid perlu disemak')} · ${pending.length} ${t(pending.length == 1 ? 'piece of work' : 'pieces of work', 'hasil kerja')}'
-                    : t(
-                        data.exams.isEmpty
-                            ? 'No assessment data yet'
-                            : 'No mandatory reviews waiting',
-                        data.exams.isEmpty
-                            ? 'Belum ada data pentaksiran'
-                            : 'Tiada semakan wajib menunggu',
-                      ),
-                color: data.exams.isEmpty
-                    ? AppColors.body
-                    : pending.isNotEmpty
-                    ? AppColors.amberInk
-                    : AppColors.tealInk,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                pending.isNotEmpty || data.optionalUnreviewed > 0
-                    ? t(
-                        'Finish the reviews below to check which pupils need support.',
-                        'Lengkapkan semakan di bawah untuk menyemak murid yang perlukan sokongan.',
-                      )
-                    : t(
-                        'No recorded need does not mean mastery.',
-                        'Tiada keperluan direkod bukan bermaksud penguasaan.',
-                      ),
-              ),
-              if (pending.isNotEmpty)
-                TextButton.icon(
-                  key: const Key('analysis-next-action'),
-                  onPressed: reviewWork,
-                  icon: const Icon(Icons.rate_review_outlined),
-                  label: Text(t('Review pupil work', 'Semak kerja murid')),
-                )
-              else if (data.exams.isNotEmpty)
-                TextButton.icon(
-                  key: const Key('analysis-next-action'),
-                  onPressed: () => assessmentPush(
-                    context,
-                    hasData
-                        ? AssessmentAnalysisPage(
-                            store: s,
-                            initialId: data.exams.last.id,
-                            pupilIds: data.roster.keys.toSet(),
-                          )
-                        : AssessmentMarkingPage(
-                            store: s,
-                            examId: data.exams.last.id,
-                            pupilId: data.exams.last.pupils
-                                .firstWhere(
-                                  (p) => data.roster.containsKey(p.id),
-                                )
-                                .id,
-                          ),
-                  ),
-                  icon: const Icon(Icons.arrow_forward),
-                  label: Text(
-                    hasData
-                        ? t(
-                            'Open learning needs',
-                            'Buka keperluan pembelajaran',
-                          )
-                        : t('Record marks first', 'Rekod markah dahulu'),
-                  ),
-                )
-              else
-                Text(
-                  t(
-                    'Create an assessment in Assessments to begin.',
-                    'Cipta pentaksiran dalam Pentaksiran untuk bermula.',
-                  ),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 12),
-        AnalysisAiSummary(
-          key: ValueKey(jsonEncode(analysisSummaryInput(s, data, _scope.name))),
-          store: s,
-          data: data,
-          input: analysisSummaryInput(s, data, _scope.name),
-        ),
-        ExpansionTile(
-          key: const Key('analysis-about'),
-          tilePadding: EdgeInsets.zero,
-          title: Text(t('How to read these results', 'Cara membaca keputusan')),
-          children: [
-            Text(
-              t(
-                'Scores show performance on marked work. Learning needs come from recorded observations. TP is confirmed by the teacher for the assessment skills.',
-                'Markah menunjukkan prestasi kerja ditanda. Keperluan pembelajaran daripada pemerhatian direkod. TP disahkan guru bagi kemahiran pentaksiran.',
-              ),
-            ),
-            TextButton(
-              onPressed: scoreContext,
-              child: Text(t('How scores are calculated', 'Cara markah dikira')),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        TeachingCard(
-          accent: AppColors.amber,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              teachingSection(
-                t(
-                  'Common recorded learning needs',
-                  'Keperluan pembelajaran lazim direkod',
-                ),
-              ),
               Text(
                 t(
-                  'Teacher-recorded evidence · distinct pupils per skill. Tap to inspect.',
-                  'Bukti direkod guru · murid unik setiap kemahiran. Ketik untuk semak.',
-                ),
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppColors.muted,
-                  height: 1.5,
+                  'Each pupil counts once per skill. Learning needs come from teacher remarks and teacher-confirmed scan findings. An empty record does not establish mastery. Earlier observations may no longer apply.',
+                  'Setiap murid dikira sekali bagi setiap kemahiran. Keperluan pembelajaran berdasarkan catatan guru dan dapatan imbasan yang disahkan guru. Rekod kosong tidak membuktikan penguasaan. Pemerhatian terdahulu mungkin sudah berubah.',
                 ),
               ),
-              if (data.needs.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(
-                    t(
-                      'No confirmed learning need recorded. Check review coverage before drawing conclusions.',
-                      'Tiada keperluan disahkan direkod. Semak liputan sebelum membuat kesimpulan.',
-                    ),
-                  ),
+              const SizedBox(height: 12),
+              Text(
+                t(
+                  'Work below 40% requires a photo and teacher review. Photos are optional at 40% and above. Pending reviews count pieces of work. Absences are recorded separately.',
+                  'Kerja dengan markah bawah 40% memerlukan foto dan semakan guru. Foto adalah pilihan bagi markah 40% dan ke atas. Semakan tertunda mengira hasil kerja. Ketidakhadiran direkod secara berasingan.',
                 ),
-              ...rankedNeeds.take(3).map(needRow),
-              if (data.needs.length > 3)
-                ExpansionTile(
-                  title: Text(
-                    '${t('More recorded skills', 'Kemahiran lain direkod')} (${data.needs.length - 3})',
-                  ),
-                  children: rankedNeeds.skip(3).map(needRow).toList(),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 18),
-        ExpansionTile(
-          key: const Key('analysis-heatmap-details'),
-          controller: _heatmapDetails,
-          title: Text(
-            t(
-              'Learning-needs heatmap and evidence',
-              'Peta haba keperluan dan bukti',
-            ),
-          ),
-          children: [
-            OverviewLearningHeatmap(
-              key: ValueKey('overview-heatmap-${_scope.name}-$id'),
-              store: s,
-              data: data,
-            ),
-          ],
-        ),
-        ExpansionTile(
-          key: const Key('analysis-score-details'),
-          controller: _scoreDetails,
-          title: Text(t('Score charts and trends', 'Carta markah dan trend')),
-          children: [
-            Text(
-              '${t('Mean available score', 'Purata markah tersedia')}: ${data.mean == null ? '—' : '${data.mean!.toStringAsFixed(1)}%'} · ${t('Assessments', 'Pentaksiran')}: ${data.exams.length}',
-            ),
-            TeachingCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  teachingSection(t('Score bands', 'Jalur markah')),
-                  Text(
-                    t(
-                      'Latest recorded score per pupil, as a percentage. Missing and absent results are excluded from the mean. Bands are support indicators, not official grades or TP.',
-                      'Markah terkini setiap murid dalam peratus. Keputusan tiada dan tidak hadir tidak dikira dalam purata. Jalur ialah petunjuk sokongan, bukan gred rasmi atau TP.',
-                    ),
-                    style: const TextStyle(
-                      color: AppColors.muted,
-                      fontSize: 12,
-                      height: 1.5,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  SizedBox(
-                    height: 190,
-                    child: BarChart(
-                      key: const Key('analysis-score-chart'),
-                      BarChartData(
-                        minY: 0,
-                        maxY: hasData ? (data.latest.length + 1).toDouble() : 5,
-                        borderData: FlBorderData(show: false),
-                        gridData: const FlGridData(
-                          show: true,
-                          drawVerticalLine: false,
-                        ),
-                        titlesData: FlTitlesData(
-                          topTitles: const AxisTitles(
-                            sideTitles: SideTitles(showTitles: false),
-                          ),
-                          rightTitles: const AxisTitles(
-                            sideTitles: SideTitles(showTitles: false),
-                          ),
-                          leftTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: hasData,
-                              reservedSize: 30,
-                              interval: data.latest.length > 10
-                                  ? (data.latest.length / 5).ceilToDouble()
-                                  : 1,
-                            ),
-                          ),
-                          bottomTitles: AxisTitles(
-                            sideTitles: SideTitles(
-                              showTitles: true,
-                              reservedSize: 32,
-                              getTitlesWidget: (v, meta) => Padding(
-                                padding: const EdgeInsets.only(top: 8),
-                                child: Text(
-                                  ['<40%', '40–<70%', '70–100%'][v
-                                      .toInt()
-                                      .clamp(0, 2)],
-                                  style: const TextStyle(fontSize: 11),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        barTouchData: BarTouchData(enabled: hasData),
-                        barGroups: [
-                          if (hasData)
-                            for (var i = 0; i < 3; i++)
-                              BarChartGroupData(
-                                x: i,
-                                barRods: [
-                                  BarChartRodData(
-                                    toY: data
-                                        .count(ScoreBand.values[i])
-                                        .toDouble(),
-                                    color: [
-                                      AppColors.danger,
-                                      AppColors.amber,
-                                      AppColors.teal,
-                                    ][i],
-                                    width: 32,
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                ],
-                              ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Wrap(
-                    spacing: 18,
-                    runSpacing: 8,
-                    children: [
-                      for (var i = 0; i < 3; i++)
-                        Text(
-                          '${['<40%', '40–<70%', '70–100%'][i]}: ${hasData ? data.count(ScoreBand.values[i]) : '\u2014'}',
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                    ],
-                  ),
-                ],
               ),
-            ),
-            ...[
-              const SizedBox(height: 18),
-              TeachingCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    teachingSection(
-                      t(
-                        'Assessment scores over time',
-                        'Markah pentaksiran mengikut masa',
-                      ),
-                    ),
-                    Text(
-                      t(
-                        'Means for available marks in each assessment. Assessments may cover different skills and pupils; this is not a matched improvement measure.',
-                        'Purata markah tersedia bagi setiap pentaksiran. Kemahiran dan murid mungkin berbeza; ini bukan ukuran peningkatan yang dipadankan.',
-                      ),
-                      style: const TextStyle(
-                        color: AppColors.muted,
-                        fontSize: 12,
-                        height: 1.5,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    SizedBox(
-                      height: 180,
-                      child: LineChart(
-                        key: const Key('analysis-trend-chart'),
-                        LineChartData(
-                          minY: 0,
-                          maxY: 100,
-                          minX: 0,
-                          maxX: data.trend.length > 1
-                              ? (data.trend.length - 1).toDouble()
-                              : 1,
-                          borderData: FlBorderData(show: false),
-                          gridData: const FlGridData(
-                            show: true,
-                            drawVerticalLine: false,
-                          ),
-                          titlesData: FlTitlesData(
-                            topTitles: const AxisTitles(
-                              sideTitles: SideTitles(showTitles: false),
-                            ),
-                            rightTitles: const AxisTitles(
-                              sideTitles: SideTitles(showTitles: false),
-                            ),
-                            leftTitles: const AxisTitles(
-                              sideTitles: SideTitles(
-                                showTitles: true,
-                                reservedSize: 35,
-                                interval: 25,
-                              ),
-                            ),
-                            bottomTitles: AxisTitles(
-                              sideTitles: SideTitles(
-                                showTitles: data.trend.isNotEmpty,
-                                interval: 1,
-                                getTitlesWidget: (v, meta) => Text(
-                                  '${v.toInt() + 1}',
-                                  style: const TextStyle(fontSize: 11),
-                                ),
-                              ),
-                            ),
-                          ),
-                          lineTouchData: LineTouchData(
-                            enabled: data.trend.isNotEmpty,
-                          ),
-                          lineBarsData: [
-                            if (data.trend.isNotEmpty)
-                              LineChartBarData(
-                                spots: [
-                                  for (var i = 0; i < data.trend.length; i++)
-                                    FlSpot(i.toDouble(), data.trend[i].$2),
-                                ],
-                                color: AppColors.brand,
-                                barWidth: 3,
-                                isCurved: false,
-                                belowBarData: BarAreaData(
-                                  show: true,
-                                  color: AppColors.brand.withValues(alpha: .08),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    if (data.trend.isEmpty) const Center(child: Text('\u2014')),
-                    for (var i = 0; i < data.trend.length; i++)
-                      Text(
-                        '${i + 1}. ${data.trend[i].$1.name}: ${data.trend[i].$2.toStringAsFixed(1)}% (n=${data.trend[i].$3})',
-                        style: const TextStyle(fontSize: 12),
-                      ),
-                  ],
+              const SizedBox(height: 12),
+              Text(
+                t(
+                  'Scores describe marked work. The teacher records TP separately for the assessed skills.',
+                  'Markah menerangkan kerja yang ditanda. Guru merekodkan TP secara berasingan bagi kemahiran yang ditaksir.',
+                ),
+              ),
+              TextButton(
+                onPressed: scoreContext,
+                child: Text(
+                  t('How scores are calculated', 'Cara markah dikira'),
                 ),
               ),
             ],
-            const SizedBox(height: 18),
-          ],
+          ),
         ),
-        for (final classId in {
-          ...data.exams.map((a) => a.classId),
-          if (_scope == AnalysisScope.classRoom && id != null) id,
-          if (group != null) group.classId,
-        }) ...[
-          const SizedBox(height: 18),
-          TpClassPanel(
-            store: s,
-            classId: classId,
-            pupilIds: data.roster.keys.toSet(),
-            showAcrossAssessments: true,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(t('Close', 'Tutup')),
           ),
         ],
-        const SizedBox(height: 22),
-        teachingSection(
-          t('Assessment details & heatmaps', 'Butiran pentaksiran & peta haba'),
-        ),
-        if (data.exams.isEmpty)
-          const Padding(padding: EdgeInsets.all(16), child: Text('\u2014')),
-        for (final a in data.exams.reversed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: TeachingCard(
-              padding: EdgeInsets.zero,
-              child: ListTile(
-                key: ValueKey('analysis-detail-${a.id}'),
-                title: Text(
-                  a.name,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                subtitle: Text(
-                  '${teachingDateTime(a.createdAt)}\n${t('Learning needs, pupil reports and suggested groups', 'Keperluan pembelajaran, laporan murid dan cadangan kumpulan')}',
-                ),
-                onTap: !a.canAnalyse
-                    ? null
-                    : () => assessmentPush(
-                        context,
-                        AssessmentAnalysisPage(
-                          store: s,
-                          initialId: a.id,
-                          pupilIds: pupilIds,
-                        ),
-                      ),
-              ),
-            ),
-          ),
-      ],
+      ),
     );
-  }
-
-  Widget _stat(String title, String value, Color color, VoidCallback? onTap) =>
-      TeachingActionSurface(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                value,
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w600,
-                  color: color,
+    String scopeName(AnalysisScope scope) => switch (scope) {
+      AnalysisScope.assessment => t('Assessment', 'Pentaksiran'),
+      AnalysisScope.classRoom => t('Class', 'Kelas'),
+      AnalysisScope.studyGroup => t('Study group', 'Kumpulan belajar'),
+    };
+    final input = analysisSummaryInput(s, data, _scope.name);
+    Widget needRow(MapEntry<String, Set<String>> entry) {
+      final skill = curriculumSkill(entry.key)!;
+      return ListTile(
+        key: ValueKey('analysis-need-${entry.key}'),
+        contentPadding: EdgeInsets.zero,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(skill.code, style: AppType.supporting),
+            Text(
+              skill.label(s.settings.language).substring(skill.code.length + 3),
+              style: const TextStyle(fontSize: 15),
+            ),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Expanded(
+                  child: LinearProgressIndicator(
+                    value: entry.value.length / data.roster.length,
+                    semanticsLabel: t(
+                      'Pupils with this recorded need',
+                      'Murid dengan keperluan ini',
+                    ),
+                  ),
                 ),
-              ),
-              Text(title, style: const TextStyle(fontSize: 13)),
+                const SizedBox(width: 8),
+                Text(
+                  '${entry.value.length}/${data.roster.length} ${t('pupils', 'murid')}',
+                  style: AppType.supporting,
+                ),
+              ],
+            ),
+          ],
+        ),
+        trailing: const Icon(Icons.chevron_right, size: 18),
+        onTap: () => showDialog<void>(
+          context: context,
+          builder: (dialogContext) => SimpleDialog(
+            title: Text(curriculumSkill(entry.key)!.label(s.settings.language)),
+            children: [
+              for (final a in data.exams.reversed)
+                for (final p in a.pupils.where(
+                  (p) => entry.value.contains(p.id),
+                ))
+                  for (final n
+                      in a
+                          .result(p.id)
+                          .needs
+                          .where(
+                            (n) =>
+                                n.skillId == entry.key &&
+                                (n.origin != 'scan' ||
+                                    a.result(p.id).stage == ScanStage.reviewed),
+                          ))
+                    ListTile(
+                      title: Text('${p.name} · ${a.name}'),
+                      subtitle: Text(
+                        '${n.origin == 'scan' ? t('Teacher-confirmed scan finding', 'Dapatan imbasan disahkan guru') : t('Teacher remark', 'Catatan guru')}\n${n.note}\n${n.evidence}',
+                      ),
+                      trailing: const Icon(Icons.open_in_new),
+                      onTap: () {
+                        Navigator.pop(dialogContext);
+                        assessmentPush(
+                          context,
+                          AssessmentMarkingPage(
+                            store: s,
+                            examId: a.id,
+                            pupilId: p.id,
+                          ),
+                        );
+                      },
+                    ),
             ],
           ),
         ),
       );
+    }
+
+    final selection = choices[id];
+    return TeachingPageBody(
+      title: t('Analysis', 'Analisis'),
+      subtitle: '',
+      children: [
+        LayoutBuilder(
+          builder: (context, box) {
+            final vertical =
+                box.maxWidth / MediaQuery.textScalerOf(context).scale(14) < 18;
+            return SegmentedButton<AnalysisScope>(
+              direction: vertical ? Axis.vertical : Axis.horizontal,
+              expandedInsets: vertical ? null : EdgeInsets.zero,
+              showSelectedIcon: false,
+              style: SegmentedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                minimumSize: const Size(44, 48),
+                backgroundColor: AppColors.surface,
+                selectedBackgroundColor: AppColors.selected,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(9),
+                ),
+              ),
+              segments: [
+                for (final v in AnalysisScope.values)
+                  ButtonSegment(
+                    value: v,
+                    label: Text(
+                      scopeName(v),
+                      key: ValueKey('analysis-scope-${v.name}'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontWeight: _scope == v
+                            ? FontWeight.w600
+                            : FontWeight.normal,
+                      ),
+                    ),
+                  ),
+              ],
+              selected: {_scope},
+              onSelectionChanged: (values) => setState(() {
+                _scope = values.single;
+                _selected = null;
+              }),
+            );
+          },
+        ),
+        const SizedBox(height: 8),
+        TeachingCard(
+          padding: EdgeInsets.zero,
+          child: PopupMenuButton<String>(
+            key: ValueKey('analysis-selector-${_scope.name}-$id'),
+            enabled: choices.isNotEmpty,
+            tooltip: t(
+              'Choose ${scopeName(_scope).toLowerCase()}',
+              'Pilih ${scopeName(_scope).toLowerCase()}',
+            ),
+            initialValue: id,
+            onSelected: (value) => setState(() => _selected = value),
+            itemBuilder: (_) => [
+              for (final choice in choices.entries)
+                PopupMenuItem(
+                  value: choice.key,
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(choice.value.$1),
+                    subtitle: choice.value.$2.isEmpty
+                        ? null
+                        : Text(choice.value.$2),
+                  ),
+                ),
+            ],
+            child: ListTile(
+              dense: true,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 2,
+              ),
+              title: Text(
+                selection?.$1 ?? t('None available', 'Tiada pilihan'),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              subtitle: selection == null || selection.$2.isEmpty
+                  ? null
+                  : Text(selection.$2, style: AppType.supporting),
+              trailing: const Icon(Icons.expand_more, size: 20),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        TeachingCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Column(
+                key: const Key('analysis-metrics'),
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _stat(
+                          t('Average score', 'Purata markah'),
+                          data.mean == null
+                              ? '—'
+                              : '${data.mean!.toStringAsFixed(1)}%',
+                          AppColors.brand,
+                          scoreContext,
+                        ),
+                      ),
+                      Expanded(
+                        child: _stat(
+                          t('Marked pupils', 'Murid bermarkah'),
+                          '${data.latest.length}/${data.roster.length}',
+                          AppColors.ink,
+                          scoreContext,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _stat(
+                          t('Priority support', 'Sokongan utama'),
+                          '${data.count(ScoreBand.priority)}',
+                          data.count(ScoreBand.priority) > 0
+                              ? AppColors.dangerInk
+                              : AppColors.ink,
+                          data.count(ScoreBand.priority) > 0
+                              ? supportPupils
+                              : null,
+                          hint: t('Below 40%', 'Bawah 40%'),
+                        ),
+                      ),
+                      Expanded(
+                        child: _stat(
+                          t('Pending reviews', 'Semakan tertunda'),
+                          '${pending.length}',
+                          pending.isNotEmpty
+                              ? AppColors.amberInk
+                              : AppColors.ink,
+                          pending.isEmpty ? null : reviewWork,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              const Divider(height: 16),
+              AnalysisRecords(
+                key: ValueKey('records-${_scope.name}-$id'),
+                store: s,
+                data: data,
+                reviewWork: reviewWork,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        AnalysisAiSummary(
+          key: ValueKey(jsonEncode([_scope.name, id, input])),
+          store: s,
+          data: data,
+          input: input,
+        ),
+        const SizedBox(height: 16),
+        TeachingCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      t('Learning needs', 'Keperluan pembelajaran'),
+                      style: AppType.section,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: t(
+                      'How learning needs are counted',
+                      'Cara keperluan pembelajaran dikira',
+                    ),
+                    onPressed: help,
+                    icon: const Icon(Icons.info_outline, size: 19),
+                  ),
+                ],
+              ),
+              if (rankedNeeds.isEmpty)
+                Text(
+                  t(
+                    'No learning needs recorded.',
+                    'Tiada keperluan pembelajaran direkodkan.',
+                  ),
+                ),
+              if (rankedNeeds.isNotEmpty) needRow(rankedNeeds.first),
+              if (rankedNeeds.length > 1)
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(
+                    t(
+                      'More skills (${rankedNeeds.length - 1})',
+                      'Kemahiran lain (${rankedNeeds.length - 1})',
+                    ),
+                  ),
+                  children: rankedNeeds.skip(1).map(needRow).toList(),
+                ),
+              if (hasData && data.exams.isNotEmpty)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: () => assessmentPush(
+                      context,
+                      AssessmentAnalysisPage(
+                        store: s,
+                        initialId: data.exams.last.id,
+                        pupilIds: data.roster.keys.toSet(),
+                      ),
+                    ),
+                    child: Text(
+                      _scope == AnalysisScope.assessment
+                          ? t(
+                              'View learning needs',
+                              'Lihat keperluan pembelajaran',
+                            )
+                          : t(
+                              'View latest assessment',
+                              'Lihat pentaksiran terkini',
+                            ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        teachingSection(t('Detailed analysis', 'Analisis terperinci')),
+        TeachingCard(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Column(
+            children: [
+              ExpansionTile(
+                key: const Key('analysis-heatmap-details'),
+                tilePadding: EdgeInsets.zero,
+                leading: const Icon(Icons.grid_on_outlined, size: 20),
+                controller: _heatmapDetails,
+                title: Text(
+                  t(
+                    'Learning needs heatmap',
+                    'Peta haba keperluan pembelajaran',
+                  ),
+                ),
+                children: [
+                  OverviewLearningHeatmap(
+                    key: ValueKey('overview-heatmap-${_scope.name}-$id'),
+                    store: s,
+                    data: data,
+                  ),
+                ],
+              ),
+              ExpansionTile(
+                key: const Key('analysis-score-details'),
+                tilePadding: EdgeInsets.zero,
+                leading: const Icon(Icons.show_chart, size: 20),
+                controller: _scoreDetails,
+                title: Text(t('Score trends', 'Trend markah')),
+                children: [
+                  Text(
+                    '${t('Mean available score', 'Purata markah tersedia')}: ${data.mean == null ? '—' : '${data.mean!.toStringAsFixed(1)}%'} · ${t('Assessments', 'Pentaksiran')}: ${data.exams.length}',
+                  ),
+                  TeachingCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        teachingSection(t('Score bands', 'Jalur markah')),
+                        Text(
+                          t(
+                            'Latest recorded score per pupil, as a percentage. Missing and absent results are excluded from the mean. Bands are support indicators, not official grades or TP.',
+                            'Markah terkini setiap murid dalam peratus. Keputusan tiada dan tidak hadir tidak dikira dalam purata. Jalur ialah petunjuk sokongan, bukan gred rasmi atau TP.',
+                          ),
+                          style: const TextStyle(
+                            color: AppColors.muted,
+                            fontSize: 12,
+                            height: 1.5,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        SizedBox(
+                          height: 190,
+                          child: BarChart(
+                            key: const Key('analysis-score-chart'),
+                            BarChartData(
+                              minY: 0,
+                              maxY: hasData
+                                  ? (data.latest.length + 1).toDouble()
+                                  : 5,
+                              borderData: FlBorderData(show: false),
+                              gridData: const FlGridData(
+                                show: true,
+                                drawVerticalLine: false,
+                              ),
+                              titlesData: FlTitlesData(
+                                topTitles: const AxisTitles(
+                                  sideTitles: SideTitles(showTitles: false),
+                                ),
+                                rightTitles: const AxisTitles(
+                                  sideTitles: SideTitles(showTitles: false),
+                                ),
+                                leftTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: hasData,
+                                    reservedSize: 30,
+                                    interval: data.latest.length > 10
+                                        ? (data.latest.length / 5)
+                                              .ceilToDouble()
+                                        : 1,
+                                  ),
+                                ),
+                                bottomTitles: AxisTitles(
+                                  sideTitles: SideTitles(
+                                    showTitles: true,
+                                    reservedSize: 32,
+                                    getTitlesWidget: (v, meta) => Padding(
+                                      padding: const EdgeInsets.only(top: 8),
+                                      child: Text(
+                                        ['<40%', '40–<70%', '70–100%'][v
+                                            .toInt()
+                                            .clamp(0, 2)],
+                                        style: const TextStyle(fontSize: 11),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              barTouchData: BarTouchData(enabled: hasData),
+                              barGroups: [
+                                if (hasData)
+                                  for (var i = 0; i < 3; i++)
+                                    BarChartGroupData(
+                                      x: i,
+                                      barRods: [
+                                        BarChartRodData(
+                                          toY: data
+                                              .count(ScoreBand.values[i])
+                                              .toDouble(),
+                                          color: [
+                                            AppColors.danger,
+                                            AppColors.amber,
+                                            AppColors.teal,
+                                          ][i],
+                                          width: 32,
+                                          borderRadius: BorderRadius.circular(
+                                            6,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Wrap(
+                          spacing: 18,
+                          runSpacing: 8,
+                          children: [
+                            for (var i = 0; i < 3; i++)
+                              Text(
+                                '${['<40%', '40–<70%', '70–100%'][i]}: ${hasData ? data.count(ScoreBand.values[i]) : '\u2014'}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  ...[
+                    const SizedBox(height: 18),
+                    TeachingCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          teachingSection(
+                            t(
+                              'Assessment scores over time',
+                              'Markah pentaksiran mengikut masa',
+                            ),
+                          ),
+                          Text(
+                            t(
+                              'Means for available marks in each assessment. Assessments may cover different skills and pupils; this is not a matched improvement measure.',
+                              'Purata markah tersedia bagi setiap pentaksiran. Kemahiran dan murid mungkin berbeza; ini bukan ukuran peningkatan yang dipadankan.',
+                            ),
+                            style: const TextStyle(
+                              color: AppColors.muted,
+                              fontSize: 12,
+                              height: 1.5,
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          SizedBox(
+                            height: 180,
+                            child: LineChart(
+                              key: const Key('analysis-trend-chart'),
+                              LineChartData(
+                                minY: 0,
+                                maxY: 100,
+                                minX: 0,
+                                maxX: data.trend.length > 1
+                                    ? (data.trend.length - 1).toDouble()
+                                    : 1,
+                                borderData: FlBorderData(show: false),
+                                gridData: const FlGridData(
+                                  show: true,
+                                  drawVerticalLine: false,
+                                ),
+                                titlesData: FlTitlesData(
+                                  topTitles: const AxisTitles(
+                                    sideTitles: SideTitles(showTitles: false),
+                                  ),
+                                  rightTitles: const AxisTitles(
+                                    sideTitles: SideTitles(showTitles: false),
+                                  ),
+                                  leftTitles: const AxisTitles(
+                                    sideTitles: SideTitles(
+                                      showTitles: true,
+                                      reservedSize: 35,
+                                      interval: 25,
+                                    ),
+                                  ),
+                                  bottomTitles: AxisTitles(
+                                    sideTitles: SideTitles(
+                                      showTitles: data.trend.isNotEmpty,
+                                      interval: 1,
+                                      getTitlesWidget: (v, meta) => Text(
+                                        '${v.toInt() + 1}',
+                                        style: const TextStyle(fontSize: 11),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                lineTouchData: LineTouchData(
+                                  enabled: data.trend.isNotEmpty,
+                                ),
+                                lineBarsData: [
+                                  if (data.trend.isNotEmpty)
+                                    LineChartBarData(
+                                      spots: [
+                                        for (
+                                          var i = 0;
+                                          i < data.trend.length;
+                                          i++
+                                        )
+                                          FlSpot(
+                                            i.toDouble(),
+                                            data.trend[i].$2,
+                                          ),
+                                      ],
+                                      color: AppColors.brand,
+                                      barWidth: 3,
+                                      isCurved: false,
+                                      belowBarData: BarAreaData(
+                                        show: true,
+                                        color: AppColors.brand.withValues(
+                                          alpha: .08,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          if (data.trend.isEmpty)
+                            const Center(child: Text('\u2014')),
+                          for (var i = 0; i < data.trend.length; i++)
+                            Text(
+                              '${i + 1}. ${data.trend[i].$1.name}: ${data.trend[i].$2.toStringAsFixed(1)}% (n=${data.trend[i].$3})',
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 18),
+                ],
+              ),
+              for (final classId in {
+                ...data.exams.map((a) => a.classId),
+                if (_scope == AnalysisScope.classRoom && id != null) id,
+                if (group != null) group.classId,
+              })
+                TpClassPanel(
+                  store: s,
+                  classId: classId,
+                  pupilIds: data.roster.keys.toSet(),
+                  showAcrossAssessments: true,
+                  embedded: true,
+                ),
+              ExpansionTile(
+                key: const Key('analysis-assessment-details'),
+                tilePadding: EdgeInsets.zero,
+                leading: const Icon(Icons.assignment_outlined, size: 20),
+                title: Text(t('Assessment details', 'Butiran pentaksiran')),
+                children: [
+                  if (data.exams.isEmpty)
+                    Text(
+                      t(
+                        'No assessments in this selection.',
+                        'Tiada pentaksiran dalam pilihan ini.',
+                      ),
+                    ),
+                  for (final a in data.exams.reversed)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: TeachingCard(
+                        padding: EdgeInsets.zero,
+                        child: ListTile(
+                          key: ValueKey('analysis-detail-${a.id}'),
+                          title: Text(
+                            a.name,
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          subtitle: Text(
+                            '${teachingDateTime(a.createdAt)}\n${t('Learning needs, pupil reports and suggested groups', 'Keperluan pembelajaran, laporan murid dan cadangan kumpulan')}',
+                          ),
+                          onTap: !a.canAnalyse
+                              ? null
+                              : () => assessmentPush(
+                                  context,
+                                  AssessmentAnalysisPage(
+                                    store: s,
+                                    initialId: a.id,
+                                    pupilIds: pupilIds,
+                                  ),
+                                ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        Center(
+          child: TextButton.icon(
+            key: const Key('analysis-about'),
+            onPressed: help,
+            icon: const Icon(Icons.help_outline, size: 17),
+            label: Text(
+              t('Understanding these results', 'Memahami keputusan ini'),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _stat(
+    String title,
+    String value,
+    Color color,
+    VoidCallback? onTap, {
+    String? hint,
+  }) => InkWell(
+    onTap: onTap,
+    borderRadius: BorderRadius.circular(8),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: AppType.supporting),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+          if (hint != null) Text(hint, style: AppType.supporting),
+        ],
+      ),
+    ),
+  );
 }
