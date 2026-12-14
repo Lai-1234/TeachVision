@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'analysis_ai_summary.dart';
 import 'assessment_marking_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -79,32 +81,6 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
       assessmentId: _scope == AnalysisScope.assessment ? id : null,
     );
     final hasData = data.latest.isNotEmpty;
-    final required = data.exams.fold<int>(
-      0,
-      (n, a) =>
-          n +
-          a.pupils
-              .where(
-                (p) =>
-                    data.roster.containsKey(p.id) &&
-                    a.band(p.id) == ScoreBand.priority,
-              )
-              .length,
-    );
-    final reviewed = data.exams.fold<int>(
-      0,
-      (n, a) =>
-          n +
-          a.pupils
-              .where(
-                (p) =>
-                    data.roster.containsKey(p.id) &&
-                    a.band(p.id) == ScoreBand.priority &&
-                    a.result(p.id).stage == ScanStage.reviewed &&
-                    a.result(p.id).reviewedAt != null,
-              )
-              .length,
-    );
     final pending = data.pendingReviews;
     final rankedNeeds = data.needs.entries.toList()
       ..sort((a, b) {
@@ -410,8 +386,8 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
               Text(
                 pending.isNotEmpty || data.optionalUnreviewed > 0
                     ? t(
-                        'Some pupil work has not been reviewed. Learning analysis may be incomplete.',
-                        'Sebahagian kerja murid belum disemak. Analisis pembelajaran mungkin tidak lengkap.',
+                        'Finish the reviews below to check which pupils need support.',
+                        'Lengkapkan semakan di bawah untuk menyemak murid yang perlukan sokongan.',
                       )
                     : t(
                         'No recorded need does not mean mastery.',
@@ -436,7 +412,15 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
                             initialId: data.exams.last.id,
                             pupilIds: data.roster.keys.toSet(),
                           )
-                        : AssessmentMarkingPage(store:s,examId:data.exams.last.id,pupilId:data.exams.last.pupils.firstWhere((p)=>data.roster.containsKey(p.id)).id),
+                        : AssessmentMarkingPage(
+                            store: s,
+                            examId: data.exams.last.id,
+                            pupilId: data.exams.last.pupils
+                                .firstWhere(
+                                  (p) => data.roster.containsKey(p.id),
+                                )
+                                .id,
+                          ),
                   ),
                   icon: const Icon(Icons.arrow_forward),
                   label: Text(
@@ -458,34 +442,27 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        AnalysisAiSummary(
+          key: ValueKey(jsonEncode(analysisSummaryInput(s, data, _scope.name))),
+          store: s,
+          data: data,
+          input: analysisSummaryInput(s, data, _scope.name),
+        ),
         ExpansionTile(
           key: const Key('analysis-about'),
           tilePadding: EdgeInsets.zero,
-          title: Text(t('About these results', 'Tentang keputusan ini')),
+          title: Text(t('How to read these results', 'Cara membaca keputusan')),
           children: [
             Text(
               t(
-                'Marks, learning needs and TP are separate. Unreviewed work limits what can be concluded. No recorded need does not mean mastery. Historical needs may no longer describe the pupil today.',
-                'Markah, keperluan pembelajaran dan TP adalah berasingan. Kerja belum disemak mengehadkan kesimpulan. Tiada keperluan direkod bukan bermaksud penguasaan. Keperluan lama mungkin tidak lagi menggambarkan murid hari ini.',
-              ),
-            ),
-            Text(
-              '${t('Required reviews completed', 'Semakan wajib selesai')}: $reviewed/$required · ${t('Optional work without a confirmed review', 'Kerja pilihan tanpa semakan disahkan')}: ${data.optionalUnreviewed}',
-            ),
-            Text(
-              t(
-                'Optional scans at 40% or above are not mandatory. Common needs count distinct pupils with teacher remarks or teacher-confirmed scan evidence, across this scope.',
-                'Imbasan pilihan pada 40% ke atas tidak diwajibkan. Keperluan lazim mengira murid unik dengan catatan guru atau bukti imbasan disahkan guru dalam skop ini.',
+                'Scores show performance on marked work. Learning needs come from recorded observations. TP is confirmed by the teacher for the assessment skills.',
+                'Markah menunjukkan prestasi kerja ditanda. Keperluan pembelajaran daripada pemerhatian direkod. TP disahkan guru bagi kemahiran pentaksiran.',
               ),
             ),
             TextButton(
               onPressed: scoreContext,
-              child: Text(
-                t(
-                  'Score calculation and missing marks',
-                  'Pengiraan dan markah tiada',
-                ),
-              ),
+              child: Text(t('How scores are calculated', 'Cara markah dikira')),
             ),
           ],
         ),
