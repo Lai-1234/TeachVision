@@ -94,3 +94,14 @@ Secret checks found no configured private keys in 538 source/build files and no
 matches in the final 79 deployment files. All 47 original/preserved source hashes
 matched. The obsolete PWA flag produced a Flutter deprecation warning; it did not
 prevent a successful build.
+
+Published source commit: `18c23bd`. Cloudflare deployment:
+`58908424-3f60-4c0b-b42a-0c7a30257d49` at
+https://teachvision.teachvision-deployment.workers.dev.
+Live `version.json` and downloaded JavaScript matched the build above, and the
+deployed language asset matched the local release bytes (38 EN and 38 BM packs).
+Render reported `teaching-packs-v3`. An authenticated live translation returned
+HTTP 200, retained the supplied numerical tokens, and returned BM wording. The
+unsigned request returned 401 and the frontend CORS preflight returned 200.
+Verification used a synthetic account which was removed afterward; it performed
+zero workspace writes. No real teaching records were modified by the live check.
