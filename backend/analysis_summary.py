@@ -56,6 +56,27 @@ class Summary(BaseModel):
     grouping: GroupSuggestion
 
 
+# Keep provider schema compact. Application validation below enforces bounds.
+_TEXT = {'type': 'STRING'}
+_KEYS = {'type': 'ARRAY', 'items': _TEXT}
+SCHEMA = {
+    'type': 'OBJECT',
+    'properties': {
+        'conclusion': _TEXT, 'limitation': _TEXT,
+        'focus': {'type': 'ARRAY', 'items': {
+            'type': 'OBJECT', 'properties': {
+                'skillId': _TEXT, 'pupilKeys': _KEYS, 'reason': _TEXT,
+                'steps': _KEYS, 'check': _TEXT,
+            }, 'required': ['skillId', 'pupilKeys', 'reason', 'steps', 'check'],
+        }},
+        'grouping': {'type': 'OBJECT', 'properties': {
+            'decision': {'type': 'STRING', 'enum': ['suggest', 'review_first', 'not_needed', 'use_existing']},
+            'skillId': _TEXT, 'pupilKeys': _KEYS, 'reason': _TEXT,
+        }, 'required': ['decision', 'skillId', 'pupilKeys', 'reason']},
+    }, 'required': ['conclusion', 'limitation', 'focus', 'grouping'],
+}
+
+
 def validate_summary(summary, data, known):
     pupils = {p.key: p for p in data.pupils}
     for focus in summary.focus:
@@ -106,7 +127,7 @@ def add_analysis_summary(app, client, model):
         try:
             response = await client.aio.models.generate_content(
                 model=model, contents=[instruction, data.model_dump_json()],
-                config=types.GenerateContentConfig(response_mime_type='application/json', response_schema=Summary, temperature=0.2))
+                config=types.GenerateContentConfig(response_mime_type='application/json', response_schema=SCHEMA, temperature=0.2))
             return validate_summary(Summary.model_validate_json(response.text or ''), data, known)
         except Exception as exc:
             raise HTTPException(502, 'AI summary could not be completed. Retry when ready.') from exc

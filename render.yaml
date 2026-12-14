@@ -10,7 +10,7 @@ services:
     autoDeployTrigger: "off"
     envVars:
       - key: API_RELEASE
-        value: analysis-summary-v1
+        value: analysis-summary-v2
       - key: APP_ENV
         value: prod
       - key: WORKSPACE_PROVIDER
