@@ -49,3 +49,11 @@ The screenshots use the existing complete fictional fixture in a local preview. 
 
 ## Remaining manual checks
 Physical iPhone Safari, VoiceOver, keyboard and zoom combinations need manual checks. Teacher task testing is needed to evaluate usability. Automated tests and these screenshots do not establish AI accuracy or classroom usability. Live AI generation was not invoked for this presentation change.
+
+## Published release
+Implementation commit is 09111ba on GitHub main.
+Cloudflare version is a3c5c4ea-59fd-45b6-b452-e3bef02a5a1b.
+Production JavaScript SHA256 is d30bde0f6fbc306cd03fb60b91c721ddcba3aaa3180fd5d47117b40e8b37bc5a.
+The live version manifest and downloaded JavaScript matched the local production build using a fresh release query. The initial unqualified manifest request returned the prior cached release.
+The public site is https://teachvision.teachvision-deployment.workers.dev.
+Render continues hosting the existing API. This release contains frontend changes.
