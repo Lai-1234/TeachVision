@@ -821,8 +821,8 @@ class _AnalysisOverviewPageState extends State<AnalysisOverviewPage> {
               Text(
                 value,
                 style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
                   color: color,
                 ),
               ),

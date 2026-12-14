@@ -88,8 +88,8 @@ class _AssessmentVisualAnalysisState extends State<AssessmentVisualAnalysis> {
               Text(
                 pupil.name,
                 style: const TextStyle(
-                  fontSize: 23,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 8),
@@ -403,7 +403,7 @@ class _AssessmentVisualAnalysisState extends State<AssessmentVisualAnalysis> {
                                     Text(
                                       skill.code,
                                       style: const TextStyle(
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w600,
                                         color: AppColors.brand,
                                       ),
                                     ),
@@ -523,6 +523,7 @@ class _AssessmentVisualAnalysisState extends State<AssessmentVisualAnalysis> {
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
+          runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             FilterChip(
@@ -740,8 +741,8 @@ class AssessmentFollowUpPanel extends StatelessWidget {
                       Text(
                         '$value',
                         style: const TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.brand,
                         ),
                       ),

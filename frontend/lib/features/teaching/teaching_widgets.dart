@@ -175,7 +175,7 @@ class TeachingTag extends StatelessWidget {
       text,
       style: TextStyle(
         color: onDark ? color : AppColors.foreground(color),
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: FontWeight.w600,
       ),
     ),
@@ -211,14 +211,7 @@ class TeachingPageBody extends StatelessWidget {
               children: [
                 Semantics(
                   header: true,
-                  child: Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.ink,
-                    ),
-                  ),
+                  child: Text(title, style: AppType.page),
                 ),
                 ?action,
               ],
@@ -232,7 +225,11 @@ class TeachingPageBody extends StatelessWidget {
           ],
           if (title.isNotEmpty || subtitle.isNotEmpty)
             const SizedBox(height: 12),
-          ...children,
+          for (final child in children)
+            if (child is ButtonStyleButton)
+              Align(alignment: AlignmentDirectional.centerStart, child: child)
+            else
+              child,
         ],
       ),
     ),
@@ -257,10 +254,7 @@ class TeachingEmpty extends StatelessWidget {
       children: [
         Icon(icon, color: AppColors.brand, size: 30),
         const SizedBox(height: 12),
-        Text(
-          title,
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-        ),
+        Text(title, style: AppType.section),
         const SizedBox(height: 7),
         Text(body, style: const TextStyle(color: AppColors.muted, height: 1.4)),
         if (action != null) ...[const SizedBox(height: 16), action!],
@@ -278,12 +272,7 @@ Widget teachingSection(String title, {Widget? action}) => Padding(
   padding: const EdgeInsets.only(top: 4, bottom: 12),
   child: Row(
     children: [
-      Expanded(
-        child: Text(
-          title,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-        ),
-      ),
+      Expanded(child: Text(title, style: AppType.section)),
       ?action,
     ],
   ),

@@ -33,27 +33,25 @@ class _YearSixDiscoverPageState extends State<YearSixDiscoverPage> {
       title: widget.store.text('Discover', 'Teroka'),
       subtitle: '',
       children: [
-        Row(
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Expanded(
-              child: FilledButton.icon(
-                key: const Key('generate-worksheet'),
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => WorksheetBuilderPage(
-                      store: widget.store,
-                      language: lang,
-                    ),
-                  ),
-                ),
-                icon: const Icon(Icons.auto_awesome_outlined),
-                label: Text(
-                  t('Generate new worksheet', 'Jana lembaran kerja baharu'),
+            FilledButton.icon(
+              key: const Key('generate-worksheet'),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      WorksheetBuilderPage(store: widget.store, language: lang),
                 ),
               ),
+              icon: const Icon(Icons.auto_awesome_outlined),
+              label: Text(
+                t('Generate new worksheet', 'Jana lembaran kerja baharu'),
+              ),
             ),
-            const SizedBox(width: 10),
             IconButton.filledTonal(
               key: const Key('discover-bookmarks'),
               tooltip: t('Bookmarks', 'Penanda buku'),

@@ -233,7 +233,7 @@ void main() {
             .first;
         expect(
           find.descendant(of: section, matching: find.text('—')),
-          findsOneWidget,
+          title == 'What to do next' ? findsNothing : findsOneWidget,
         );
       }
       await tester.drag(

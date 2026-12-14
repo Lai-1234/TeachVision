@@ -345,6 +345,7 @@ class _PackDetailPageState extends State<PackDetailPage> {
                   if (!followUp && !widget.readOnly)
                     Wrap(
                       spacing: 8,
+                      runSpacing: 8,
                       children: [
                         IconButton(
                           key: ValueKey('bookmark-question-$index'),

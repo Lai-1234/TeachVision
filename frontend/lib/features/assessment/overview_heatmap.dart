@@ -123,7 +123,7 @@ class _OverviewLearningHeatmapState extends State<OverviewLearningHeatmap> {
                       pupil,
                       style: const TextStyle(
                         fontSize: 22,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),

@@ -65,6 +65,20 @@ void main() {
     );
     await tester.pumpAndSettle();
     await capture('assessments-390');
+    if (phase != 'before') {
+      final search = tester.getRect(find.byKey(const Key('assessment-search')));
+      final filter = tester.getRect(
+        find.byKey(const Key('assessment-filters')),
+      );
+      expect(filter.left - search.right, greaterThanOrEqualTo(8));
+      expect((filter.center.dy - search.center.dy).abs(), lessThan(1));
+      final chips = find.byKey(const ValueKey('assessment-status-completed'));
+      final section = find.byKey(const ValueKey('home-section-assessments'));
+      expect(
+        tester.getTopLeft(section).dy - tester.getBottomRight(chips).dy,
+        greaterThanOrEqualTo(12),
+      );
+    }
     final home = find.byKey(const ValueKey('home-assessment-exam'));
     if (home.evaluate().isEmpty) {
       await tester.scrollUntilVisible(

@@ -87,7 +87,7 @@ class TeacherProfilePage extends StatelessWidget {
         ],
         TeachingCard(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,8 +99,8 @@ class TeacherProfilePage extends StatelessWidget {
                       initials,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 23,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 20,
                       ),
                     ),
                   ),
@@ -112,8 +112,8 @@ class TeacherProfilePage extends StatelessWidget {
                         Text(
                           p.name,
                           style: const TextStyle(
-                            fontSize: 23,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         const SizedBox(height: 5),
@@ -191,7 +191,7 @@ class TeacherProfilePage extends StatelessWidget {
         const SizedBox(height: 18),
         TeachingCard(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               teachingSection(t('My teaching', 'Pengajaran saya')),
               if (store.cloudBacked)
@@ -208,6 +208,7 @@ class TeacherProfilePage extends StatelessWidget {
                   icon: const Icon(Icons.inventory_2_outlined),
                   label: Text(t('Saved archives', 'Arkib tersimpan')),
                 ),
+              if (store.cloudBacked) const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: openSettings,
                 icon: const Icon(Icons.language),

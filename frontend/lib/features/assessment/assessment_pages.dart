@@ -1342,7 +1342,7 @@ class _PupilReviewPageState extends State<PupilReviewPage> {
                         children: [
                           Text(
                             '${findings[i].question} · ${_t(s, 'Image', 'Imej')} ${findings[i].page}',
-                            style: const TextStyle(fontWeight: FontWeight.w800),
+                            style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
                           const SizedBox(height: 6),
                           Text(findings[i].observed),
@@ -1804,7 +1804,7 @@ class _AssessmentAnalysisPageState extends State<AssessmentAnalysisPage> {
                   children: [
                     Text(
                       '${_t(s, 'Required reviews complete', 'Semakan wajib selesai')}: ${a.reviewedRequired}/${a.requiredReviews.length}',
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                      style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     Text(
                       '${_t(s, 'Optional reviewed scans', 'Imbasan pilihan disemak')}: ${a.results.values.where((r) => a.band(r.pupilId) != ScoreBand.priority && r.stage == ScanStage.reviewed).length}',
@@ -1883,7 +1883,7 @@ class _AssessmentAnalysisPageState extends State<AssessmentAnalysisPage> {
                           '${a.scoredCount}/${a.pupils.length} ${_t(s, 'pupils with results', 'murid mempunyai keputusan')}',
                           style: const TextStyle(
                             fontSize: 20,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         if (valid.isNotEmpty)
@@ -2034,7 +2034,7 @@ class _AssessmentAnalysisPageState extends State<AssessmentAnalysisPage> {
                           curriculumSkill(
                             entry.key,
                           )!.label(s.settings.language),
-                          style: const TextStyle(fontWeight: FontWeight.w800),
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(height: 6),
                         Text(entry.value.map((p) => p.name).join(', ')),
@@ -2161,7 +2161,7 @@ class GroupMaterialPage extends StatelessWidget {
                 children: [
                   Text(
                     skill.label(settings.language),
-                    style: const TextStyle(fontWeight: FontWeight.w800),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 8),
                   Text(skill.source),

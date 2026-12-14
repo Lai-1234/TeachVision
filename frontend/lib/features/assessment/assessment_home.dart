@@ -33,79 +33,87 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
 
   TeachingStore get store => widget.store;
   String t(String en, String ms) => store.text(en, ms);
-  Widget section(String id, String title, List<Widget> rows, Color accent) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Material(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(12),
-              child: InkWell(
-                key: ValueKey('home-section-$id'),
-                borderRadius: BorderRadius.circular(12),
-                onTap: () => setState(
-                  () => _expanded.contains(id)
-                      ? _expanded.remove(id)
-                      : _expanded.add(id),
-                ),
-                child: Semantics(
-                  expanded: _expanded.contains(id),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            title,
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        Icon(
-                          _expanded.contains(id)
-                              ? Icons.expand_less
-                              : Icons.expand_more,
-                        ),
-                        if (rows.isNotEmpty)
-                          Text(
-                            '${rows.length}',
-                            style: TextStyle(
-                              color: accent,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
+  Widget section(
+    String id,
+    String title,
+    List<Widget> rows,
+    Color accent, {
+    String? detail,
+  }) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Material(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(12),
+          child: InkWell(
+            key: ValueKey('home-section-$id'),
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => setState(
+              () => _expanded.contains(id)
+                  ? _expanded.remove(id)
+                  : _expanded.add(id),
             ),
-            if (rows.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(14),
-                child: Text('—', style: TextStyle(color: AppColors.muted)),
-              )
-            else if (_expanded.contains(id))
-              Material(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(12),
-                child: Column(
+            child: Semantics(
+              expanded: _expanded.contains(id),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
                   children: [
-                    for (var i = 0; i < rows.length; i++) ...[
-                      if (i > 0)
-                        const Divider(height: 1, indent: 16, endIndent: 16),
-                      rows[i],
-                    ],
+                    Expanded(
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(title, style: AppType.section),
+                          if (detail != null)
+                            Text(detail, style: AppType.supporting),
+                        ],
+                      ),
+                    ),
+                    Text(
+                      '${rows.length}',
+                      style: AppType.action.copyWith(color: accent),
+                    ),
+                    const SizedBox(width: 6),
+                    Icon(
+                      _expanded.contains(id)
+                          ? Icons.expand_less
+                          : Icons.expand_more,
+                      size: 20,
+                    ),
                   ],
                 ),
               ),
-          ],
+            ),
+          ),
         ),
-      );
+        if (rows.isEmpty && _expanded.contains(id))
+          const Padding(
+            padding: EdgeInsets.all(14),
+            child: Text('—', style: TextStyle(color: AppColors.muted)),
+          )
+        else if (_expanded.contains(id)) ...[
+          const SizedBox(height: 8),
+          Material(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(12),
+            child: Column(
+              children: [
+                for (var i = 0; i < rows.length; i++) ...[
+                  if (i > 0)
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                  rows[i],
+                ],
+              ],
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
   Widget examRow(ClassAssessment exam) {
     final p = AssessmentProgress(exam);
     final name = exam.name.isEmpty
@@ -315,24 +323,47 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
         label: Text(t('New', 'Baharu')),
       ),
       children: [
-        TextField(
-          key: const Key('assessment-search'),
-          controller: _search,
-          decoration: InputDecoration(
-            prefixIcon: const Icon(Icons.search),
-            hintText: t('Search assessments', 'Cari pentaksiran'),
-            suffixIcon: _query.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: t('Clear search', 'Padam carian'),
-                    onPressed: () {
-                      _search.clear();
-                      setState(() => _query = '');
-                    },
-                    icon: const Icon(Icons.close),
-                  ),
-          ),
-          onChanged: (v) => setState(() => _query = v),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: TextField(
+                key: const Key('assessment-search'),
+                controller: _search,
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search),
+                  hintText: t('Search assessments', 'Cari pentaksiran'),
+                  suffixIcon: _query.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: t('Clear search', 'Padam carian'),
+                          onPressed: () {
+                            _search.clear();
+                            setState(() => _query = '');
+                          },
+                          icon: const Icon(Icons.close),
+                        ),
+                ),
+                onChanged: (v) => setState(() => _query = v),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Semantics(
+              expanded: _filters,
+              child: Badge(
+                isLabelVisible: activeFilters > 0,
+                label: Text('$activeFilters'),
+                child: IconButton.outlined(
+                  key: const Key('assessment-filters'),
+                  tooltip:
+                      "${t('Filters', 'Tapis')}${activeFilters == 0 ? '' : ' ($activeFilters)'}",
+                  isSelected: _filters,
+                  onPressed: () => setState(() => _filters = !_filters),
+                  icon: const Icon(Icons.tune),
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 4),
         Wrap(
@@ -351,14 +382,6 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
                 }),
                 onSelected: (_) => setState(() => _status = status),
               ),
-            TextButton.icon(
-              key: const Key('assessment-filters'),
-              onPressed: () => setState(() => _filters = !_filters),
-              icon: const Icon(Icons.tune, size: 18),
-              label: Text(
-                '${t('Filters', 'Tapis')}${activeFilters == 0 ? '' : ' ($activeFilters)'}',
-              ),
-            ),
           ],
         ),
         if (_filters) ...[
@@ -460,11 +483,15 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
               child: Text(t('Clear filters', 'Padam penapis')),
             ),
           ),
+        const SizedBox(height: 12),
         section(
           'assessments',
-          '${t('My assessments', 'Pentaksiran saya')}${dueSoon == 0 ? '' : ' · ${t('Due soon', 'Hampir tamat')} $dueSoon'}',
+          t('My assessments', 'Pentaksiran saya'),
           list.map(examRow).toList(),
           AppColors.brand,
+          detail: dueSoon == 0
+              ? null
+              : "${t('Due soon', 'Hampir tamat')} $dueSoon",
         ),
         if (list.isEmpty && visible.any((a) => a.setupComplete))
           Padding(

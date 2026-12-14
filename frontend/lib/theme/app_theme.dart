@@ -6,6 +6,37 @@ abstract final class AppSpace {
   static const radius = 14.0, touch = 48.0;
 }
 
+abstract final class AppType {
+  static const page = TextStyle(
+    fontFamily: 'Roboto',
+    fontSize: 22,
+    height: 1.2,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+  static const section = TextStyle(
+    fontFamily: 'Roboto',
+    fontSize: 16,
+    height: 1.3,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+  static const action = TextStyle(
+    fontFamily: 'Roboto',
+    fontSize: 14,
+    height: 1.3,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+  static const supporting = TextStyle(
+    fontFamily: 'Roboto',
+    fontSize: 13,
+    height: 1.35,
+    color: AppColors.muted,
+    letterSpacing: 0,
+  );
+}
+
 /// Matte titanium colours: white surfaces with restrained steel, bronze,
 /// copper and green accents. Existing token names preserve component styling.
 abstract final class AppColors {
@@ -110,26 +141,13 @@ abstract final class TeachVisionTheme {
       textTheme: base.textTheme
           .apply(bodyColor: AppColors.ink, displayColor: AppColors.ink)
           .copyWith(
-            headlineLarge: base.textTheme.headlineLarge!.copyWith(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: AppColors.ink,
-            ),
-            headlineMedium: base.textTheme.headlineMedium!.copyWith(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: AppColors.ink,
-            ),
-            headlineSmall: base.textTheme.headlineSmall!.copyWith(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              color: AppColors.ink,
-            ),
-            titleLarge: base.textTheme.titleLarge!.copyWith(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: AppColors.ink,
-            ),
+            headlineLarge: AppType.page.copyWith(color: AppColors.ink),
+            headlineMedium: AppType.page.copyWith(color: AppColors.ink),
+            headlineSmall: AppType.page.copyWith(color: AppColors.ink),
+            titleLarge: AppType.page.copyWith(color: AppColors.ink),
+            titleMedium: AppType.section.copyWith(color: AppColors.ink),
+            labelLarge: AppType.action,
+            bodySmall: AppType.supporting,
           ),
       dividerColor: AppColors.border,
       cardTheme: const CardThemeData(
@@ -157,9 +175,9 @@ abstract final class TeachVisionTheme {
             color: states.contains(WidgetState.selected)
                 ? AppColors.gold
                 : AppColors.muted,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: states.contains(WidgetState.selected)
-                ? FontWeight.w700
+                ? FontWeight.w600
                 : FontWeight.w500,
           ),
         ),
@@ -173,15 +191,13 @@ abstract final class TeachVisionTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          minimumSize: const Size(48, 48),
+          minimumSize: const Size(44, 44),
           backgroundColor: AppColors.gold,
           foregroundColor: AppColors.onDark,
           disabledBackgroundColor: AppColors.border,
           disabledForegroundColor: AppColors.muted,
-          textStyle: const TextStyle(
-            fontFamily: 'Roboto',
-            fontWeight: FontWeight.w700,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          textStyle: AppType.action,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
@@ -189,10 +205,10 @@ abstract final class TeachVisionTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size(48, 48),
+          minimumSize: const Size(44, 44),
           foregroundColor: AppColors.brand,
           backgroundColor: AppColors.surfaceTint,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           side: const BorderSide(color: AppColors.brand),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -201,10 +217,10 @@ abstract final class TeachVisionTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          minimumSize: const Size(48, 48),
+          minimumSize: const Size(44, 44),
           foregroundColor: AppColors.brand,
-          backgroundColor: AppColors.surfaceTint,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          backgroundColor: Colors.transparent,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
@@ -215,6 +231,10 @@ abstract final class TeachVisionTheme {
         fillColor: AppColors.surfaceTint,
         labelStyle: const TextStyle(color: AppColors.muted),
         hintStyle: const TextStyle(color: AppColors.muted),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 12,
+        ),
         prefixIconColor: AppColors.brand,
         border: fieldBorder,
         enabledBorder: fieldBorder,

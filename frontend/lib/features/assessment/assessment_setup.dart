@@ -531,7 +531,7 @@ class _AssessmentSetupPageState extends State<AssessmentSetupPage> {
                 child: Text(
                   title,
                   style: const TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     fontSize: 18,
                   ),
                 ),
@@ -630,7 +630,7 @@ class _AssessmentSetupPageState extends State<AssessmentSetupPage> {
               'Describe the practice you need',
               'Huraikan latihan yang diperlukan',
             ),
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
           ),
           const SizedBox(height: 8),
           Text(
@@ -784,7 +784,7 @@ class _AssessmentSetupPageState extends State<AssessmentSetupPage> {
             const Divider(height: 32),
             Text(
               _generated!.title,
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
             ),
             Text(
               '${_generated!.questions.length} ${t('questions', 'soalan')} · ${_generated!.maximum} ${t('marks', 'markah')}',

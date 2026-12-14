@@ -348,6 +348,7 @@ class _AssessmentMarkingPageState extends State<AssessmentMarkingPage> {
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
+              runSpacing: 8,
               children: [
                 for (final status in ResultStatus.values)
                   ChoiceChip(
@@ -505,6 +506,7 @@ class _AssessmentMarkingPageState extends State<AssessmentMarkingPage> {
               ),
               Wrap(
                 spacing: 8,
+                runSpacing: 8,
                 children: [
                   OutlinedButton.icon(
                     key: const Key('marking-camera'),

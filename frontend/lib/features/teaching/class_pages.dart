@@ -81,13 +81,9 @@ class _TeachingClassesPageState extends State<TeachingClassesPage> {
             icon: const Icon(Icons.add),
             label: Text(widget.store.text('Add a class', 'Tambah kelas')),
           ),
-          FilledButton.icon(
+          OutlinedButton.icon(
             key: const Key('create-study-group'),
             onPressed: _createGroup,
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.brand,
-              foregroundColor: Colors.white,
-            ),
             icon: const Icon(Icons.group_add_outlined),
             label: Text(
               widget.store.text('Create study group', 'Cipta kumpulan belajar'),
@@ -95,7 +91,7 @@ class _TeachingClassesPageState extends State<TeachingClassesPage> {
           ),
         ],
       ),
-      const SizedBox(height: 20),
+      const SizedBox(height: 12),
       Wrap(
         spacing: 8,
         runSpacing: 8,
@@ -112,7 +108,7 @@ class _TeachingClassesPageState extends State<TeachingClassesPage> {
             ),
         ],
       ),
-      const SizedBox(height: 20),
+      const SizedBox(height: 12),
       if (!_showGroups) ...[
         for (final c in widget.store.classes)
           Padding(

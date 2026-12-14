@@ -48,7 +48,7 @@ class WorkflowHero extends StatelessWidget {
                 title,
                 style: TextStyle(
                   fontSize: compact ? 18 : 22,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   height: 1.2,
                 ),
               ),
@@ -148,7 +148,7 @@ class AssessmentStepTrail extends StatelessWidget {
                         '${i + 1}',
                         style: TextStyle(
                           color: i <= current ? Colors.white : AppColors.muted,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
               ),
