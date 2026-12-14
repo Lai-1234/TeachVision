@@ -2,10 +2,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import 'pack_diagram.dart';
+import 'pack_place_value.dart';
+import 'pack_visual_labels.dart';
 
 class PackVisual extends StatelessWidget {
-  const PackVisual({super.key, required this.visual});
+  const PackVisual({super.key, required this.visual, this.language = 'en'});
   final Map<String, dynamic> visual;
+  final String language;
   String number(num value) =>
       value == value.roundToDouble() ? '${value.toInt()}' : '$value';
   @override
@@ -27,29 +30,7 @@ class PackVisual extends StatelessWidget {
           Text(visual['title'] as String, style: AppType.section),
           const SizedBox(height: 12),
           if (kind == 'placeValue')
-            Wrap(
-              spacing: 6,
-              runSpacing: 8,
-              children: [
-                for (var i = 0; i < labels.length; i++)
-                  Container(
-                    width: 105,
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: i.isEven ? AppColors.section : AppColors.surface,
-                      border: Border.all(color: AppColors.outline),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Column(
-                      children: [
-                        Text(labels[i], textAlign: TextAlign.center),
-                        const SizedBox(height: 8),
-                        Text(number(values[i]), style: AppType.page),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
+            PackPlaceValue(labels: labels, values: values, language: language),
           if (diagramKinds.contains(kind)) ...[
             Semantics(
               label: '${visual['title']}. ${visual['caption']}',
@@ -75,25 +56,37 @@ class PackVisual extends StatelessWidget {
                             ),
                     ),
                     const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        kind == 'circle'
-                            ? '${labels[i]}: ${number(i == 0 ? values.first : values.first * 2)}'
-                            : kind == 'coordinate'
-                            ? '${labels[i]}: (${number(values[i * 2])}, ${number(values[i * 2 + 1])})'
-                            : kind == 'pie'
-                            ? '${labels[i]}: ${number(values[i])}'
-                            : labels[i],
-                      ),
-                    ),
+                    Expanded(child: Text(diagramLegend(visual, i))),
                   ],
                 ),
               ),
           ],
+          if (kind == 'circle' || kind == 'polygon')
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Text(
+                language == 'ms'
+                    ? 'Lakaran tidak mengikut skala. Gunakan alat sebenar untuk membina dan mengukur.'
+                    : 'Sketch not to scale. Use real tools to construct and measure.',
+                style: AppType.supporting,
+              ),
+            ),
+          if (kind == 'fractionBars')
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                language == 'ms'
+                    ? 'Setiap jalur ialah satu keseluruhan, dibahagi kepada ${visual['denominator']} bahagian sama besar.'
+                    : 'Each strip is one whole, split into ${visual['denominator']} equal parts.',
+                style: AppType.supporting,
+              ),
+            ),
           if (kind == 'fractionBars')
             for (var i = 0; i < labels.length; i++) ...[
               Text(
-                '${labels[i]} (${number(values[i])}/${visual['denominator']})',
+                labels[i] == '${number(values[i])}/${visual['denominator']}'
+                    ? labels[i]
+                    : '${labels[i]} (${number(values[i])}/${visual['denominator']})',
               ),
               const SizedBox(height: 4),
               for (
@@ -136,19 +129,36 @@ class PackVisual extends StatelessWidget {
               const SizedBox(height: 8),
             ],
           if (kind == 'bars')
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Row(
+                children: [
+                  const Text('0'),
+                  const Spacer(),
+                  Text(number(values.reduce(math.max))),
+                ],
+              ),
+            ),
+          if (kind == 'bars')
             for (var i = 0; i < labels.length; i++) ...[
               Text('${labels[i]} - ${number(values[i])}'),
               const SizedBox(height: 4),
-              LinearProgressIndicator(
-                value: values[i] / values.reduce(math.max),
-                minHeight: 12,
-                color: i.isEven ? AppColors.brand : AppColors.teal,
-                backgroundColor: AppColors.section,
+              Container(
+                height: 22,
+                alignment: Alignment.centerLeft,
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  border: Border.all(color: AppColors.outline, width: .6),
+                ),
+                child: FractionallySizedBox(
+                  widthFactor: values[i] / values.reduce(math.max),
+                  child: Container(color: AppColors.brand),
+                ),
               ),
               const SizedBox(height: 12),
             ],
           if (kind == 'numberLine') ...[
-            Text('${labels[2]}: ${number(values[2])}', style: AppType.action),
+            Text(visualValueLabel(labels[2], values[2]), style: AppType.action),
             const SizedBox(height: 8),
             LayoutBuilder(
               builder: (context, c) => SizedBox(
@@ -156,12 +166,16 @@ class PackVisual extends StatelessWidget {
                 child: Stack(
                   children: [
                     Positioned(
-                      left: 0,
-                      right: 0,
+                      left: 8,
+                      right: 8,
                       top: 13,
-                      child: Container(height: 2, color: AppColors.outline),
+                      child: Container(
+                        key: const Key('number-line-axis'),
+                        height: 2,
+                        color: AppColors.outline,
+                      ),
                     ),
-                    for (final left in [0.0, c.maxWidth - 2])
+                    for (final left in [7.0, c.maxWidth - 9])
                       Positioned(
                         left: left,
                         top: 6,
@@ -180,6 +194,7 @@ class PackVisual extends StatelessWidget {
                       top: 6,
                       child: const Icon(
                         Icons.circle,
+                        key: Key('number-line-marker'),
                         size: 16,
                         color: AppColors.brand,
                       ),
@@ -190,10 +205,10 @@ class PackVisual extends StatelessWidget {
             ),
             Row(
               children: [
-                Expanded(child: Text('${labels[0]}: ${number(values[0])}')),
+                Expanded(child: Text(visualValueLabel(labels[0], values[0]))),
                 Expanded(
                   child: Text(
-                    '${labels[1]}: ${number(values[1])}',
+                    visualValueLabel(labels[1], values[1]),
                     textAlign: TextAlign.end,
                   ),
                 ),

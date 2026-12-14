@@ -1,6 +1,7 @@
 import 'pack_visual.dart';
 import 'pack_language.dart';
 import 'pack_lesson_reader.dart';
+import 'pack_lesson_plan.dart';
 import 'pack_flow_guide.dart';
 import 'dart:convert';
 import 'class_pages.dart';
@@ -640,7 +641,10 @@ class _PackModulePageState extends State<PackModulePage> {
                     ),
                   ),
                 for (final v in component['visuals'] as List? ?? [])
-                  PackVisual(visual: Map<String, dynamic>.from(v as Map)),
+                  PackVisual(
+                    language: widget.store.settings.language,
+                    visual: Map<String, dynamic>.from(v as Map),
+                  ),
                 for (final a in component['activities'] as List)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -1293,7 +1297,7 @@ class _PackModulePageState extends State<PackModulePage> {
                         color: AppColors.brand,
                       ),
                       Text(
-                        '${pack.module['duration']} ${t('minutes', 'minit')}',
+                        '${t('Approx.', 'Kira-kira')} ${pack.module['duration']} ${t('minutes', 'minit')}',
                       ),
                     ],
                   ),
@@ -1445,6 +1449,54 @@ class _PackModulePageState extends State<PackModulePage> {
                   ],
                 ),
               ...packComponents(pack).map(material),
+              if (lessonExtraQuestions(pack).isNotEmpty)
+                ExpansionTile(
+                  title: Text(
+                    t(
+                      'Activity answers and guidance',
+                      'Jawapan aktiviti dan panduan',
+                    ),
+                    style: AppType.section,
+                  ),
+                  children: [
+                    for (final q in lessonExtraQuestions(pack))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                          ),
+                          title: Text(q['prompt'] as String),
+                          subtitle: Text(q['answer'] as String),
+                        ),
+                      ),
+                    OutlinedButton.icon(
+                      onPressed: _busy
+                          ? null
+                          : () => export({
+                              'key': 'activityAnswers',
+                              'title': t(
+                                'Lesson activity answer key',
+                                'Skema jawapan aktiviti pelajaran',
+                              ),
+                              'body': t(
+                                'Teacher copy. These activities do not change the assessment marks.',
+                                'Salinan guru. Aktiviti ini tidak mengubah markah pentaksiran.',
+                              ),
+                              'questions': lessonExtraQuestions(pack),
+                              'activities': <dynamic>[],
+                              'visuals': <dynamic>[],
+                            }, answers: true),
+                      icon: const Icon(Icons.print_outlined),
+                      label: Text(
+                        t(
+                          'Print activity answer key',
+                          'Cetak skema jawapan aktiviti',
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
             ],
             if (_tab == 'assessment') assessmentSection(),
             if (_tab == 'progress') progress(),

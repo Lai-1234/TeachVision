@@ -4,6 +4,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'teaching_models.dart';
 import 'pack_diagram.dart';
+import 'pack_visual_labels.dart';
 
 String _plain(String value) => value
     .replaceAll('\u00d7', ' x ')
@@ -110,55 +111,103 @@ Future<Uint8List> buildPackComponentPdf(
     text(v['title'] as String, bold: true);
     if (v['kind'] == 'placeValue') {
       blocks.add(
-        pw.Wrap(
-          spacing: 4,
-          runSpacing: 6,
+        pw.Table(
+          defaultColumnWidth: const pw.FlexColumnWidth(),
+          defaultVerticalAlignment: pw.TableCellVerticalAlignment.middle,
+          border: pw.TableBorder.all(color: green, width: .7),
           children: [
-            for (var i = 0; i < labels.length; i++)
-              pw.Container(
-                width: 65,
-                padding: const pw.EdgeInsets.all(6),
-                decoration: pw.BoxDecoration(
-                  border: pw.Border.all(color: green),
-                  color: PdfColor.fromHex('#EBF6EE'),
-                ),
-                child: pw.Column(
-                  children: [
-                    pw.Text(
-                      labels[i],
+            pw.TableRow(
+              decoration: pw.BoxDecoration(color: PdfColor.fromHex('#D7EBDD')),
+              children: [
+                for (final label in labels)
+                  pw.Padding(
+                    padding: const pw.EdgeInsets.all(8),
+                    child: pw.Text(
+                      label,
                       textAlign: pw.TextAlign.center,
                       style: const pw.TextStyle(fontSize: 9),
                     ),
-                    pw.SizedBox(height: 6),
-                    pw.Text(
-                      '${values[i].toInt()}',
+                  ),
+              ],
+            ),
+            pw.TableRow(
+              children: [
+                for (final value in values)
+                  pw.Padding(
+                    padding: const pw.EdgeInsets.all(10),
+                    child: pw.Text(
+                      '${value.toInt()}',
+                      textAlign: pw.TextAlign.center,
                       style: pw.TextStyle(fontSize: 20, color: green),
                     ),
-                  ],
-                ),
-              ),
+                  ),
+              ],
+            ),
           ],
         ),
       );
     }
     if (diagramKinds.contains(v['kind'])) {
-      blocks.add(pw.SvgImage(svg: packDiagramSvg(v), width: 240, height: 220));
+      blocks.add(
+        pw.SizedBox(
+          width: 240,
+          height: 220,
+          child: pw.Stack(
+            children: [
+              pw.Positioned(
+                left: 0,
+                top: 0,
+                child: pw.SvgImage(
+                  svg: packDiagramSvg(v),
+                  width: 240,
+                  height: 220,
+                ),
+              ),
+              for (final label in diagramLabels(v))
+                pw.Positioned(
+                  left: label.x - 17,
+                  top: label.y - 8,
+                  child: pw.SizedBox(
+                    width: 34,
+                    height: 16,
+                    child: pw.Text(
+                      label.text,
+                      textAlign: pw.TextAlign.center,
+                      style: pw.TextStyle(
+                        fontSize: 11,
+                        fontWeight: pw.FontWeight.bold,
+                        color: label.light ? PdfColors.white : green,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
       for (var i = 0; i < labels.length; i++) {
+        text(diagramLegend(v, i));
+      }
+      if (v['kind'] == 'circle' || v['kind'] == 'polygon') {
         text(
-          v['kind'] == 'circle'
-              ? '${labels[i]}: ${i == 0 ? values.first : values.first * 2}'
-              : v['kind'] == 'coordinate'
-              ? '${labels[i]}: (${values[i * 2]}, ${values[i * 2 + 1]})'
-              : v['kind'] == 'pie'
-              ? '${labels[i]}: ${values[i]}'
-              : labels[i],
+          t(
+            'Sketch not to scale. Use real tools to construct and measure.',
+            'Lakaran tidak mengikut skala. Gunakan alat sebenar untuk membina dan mengukur.',
+          ),
         );
       }
     }
     if (v['kind'] == 'fractionBars') {
       final denominator = v['denominator'] as int;
+      text(
+        t(
+          'Each strip is one whole, split into $denominator equal parts.',
+          'Setiap jalur ialah satu keseluruhan, dibahagi kepada $denominator bahagian sama besar.',
+        ),
+      );
       for (var i = 0; i < labels.length; i++) {
-        text('${labels[i]} (${values[i].toInt()}/$denominator)');
+        final fraction = '${values[i].toInt()}/$denominator';
+        text(labels[i] == fraction ? labels[i] : '${labels[i]} ($fraction)');
         for (
           var whole = 0;
           whole < (values[i] / denominator).ceil().clamp(1, 3);
@@ -191,6 +240,11 @@ Future<Uint8List> buildPackComponentPdf(
     }
     if (v['kind'] == 'bars') {
       final maximum = values.reduce(math.max);
+      blocks.add(
+        pw.Row(
+          children: [pw.Text('0'), pw.Spacer(), pw.Text(visualNumber(maximum))],
+        ),
+      );
       for (var i = 0; i < labels.length; i++) {
         text('${labels[i]} - ${values[i]}');
         blocks.add(
@@ -204,7 +258,7 @@ Future<Uint8List> buildPackComponentPdf(
       }
     }
     if (v['kind'] == 'numberLine') {
-      text('${labels[2]}: ${values[2]}');
+      text(visualValueLabel(labels[2], values[2]));
       final width = PdfPageFormat.a4.width - 64;
       blocks.add(
         pw.SizedBox(
@@ -237,8 +291,18 @@ Future<Uint8List> buildPackComponentPdf(
           ),
         ),
       );
-      text(
-        '${labels[0]}: ${values[0]}                                      ${labels[1]}: ${values[1]}',
+      blocks.add(
+        pw.Row(
+          children: [
+            pw.Expanded(child: pw.Text(visualValueLabel(labels[0], values[0]))),
+            pw.Expanded(
+              child: pw.Text(
+                visualValueLabel(labels[1], values[1]),
+                textAlign: pw.TextAlign.end,
+              ),
+            ),
+          ],
+        ),
       );
     }
     if (v['kind'] == 'steps') {
@@ -253,7 +317,7 @@ Future<Uint8List> buildPackComponentPdf(
   final questions = component['questions'] as List;
   for (var i = 0; i < questions.length; i++) {
     text(
-      '${i + 1}. ${questions[i]['prompt']} [${questions[i]['marks']} ${t('marks', 'markah')}]',
+      '${i + 1}. ${questions[i]['prompt']}${(questions[i]['marks'] as num? ?? 0) > 0 ? ' [${questions[i]['marks']} ${t('marks', 'markah')}]' : ''}',
       bold: true,
     );
     if (answers) {

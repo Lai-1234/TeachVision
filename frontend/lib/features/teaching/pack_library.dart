@@ -85,7 +85,8 @@ TeachingPack authoredYearSixPack(Map<String, dynamic> source) {
     sourceNote: source['source'] as String,
     module: {
       'version': 1,
-      if (reader != null) 'editionVersion': 2,
+      if (reader != null)
+        'editionVersion': reader['lessonCycle'] != null ? 3 : 2,
       'origin': 'authored-year6-library',
       'libraryCode': source['code'],
       'components': components,

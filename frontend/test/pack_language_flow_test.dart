@@ -108,6 +108,28 @@ void main() {
     },
   );
 
+  Future<void> selectLessonStage(WidgetTester tester, int stage) async {
+    final menu = find.byKey(const Key('lesson-stage-menu'));
+    if (menu.evaluate().isNotEmpty) {
+      await tester.ensureVisible(menu);
+      await tester.pumpAndSettle();
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+    }
+    final target = find.byKey(ValueKey('lesson-stage-$stage'));
+    if (target.evaluate().isEmpty) {
+      await tester.scrollUntilVisible(
+        target,
+        150,
+        scrollable: find.byType(Scrollable).last,
+      );
+    }
+    await tester.ensureVisible(target);
+    await tester.pumpAndSettle();
+    await tester.tap(target);
+    await tester.pumpAndSettle();
+  }
+
   test(
     'translation receives teaching content only and leaves stored evidence unchanged',
     () async {
@@ -236,11 +258,7 @@ void main() {
             matchesGoldenFile('../../tmp/pupil-lesson-$language-$width.png'),
           );
         }
-        final lastStage = find.byKey(const ValueKey('lesson-stage-3'));
-        await tester.ensureVisible(lastStage);
-        await tester.pumpAndSettle();
-        await tester.tap(lastStage);
-        await tester.pumpAndSettle();
+        await selectLessonStage(tester, 6);
         final finish = find.widgetWithText(
           FilledButton,
           language == 'ms' ? 'Selesai pelajaran' : 'Finish lesson',
@@ -250,7 +268,7 @@ void main() {
         await tester.tap(finish);
         await tester.pumpAndSettle();
         expect(find.byType(PupilLessonPage), findsNothing);
-        final chapter = find.byKey(const ValueKey('lesson-stage-0'));
+        final chapter = find.byType(PackLessonReader);
         await tester.scrollUntilVisible(
           chapter,
           200,
@@ -265,13 +283,10 @@ void main() {
             matchesGoldenFile('../../tmp/pack-$language-$width.png'),
           );
         }
+        await selectLessonStage(tester, 1);
         expect(find.byType(PackVisual), findsWidgets);
-        for (var i = 1; i < 4; i++) {
-          final chip = find.byKey(ValueKey('lesson-stage-$i'));
-          await tester.ensureVisible(chip);
-          await tester.pumpAndSettle();
-          await tester.tap(chip);
-          await tester.pumpAndSettle();
+        for (var i = 0; i < 7; i++) {
+          await selectLessonStage(tester, i);
           expect(tester.takeException(), isNull);
         }
         expect(
@@ -305,6 +320,69 @@ void main() {
       expect(find.text('Gunakan bersama kelas'), findsOneWidget);
       expect(jsonEncode(store.packs.single.toJson()), before);
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'printed stages separate teaching tasks from the graded assessment and fresh reassessment',
+    (tester) async {
+      final pack = source('en');
+      final printed = <Map<String, dynamic>>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: TeachVisionTheme.light,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: PackLessonReader(
+                pack: pack,
+                language: 'en',
+                assigned: true,
+                onPrint: printed.add,
+                onCheck: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      for (final stage in [3, 4, 5, 6]) {
+        await selectLessonStage(tester, stage);
+        final button = find.widgetWithText(
+          OutlinedButton,
+          'Print this stage / PDF',
+        );
+        await tester.ensureVisible(button);
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        final page = printed.last;
+        expect(page['title'], contains('approx.'));
+        final questions = (page['questions'] as List).cast<Map>();
+        if (stage == 5) {
+          expect(questions.length, 2);
+          expect(
+            questions.fold<num>(0, (sum, q) => sum + (q['marks'] as num)),
+            4,
+          );
+        } else {
+          expect(questions.every((q) => !q.containsKey('marks')), isTrue);
+        }
+        if (stage == 3) expect(page['body'], contains('Pupil A'));
+        if (stage == 4) {
+          expect(questions.length, 6);
+          expect(questions.last['prompt'], startsWith('Optional extra:'));
+        }
+        if (stage == 6) {
+          expect(questions.length, 1);
+          expect((page['body'] as String).trim(), isNotEmpty);
+          expect(
+            questions.single['prompt'],
+            isNot(
+              packComponent(pack, 'reassessment')['questions'][0]['prompt'],
+            ),
+          );
+        }
+      }
     },
   );
 

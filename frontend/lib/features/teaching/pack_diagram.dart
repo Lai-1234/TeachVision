@@ -5,6 +5,61 @@ import '../../theme/app_theme.dart';
 const diagramKinds = {'circle', 'polygon', 'coordinate', 'pie'};
 const diagramColours = ['#176449', '#377653', '#6F9F7E', '#A4C9AD', '#D7EBDD'];
 
+class DiagramLabel {
+  const DiagramLabel(this.x, this.y, this.text, {this.light = false});
+  final double x, y;
+  final String text;
+  final bool light;
+}
+
+List<DiagramLabel> diagramLabels(Map<String, dynamic> visual) {
+  final values = (visual['values'] as List).cast<num>();
+  if (visual['kind'] == 'circle') {
+    return const [
+      DiagramLabel(132, 65, 'r'),
+      DiagramLabel(155, 123, 'd'),
+      DiagramLabel(109, 123, 'O'),
+    ];
+  }
+  if (visual['kind'] == 'polygon') {
+    return [DiagramLabel(120, 110, 'n = ${values.first.toInt()}')];
+  }
+  if (visual['kind'] == 'coordinate') {
+    return [
+      for (var i = 0; i <= 10; i++) DiagramLabel(20.0 + i * 18, 210, '$i'),
+      for (var i = 1; i <= 10; i++) DiagramLabel(8, 200.0 - i * 18, '$i'),
+      const DiagramLabel(221, 200, 'x'),
+      const DiagramLabel(20, 9, 'y'),
+      for (var i = 0; i < 2; i++)
+        DiagramLabel(
+          (20 + values[i * 2] * 18 + 9).toDouble(),
+          (200 - values[i * 2 + 1] * 18 - 9).toDouble(),
+          String.fromCharCode(65 + i),
+        ),
+    ];
+  }
+  if (visual['kind'] == 'pie') {
+    final result = <DiagramLabel>[];
+    final total = values.fold<num>(0, (a, b) => a + b);
+    var angle = -math.pi / 2;
+    for (var i = 0; i < values.length; i++) {
+      final sweep = values[i] / total * math.pi * 2;
+      final middle = angle + sweep / 2;
+      result.add(
+        DiagramLabel(
+          120 + 55 * math.cos(middle),
+          110 + 55 * math.sin(middle),
+          String.fromCharCode(65 + i),
+          light: i < 2,
+        ),
+      );
+      angle += sweep;
+    }
+    return result;
+  }
+  return [];
+}
+
 /// Geometry carries no language-baked labels; accessible legends are normal text.
 String packDiagramSvg(Map<String, dynamic> visual) {
   final v = (visual['values'] as List).cast<num>();
@@ -131,15 +186,6 @@ class _DiagramPainter extends CustomPainter {
           Offset(200, p),
           Paint()..color = AppColors.selected,
         );
-        final text = TextPainter(
-          text: TextSpan(
-            text: '$i',
-            style: const TextStyle(color: AppColors.ink, fontSize: 9),
-          ),
-          textDirection: TextDirection.ltr,
-        )..layout();
-        text.paint(canvas, Offset(p - 3, 204));
-        if (i > 0) text.paint(canvas, Offset(5, 197 - i * 18));
       }
       canvas.drawLine(const Offset(20, 200), const Offset(212, 200), stroke);
       canvas.drawLine(const Offset(20, 200), const Offset(20, 12), stroke);
@@ -191,6 +237,24 @@ class _DiagramPainter extends CustomPainter {
         );
         angle += sweep;
       }
+    }
+    for (final label in diagramLabels(visual)) {
+      final text = TextPainter(
+        text: TextSpan(
+          text: label.text,
+          style: TextStyle(
+            fontSize: 11,
+            fontFamily: 'Roboto',
+            fontWeight: FontWeight.w600,
+            color: label.light ? Colors.white : AppColors.ink,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      text.paint(
+        canvas,
+        Offset(label.x - text.width / 2, label.y - text.height / 2),
+      );
     }
   }
 

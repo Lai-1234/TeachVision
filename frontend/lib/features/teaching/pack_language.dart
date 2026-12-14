@@ -51,7 +51,7 @@ Future<TeachingPack> _prepareLanguage(
 }) async {
   final ms = language == 'ms';
   if ((original.language == 'Bahasa Melayu') == ms &&
-      original.module['editionVersion'] == 2) {
+      original.module['editionVersion'] == 3) {
     return original;
   }
   if (original.module['origin'] == 'authored-year6-library' &&
@@ -96,6 +96,8 @@ Future<TeachingPack> _prepareLanguage(
     'sourceNote',
     'topic',
     'difficulty',
+    'supportHint',
+    'deliverable',
   };
   void collect(dynamic value, List<Object> path) {
     if (value is Map) {
