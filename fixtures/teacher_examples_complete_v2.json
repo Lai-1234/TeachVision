@@ -1,0 +1,3506 @@
+{
+  "version": 1,
+  "settings": {
+    "schoolType": "SK",
+    "language": "en"
+  },
+  "packs": [],
+  "interventions": [],
+  "bookmarks": [],
+  "teacherProfile": null,
+  "provenance": "fictional-example",
+  "classes": [
+    {
+      "id": "example-account-v1-class-1",
+      "name": "6 Cemerlang",
+      "pupils": [
+        {
+          "id": "example-account-v1-pupil-1-1",
+          "name": "Aiman Hakimi"
+        },
+        {
+          "id": "example-account-v1-pupil-1-2",
+          "name": "Siti Nur Aisyah"
+        },
+        {
+          "id": "example-account-v1-pupil-1-3",
+          "name": "Daniel Lim"
+        },
+        {
+          "id": "example-account-v1-pupil-1-4",
+          "name": "Kavitha Raj"
+        },
+        {
+          "id": "example-account-v1-pupil-1-5",
+          "name": "Nur Iman"
+        },
+        {
+          "id": "example-account-v1-pupil-1-6",
+          "name": "Ethan Tan"
+        },
+        {
+          "id": "example-account-v1-pupil-1-7",
+          "name": "Harith Zaki"
+        },
+        {
+          "id": "example-account-v1-pupil-1-8",
+          "name": "Mei Xin"
+        }
+      ],
+      "sample": false,
+      "settings": {
+        "schoolType": "SK",
+        "language": "en"
+      }
+    },
+    {
+      "id": "example-account-v1-class-2",
+      "name": "6 Bestari",
+      "pupils": [
+        {
+          "id": "example-account-v1-pupil-2-1",
+          "name": "Hana Sofea"
+        },
+        {
+          "id": "example-account-v1-pupil-2-2",
+          "name": "Arjun Kumar"
+        },
+        {
+          "id": "example-account-v1-pupil-2-3",
+          "name": "Nur Balqis"
+        },
+        {
+          "id": "example-account-v1-pupil-2-4",
+          "name": "Adam Danish"
+        },
+        {
+          "id": "example-account-v1-pupil-2-5",
+          "name": "Chloe Wong"
+        },
+        {
+          "id": "example-account-v1-pupil-2-6",
+          "name": "Farah Nabila"
+        },
+        {
+          "id": "example-account-v1-pupil-2-7",
+          "name": "Irfan Haziq"
+        },
+        {
+          "id": "example-account-v1-pupil-2-8",
+          "name": "Jia Wen"
+        }
+      ],
+      "sample": false,
+      "settings": {
+        "schoolType": "SK",
+        "language": "en"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "example-account-v1-group-fractions",
+      "classId": "example-account-v1-class-1",
+      "name": "Fraction practice",
+      "pupilIds": [
+        "example-account-v1-pupil-1-1",
+        "example-account-v1-pupil-1-2",
+        "example-account-v1-pupil-1-3",
+        "example-account-v1-pupil-1-4"
+      ],
+      "observation": "Practise division of fractions and explain each step.",
+      "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+      "assessmentId": "example-account-v1-assessment-fractions"
+    },
+    {
+      "id": "example-account-v1-group-percentages",
+      "classId": "example-account-v1-class-2",
+      "name": "Percentage problem solvers",
+      "pupilIds": [
+        "example-account-v1-pupil-2-1",
+        "example-account-v1-pupil-2-2",
+        "example-account-v1-pupil-2-3",
+        "example-account-v1-pupil-2-4"
+      ],
+      "observation": "Use percentage quantities in everyday situations.",
+      "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+      "assessmentId": "example-account-v1-assessment-percentages"
+    }
+  ],
+  "assessments": [
+    {
+      "id": "example-account-v1-assessment-fractions",
+      "classId": "example-account-v1-class-1",
+      "name": "Fractions: divide and explain",
+      "maximum": "20",
+      "pupils": [
+        {
+          "id": "example-account-v1-pupil-1-1",
+          "name": "Aiman Hakimi"
+        },
+        {
+          "id": "example-account-v1-pupil-1-2",
+          "name": "Siti Nur Aisyah"
+        },
+        {
+          "id": "example-account-v1-pupil-1-3",
+          "name": "Daniel Lim"
+        },
+        {
+          "id": "example-account-v1-pupil-1-4",
+          "name": "Kavitha Raj"
+        },
+        {
+          "id": "example-account-v1-pupil-1-5",
+          "name": "Nur Iman"
+        },
+        {
+          "id": "example-account-v1-pupil-1-6",
+          "name": "Ethan Tan"
+        },
+        {
+          "id": "example-account-v1-pupil-1-7",
+          "name": "Harith Zaki"
+        },
+        {
+          "id": "example-account-v1-pupil-1-8",
+          "name": "Mei Xin"
+        }
+      ],
+      "settings": {
+        "schoolType": "SK",
+        "language": "en"
+      },
+      "createdAt": "2026-12-10T01:00:00.000Z",
+      "results": {
+        "example-account-v1-pupil-1-1": {
+          "pupilId": "example-account-v1-pupil-1-1",
+          "status": "marked",
+          "marks": "6",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 4-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-91d2b2a0676fe94bcf4c2d0ce2967960",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 106702
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Explains the basic idea with prompting; needs guidance to choose the operation. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 3,
+            "total": 10,
+            "checks": {
+              "explanation": "Explains the basic idea with prompting; needs guidance to choose the operation.",
+              "application": "Uses a familiar method with prompting."
+            },
+            "state": "confirmed",
+            "confirmedTp": 2,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "0"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "0"
+              },
+              {
+                "number": 6,
+                "question": "3/5 divided by 1/5",
+                "expected": "3",
+                "marks": "0"
+              },
+              {
+                "number": 7,
+                "question": "1/2 divided by 2",
+                "expected": "1/4",
+                "marks": "0"
+              },
+              {
+                "number": 8,
+                "question": "2 1/2 divided by 1/2",
+                "expected": "5",
+                "marks": "0"
+              },
+              {
+                "number": 9,
+                "question": "A ribbon is 3/4 m long. How many 1/8 m pieces can be cut?",
+                "expected": "6 pieces",
+                "marks": "0"
+              },
+              {
+                "number": 10,
+                "question": "A jug holds 1 1/2 litres. How many 1/4 litre cups can it fill?",
+                "expected": "6 cups",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-1-2": {
+          "pupilId": "example-account-v1-pupil-1-2",
+          "status": "marked",
+          "marks": "9.5",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 5-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-71fe88a49c40591ce798cfc92ab12134",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 104941
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 4,
+            "total": 10,
+            "checks": {
+              "explanation": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 3,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "1.5"
+              },
+              {
+                "number": 6,
+                "question": "3/5 divided by 1/5",
+                "expected": "3",
+                "marks": "0.0"
+              },
+              {
+                "number": 7,
+                "question": "1/2 divided by 2",
+                "expected": "1/4",
+                "marks": "0.0"
+              },
+              {
+                "number": 8,
+                "question": "2 1/2 divided by 1/2",
+                "expected": "5",
+                "marks": "0.0"
+              },
+              {
+                "number": 9,
+                "question": "A ribbon is 3/4 m long. How many 1/8 m pieces can be cut?",
+                "expected": "6 pieces",
+                "marks": "0.0"
+              },
+              {
+                "number": 10,
+                "question": "A jug holds 1 1/2 litres. How many 1/4 litre cups can it fill?",
+                "expected": "6 cups",
+                "marks": "0.0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-1-3": {
+          "pupilId": "example-account-v1-pupil-1-3",
+          "status": "marked",
+          "marks": "12",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 7-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-a2de4c089722b4cef6230f12cc426a58",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 98626
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 6,
+            "total": 10,
+            "checks": {
+              "explanation": "Selects and explains a suitable method for familiar problems and checks working.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 4,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "3/5 divided by 1/5",
+                "expected": "3",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "1/2 divided by 2",
+                "expected": "1/4",
+                "marks": "0"
+              },
+              {
+                "number": 8,
+                "question": "2 1/2 divided by 1/2",
+                "expected": "5",
+                "marks": "0"
+              },
+              {
+                "number": 9,
+                "question": "A ribbon is 3/4 m long. How many 1/8 m pieces can be cut?",
+                "expected": "6 pieces",
+                "marks": "0"
+              },
+              {
+                "number": 10,
+                "question": "A jug holds 1 1/2 litres. How many 1/4 litre cups can it fill?",
+                "expected": "6 cups",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-1-4": {
+          "pupilId": "example-account-v1-pupil-1-4",
+          "status": "marked",
+          "marks": "16",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 9-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-2d9c8da2d071a97d4a52f3489f062f2a",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 93620
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 8,
+            "total": 10,
+            "checks": {
+              "explanation": "Explains a strategy independently and checks whether answers fit the given context.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 5,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "3/5 divided by 1/5",
+                "expected": "3",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "1/2 divided by 2",
+                "expected": "1/4",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "2 1/2 divided by 1/2",
+                "expected": "5",
+                "marks": "2"
+              },
+              {
+                "number": 9,
+                "question": "A ribbon is 3/4 m long. How many 1/8 m pieces can be cut?",
+                "expected": "6 pieces",
+                "marks": "0"
+              },
+              {
+                "number": 10,
+                "question": "A jug holds 1 1/2 litres. How many 1/4 litre cups can it fill?",
+                "expected": "6 cups",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-1-5": {
+          "pupilId": "example-account-v1-pupil-1-5",
+          "status": "marked",
+          "marks": "18",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 10-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-4baeff55ddb9ce99589171a902ee41a7",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 91208
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 9,
+            "total": 10,
+            "checks": {
+              "explanation": "Explains a strategy independently and checks whether answers fit the given context.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 5,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "3/5 divided by 1/5",
+                "expected": "3",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "1/2 divided by 2",
+                "expected": "1/4",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "2 1/2 divided by 1/2",
+                "expected": "5",
+                "marks": "2"
+              },
+              {
+                "number": 9,
+                "question": "A ribbon is 3/4 m long. How many 1/8 m pieces can be cut?",
+                "expected": "6 pieces",
+                "marks": "2"
+              },
+              {
+                "number": 10,
+                "question": "A jug holds 1 1/2 litres. How many 1/4 litre cups can it fill?",
+                "expected": "6 cups",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-1-6": {
+          "pupilId": "example-account-v1-pupil-1-6",
+          "status": "marked",
+          "marks": "14",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 8-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-07df06401aa98e0e2d95696f530e22d9",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 95680
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 7,
+            "total": 10,
+            "checks": {
+              "explanation": "Selects and explains a suitable method for familiar problems and checks working.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 4,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "3/5 divided by 1/5",
+                "expected": "3",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "1/2 divided by 2",
+                "expected": "1/4",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "2 1/2 divided by 1/2",
+                "expected": "5",
+                "marks": "0"
+              },
+              {
+                "number": 9,
+                "question": "A ribbon is 3/4 m long. How many 1/8 m pieces can be cut?",
+                "expected": "6 pieces",
+                "marks": "0"
+              },
+              {
+                "number": 10,
+                "question": "A jug holds 1 1/2 litres. How many 1/4 litre cups can it fill?",
+                "expected": "6 cups",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-1-7": {
+          "pupilId": "example-account-v1-pupil-1-7",
+          "status": "marked",
+          "marks": "16",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 9-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-2f22afa9e91bca163749444137ba5647",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 93496
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 8,
+            "total": 10,
+            "checks": {
+              "explanation": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 3,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "3/5 divided by 1/5",
+                "expected": "3",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "1/2 divided by 2",
+                "expected": "1/4",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "2 1/2 divided by 1/2",
+                "expected": "5",
+                "marks": "2"
+              },
+              {
+                "number": 9,
+                "question": "A ribbon is 3/4 m long. How many 1/8 m pieces can be cut?",
+                "expected": "6 pieces",
+                "marks": "0"
+              },
+              {
+                "number": 10,
+                "question": "A jug holds 1 1/2 litres. How many 1/4 litre cups can it fill?",
+                "expected": "6 cups",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-1-8": {
+          "pupilId": "example-account-v1-pupil-1-8",
+          "status": "marked",
+          "marks": "18",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 10-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-3b375369f48d5ebaefe3637887d12106",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 91236
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 9,
+            "total": 10,
+            "checks": {
+              "explanation": "Selects and explains a suitable method for familiar problems and checks working.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 4,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "3/5 divided by 1/5",
+                "expected": "3",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "1/2 divided by 2",
+                "expected": "1/4",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "2 1/2 divided by 1/2",
+                "expected": "5",
+                "marks": "2"
+              },
+              {
+                "number": 9,
+                "question": "A ribbon is 3/4 m long. How many 1/8 m pieces can be cut?",
+                "expected": "6 pieces",
+                "marks": "2"
+              },
+              {
+                "number": 10,
+                "question": "A jug holds 1 1/2 litres. How many 1/4 litre cups can it fill?",
+                "expected": "6 cups",
+                "marks": "0"
+              }
+            ]
+          }
+        }
+      },
+      "paper": null,
+      "scheme": null,
+      "setupComplete": true,
+      "setupStep": 2,
+      "paperText": "1. 1/2 divided by 1/4 [2 marks]\n2. 3/4 divided by 1/2 [2 marks]\n3. 2 divided by 1/4 [2 marks]\n4. 1 1/2 divided by 3/4 [2 marks]\n5. 2/3 divided by 1/3 [2 marks]\n6. 3/5 divided by 1/5 [2 marks]\n7. 1/2 divided by 2 [2 marks]\n8. 2 1/2 divided by 1/2 [2 marks]\n9. A ribbon is 3/4 m long. How many 1/8 m pieces can be cut? [2 marks]\n10. A jug holds 1 1/2 litres. How many 1/4 litre cups can it fill? [2 marks]",
+      "schemeText": "1. 2. Award 1 mark for a correct method and 1 for the answer.\n2. 1 1/2. Award 1 mark for a correct method and 1 for the answer.\n3. 8. Award 1 mark for a correct method and 1 for the answer.\n4. 2. Award 1 mark for a correct method and 1 for the answer.\n5. 2. Award 1 mark for a correct method and 1 for the answer.\n6. 3. Award 1 mark for a correct method and 1 for the answer.\n7. 1/4. Award 1 mark for a correct method and 1 for the answer.\n8. 5. Award 1 mark for a correct method and 1 for the answer.\n9. 6 pieces. Award 1 mark for a correct method and 1 for the answer.\n10. 6 cups. Award 1 mark for a correct method and 1 for the answer.",
+      "dueAt": "2026-12-16T07:00:00.000Z",
+      "completedAt": "2026-12-14T12:36:27.487739+08:00",
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "studyGroupId": null,
+      "studyGroupName": null,
+      "setupFlowVersion": 2,
+      "questionDraft": null,
+      "guidance": {
+        "summary": "This assessment covers division of proper fractions, whole numbers, and mixed numbers.",
+        "questionCount": 10,
+        "checks": [
+          {
+            "id": "check-1",
+            "prompt": "Did the pupil explain their method for dividing fractions independently?"
+          },
+          {
+            "id": "check-2",
+            "prompt": "Can the pupil justify their strategy for solving word problems involving fractions?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "example-account-v1-assessment-fraction-practice",
+      "classId": "example-account-v1-class-1",
+      "name": "Fraction practice: quick check",
+      "maximum": "10",
+      "pupils": [
+        {
+          "id": "example-account-v1-pupil-1-1",
+          "name": "Aiman Hakimi"
+        },
+        {
+          "id": "example-account-v1-pupil-1-2",
+          "name": "Siti Nur Aisyah"
+        },
+        {
+          "id": "example-account-v1-pupil-1-3",
+          "name": "Daniel Lim"
+        },
+        {
+          "id": "example-account-v1-pupil-1-4",
+          "name": "Kavitha Raj"
+        }
+      ],
+      "settings": {
+        "schoolType": "SK",
+        "language": "en"
+      },
+      "createdAt": "2026-12-10T01:00:00.000Z",
+      "results": {
+        "example-account-v1-pupil-1-1": {
+          "pupilId": "example-account-v1-pupil-1-1",
+          "status": "marked",
+          "marks": "8",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 5-5: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-48c3d5bc87a0cf21916bc6aa26174c0c",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 52314
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Explains the basic idea with prompting; needs guidance to choose the operation. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 4,
+            "total": 5,
+            "checks": {
+              "explanation": "Explains the basic idea with prompting; needs guidance to choose the operation.",
+              "application": "Uses a familiar method with prompting."
+            },
+            "state": "confirmed",
+            "confirmedTp": 2,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-1-2": {
+          "pupilId": "example-account-v1-pupil-1-2",
+          "status": "marked",
+          "marks": "7",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 4-5: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-aa315c6b57d19b3ca7328e4bab014e8d",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 55186
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 3,
+            "total": 5,
+            "checks": {
+              "explanation": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 3,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "1"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-1-3": {
+          "pupilId": "example-account-v1-pupil-1-3",
+          "status": "marked",
+          "marks": "6",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 4-5: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-fcbe990d523ca2a50d1736239a0a14aa",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 54711
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 3,
+            "total": 5,
+            "checks": {
+              "explanation": "Selects and explains a suitable method for familiar problems and checks working.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 4,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "0"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-1-4": {
+          "pupilId": "example-account-v1-pupil-1-4",
+          "status": "marked",
+          "marks": "9",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.1.1",
+              "note": "Recheck the reciprocal before dividing fractions.",
+              "evidence": "Questions 5-5: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-10a9b3f30e6e047490e24c4c01200668",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 52147
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Recheck the reciprocal before dividing fractions.",
+            "correct": 4,
+            "total": 5,
+            "checks": {
+              "explanation": "Explains a strategy independently and checks whether answers fit the given context.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 5,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "1/2 divided by 1/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "3/4 divided by 1/2",
+                "expected": "1 1/2",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "2 divided by 1/4",
+                "expected": "8",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "1 1/2 divided by 3/4",
+                "expected": "2",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "2/3 divided by 1/3",
+                "expected": "2",
+                "marks": "1"
+              }
+            ]
+          }
+        }
+      },
+      "paper": null,
+      "scheme": null,
+      "setupComplete": true,
+      "setupStep": 2,
+      "paperText": "1. 1/2 divided by 1/4 [2 marks]\n2. 3/4 divided by 1/2 [2 marks]\n3. 2 divided by 1/4 [2 marks]\n4. 1 1/2 divided by 3/4 [2 marks]\n5. 2/3 divided by 1/3 [2 marks]",
+      "schemeText": "1. 2. Award 1 mark for a correct method and 1 for the answer.\n2. 1 1/2. Award 1 mark for a correct method and 1 for the answer.\n3. 8. Award 1 mark for a correct method and 1 for the answer.\n4. 2. Award 1 mark for a correct method and 1 for the answer.\n5. 2. Award 1 mark for a correct method and 1 for the answer.",
+      "dueAt": "2026-12-18T07:00:00.000Z",
+      "completedAt": "2026-12-14T12:36:27.487739+08:00",
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "studyGroupId": "example-account-v1-group-fractions",
+      "studyGroupName": "Fraction practice",
+      "setupFlowVersion": 2,
+      "questionDraft": null,
+      "guidance": {
+        "summary": "This assessment covers division of proper fractions, whole numbers, and mixed numbers.",
+        "questionCount": 5,
+        "checks": [
+          {
+            "id": "check-1",
+            "prompt": "Did the pupil independently show the correct method like multiplying by the reciprocal?"
+          },
+          {
+            "id": "check-2",
+            "prompt": "Can the pupil explain their steps when dividing mixed numbers and whole numbers?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "example-account-v1-assessment-percentages",
+      "classId": "example-account-v1-class-2",
+      "name": "Percentages in everyday life",
+      "maximum": "20",
+      "pupils": [
+        {
+          "id": "example-account-v1-pupil-2-1",
+          "name": "Hana Sofea"
+        },
+        {
+          "id": "example-account-v1-pupil-2-2",
+          "name": "Arjun Kumar"
+        },
+        {
+          "id": "example-account-v1-pupil-2-3",
+          "name": "Nur Balqis"
+        },
+        {
+          "id": "example-account-v1-pupil-2-4",
+          "name": "Adam Danish"
+        },
+        {
+          "id": "example-account-v1-pupil-2-5",
+          "name": "Chloe Wong"
+        },
+        {
+          "id": "example-account-v1-pupil-2-6",
+          "name": "Farah Nabila"
+        },
+        {
+          "id": "example-account-v1-pupil-2-7",
+          "name": "Irfan Haziq"
+        },
+        {
+          "id": "example-account-v1-pupil-2-8",
+          "name": "Jia Wen"
+        }
+      ],
+      "settings": {
+        "schoolType": "SK",
+        "language": "en"
+      },
+      "createdAt": "2026-12-10T01:00:00.000Z",
+      "results": {
+        "example-account-v1-pupil-2-1": {
+          "pupilId": "example-account-v1-pupil-2-1",
+          "status": "marked",
+          "marks": "10",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 6-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-5a44df4b914e52a0eed27fdabe6abbb0",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 114291
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Explains the basic idea with prompting; needs guidance to choose the operation. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 5,
+            "total": 10,
+            "checks": {
+              "explanation": "Explains the basic idea with prompting; needs guidance to choose the operation.",
+              "application": "Uses a familiar method with prompting."
+            },
+            "state": "confirmed",
+            "confirmedTp": 2,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Write 1.25 as a percentage.",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "Write 150% as a decimal.",
+                "expected": "1.5",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "Find 25% of 80.",
+                "expected": "20",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "Find 60% of 50.",
+                "expected": "30",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "Find 125% of 40.",
+                "expected": "50",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "0"
+              },
+              {
+                "number": 7,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "0"
+              },
+              {
+                "number": 8,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "0"
+              },
+              {
+                "number": 9,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "0"
+              },
+              {
+                "number": 10,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-2-2": {
+          "pupilId": "example-account-v1-pupil-2-2",
+          "status": "marked",
+          "marks": "12",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 7-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-4547f9caa80813544677c98ce530233c",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 111940
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 6,
+            "total": 10,
+            "checks": {
+              "explanation": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 3,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Write 1.25 as a percentage.",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "Write 150% as a decimal.",
+                "expected": "1.5",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "Find 25% of 80.",
+                "expected": "20",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "Find 60% of 50.",
+                "expected": "30",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "Find 125% of 40.",
+                "expected": "50",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "0"
+              },
+              {
+                "number": 8,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "0"
+              },
+              {
+                "number": 9,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "0"
+              },
+              {
+                "number": 10,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-2-3": {
+          "pupilId": "example-account-v1-pupil-2-3",
+          "status": "marked",
+          "marks": "14",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 8-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-14637dd4e4656eaedfd726084cc45b8d",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 110282
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 7,
+            "total": 10,
+            "checks": {
+              "explanation": "Selects and explains a suitable method for familiar problems and checks working.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 4,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Write 1.25 as a percentage.",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "Write 150% as a decimal.",
+                "expected": "1.5",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "Find 25% of 80.",
+                "expected": "20",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "Find 60% of 50.",
+                "expected": "30",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "Find 125% of 40.",
+                "expected": "50",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "0"
+              },
+              {
+                "number": 9,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "0"
+              },
+              {
+                "number": 10,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-2-4": {
+          "pupilId": "example-account-v1-pupil-2-4",
+          "status": "marked",
+          "marks": "15",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 8-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-94b7a3cb4152ddeac8209be9995de4a1",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 110409
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 7,
+            "total": 10,
+            "checks": {
+              "explanation": "Explains a strategy independently and checks whether answers fit the given context.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 5,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Write 1.25 as a percentage.",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "Write 150% as a decimal.",
+                "expected": "1.5",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "Find 25% of 80.",
+                "expected": "20",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "Find 60% of 50.",
+                "expected": "30",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "Find 125% of 40.",
+                "expected": "50",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "1"
+              },
+              {
+                "number": 9,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "0"
+              },
+              {
+                "number": 10,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-2-5": {
+          "pupilId": "example-account-v1-pupil-2-5",
+          "status": "marked",
+          "marks": "16",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 9-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-a0c23c56df82d272f0ddc1c410af939a",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 108930
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 8,
+            "total": 10,
+            "checks": {
+              "explanation": "Explains a strategy independently and checks whether answers fit the given context.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 5,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Write 1.25 as a percentage.",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "Write 150% as a decimal.",
+                "expected": "1.5",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "Find 25% of 80.",
+                "expected": "20",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "Find 60% of 50.",
+                "expected": "30",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "Find 125% of 40.",
+                "expected": "50",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "2"
+              },
+              {
+                "number": 9,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "0"
+              },
+              {
+                "number": 10,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-2-6": {
+          "pupilId": "example-account-v1-pupil-2-6",
+          "status": "marked",
+          "marks": "17",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 9-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-9ec0b29bfa04bf251b4abe1e0b463523",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 108451
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 8,
+            "total": 10,
+            "checks": {
+              "explanation": "Selects and explains a suitable method for familiar problems and checks working.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 4,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Write 1.25 as a percentage.",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "Write 150% as a decimal.",
+                "expected": "1.5",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "Find 25% of 80.",
+                "expected": "20",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "Find 60% of 50.",
+                "expected": "30",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "Find 125% of 40.",
+                "expected": "50",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "2"
+              },
+              {
+                "number": 9,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "1"
+              },
+              {
+                "number": 10,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-2-7": {
+          "pupilId": "example-account-v1-pupil-2-7",
+          "status": "marked",
+          "marks": "18",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 10-10: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-08282bcaefa71411bb2145908126f63f",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 106606
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 9,
+            "total": 10,
+            "checks": {
+              "explanation": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 3,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Write 1.25 as a percentage.",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "Write 150% as a decimal.",
+                "expected": "1.5",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "Find 25% of 80.",
+                "expected": "20",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "Find 60% of 50.",
+                "expected": "30",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "Find 125% of 40.",
+                "expected": "50",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "2"
+              },
+              {
+                "number": 9,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 10,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-2-8": {
+          "pupilId": "example-account-v1-pupil-2-8",
+          "status": "marked",
+          "marks": "20",
+          "origin": "fictional-fixture",
+          "needs": [],
+          "files": [
+            {
+              "id": "example-complete-4dca3dc4f6a1441793408a213d6f15b3",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 104912
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Explains the method and checks answers against the context.",
+            "correct": 10,
+            "total": 10,
+            "checks": {
+              "explanation": "Selects and explains a suitable method for familiar problems and checks working.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 4,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Write 1.25 as a percentage.",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "Write 150% as a decimal.",
+                "expected": "1.5",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "Find 25% of 80.",
+                "expected": "20",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "Find 60% of 50.",
+                "expected": "30",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "Find 125% of 40.",
+                "expected": "50",
+                "marks": "2"
+              },
+              {
+                "number": 6,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 7,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "2"
+              },
+              {
+                "number": 8,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "2"
+              },
+              {
+                "number": 9,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 10,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "2"
+              }
+            ]
+          }
+        }
+      },
+      "paper": null,
+      "scheme": null,
+      "setupComplete": true,
+      "setupStep": 2,
+      "paperText": "1. Write 1.25 as a percentage. [2 marks]\n2. Write 150% as a decimal. [2 marks]\n3. Find 25% of 80. [2 marks]\n4. Find 60% of 50. [2 marks]\n5. Find 125% of 40. [2 marks]\n6. Find 150% of 60. [2 marks]\n7. A club has 80 members. 35% walk to school. How many walk? [2 marks]\n8. A box has 120 pencils. 75% are blue. How many are blue? [2 marks]\n9. A class collected 200 bottles. Its target was 160. What percentage of the target did it collect? [2 marks]\n10. A library has 300 books. 20% are borrowed. How many remain? [2 marks]",
+      "schemeText": "1. 125%. Award 1 mark for a correct method and 1 for the answer.\n2. 1.5. Award 1 mark for a correct method and 1 for the answer.\n3. 20. Award 1 mark for a correct method and 1 for the answer.\n4. 30. Award 1 mark for a correct method and 1 for the answer.\n5. 50. Award 1 mark for a correct method and 1 for the answer.\n6. 90. Award 1 mark for a correct method and 1 for the answer.\n7. 28 members. Award 1 mark for a correct method and 1 for the answer.\n8. 90 pencils. Award 1 mark for a correct method and 1 for the answer.\n9. 125%. Award 1 mark for a correct method and 1 for the answer.\n10. 240 books. Award 1 mark for a correct method and 1 for the answer.",
+      "dueAt": "2026-12-12T07:00:00.000Z",
+      "completedAt": "2026-12-14T12:36:27.487739+08:00",
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.1",
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "studyGroupId": null,
+      "studyGroupName": null,
+      "setupFlowVersion": 2,
+      "questionDraft": null,
+      "guidance": {
+        "summary": "Assesses percentage quantities and everyday problems through written questions and explanations.",
+        "questionCount": 10,
+        "checks": [
+          {
+            "id": "explanation",
+            "prompt": "Can the pupil explain the method used?"
+          },
+          {
+            "id": "application",
+            "prompt": "Can the pupil apply the method to a familiar problem?"
+          }
+        ],
+        "origin": "fictional-fixture"
+      }
+    },
+    {
+      "id": "example-account-v1-assessment-percentage-challenge",
+      "classId": "example-account-v1-class-2",
+      "name": "Percentage challenge",
+      "maximum": "10",
+      "pupils": [
+        {
+          "id": "example-account-v1-pupil-2-1",
+          "name": "Hana Sofea"
+        },
+        {
+          "id": "example-account-v1-pupil-2-2",
+          "name": "Arjun Kumar"
+        },
+        {
+          "id": "example-account-v1-pupil-2-3",
+          "name": "Nur Balqis"
+        },
+        {
+          "id": "example-account-v1-pupil-2-4",
+          "name": "Adam Danish"
+        }
+      ],
+      "settings": {
+        "schoolType": "SK",
+        "language": "en"
+      },
+      "createdAt": "2026-12-10T01:00:00.000Z",
+      "results": {
+        "example-account-v1-pupil-2-1": {
+          "pupilId": "example-account-v1-pupil-2-1",
+          "status": "marked",
+          "marks": "8",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 5-5: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-1c5dda3ccfe8ccb229bfb76fb516ada6",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 69915
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Explains the basic idea with prompting; needs guidance to choose the operation. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 4,
+            "total": 5,
+            "checks": {
+              "explanation": "Explains the basic idea with prompting; needs guidance to choose the operation.",
+              "application": "Uses a familiar method with prompting."
+            },
+            "state": "confirmed",
+            "confirmedTp": 2,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-2-2": {
+          "pupilId": "example-account-v1-pupil-2-2",
+          "status": "marked",
+          "marks": "7",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 4-5: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-f4ea4055d7f103212911a0bf7141846f",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 71364
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 3,
+            "total": 5,
+            "checks": {
+              "explanation": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 3,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "1"
+              },
+              {
+                "number": 5,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-2-3": {
+          "pupilId": "example-account-v1-pupil-2-3",
+          "status": "marked",
+          "marks": "6",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 4-5: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-a591658dc60b9215c9990092b68b4d4b",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 71530
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 3,
+            "total": 5,
+            "checks": {
+              "explanation": "Selects and explains a suitable method for familiar problems and checks working.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 4,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "0"
+              },
+              {
+                "number": 5,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "0"
+              }
+            ]
+          }
+        },
+        "example-account-v1-pupil-2-4": {
+          "pupilId": "example-account-v1-pupil-2-4",
+          "status": "marked",
+          "marks": "9",
+          "origin": "fictional-fixture",
+          "needs": [
+            {
+              "skillId": "MY-MATH-Y6-KSSR2017-SP2.3.3",
+              "note": "Distinguish the percentage from the base quantity before calculating.",
+              "evidence": "Questions 5-5: incomplete or incorrect final answers in the attached marked work.",
+              "origin": "teacher"
+            }
+          ],
+          "files": [
+            {
+              "id": "example-complete-eee8630964301360ef94a1aeaed57c81",
+              "name": "Marked mathematics work.png",
+              "mime": "image/png",
+              "size": 69740
+            }
+          ],
+          "findings": [],
+          "stage": "reviewed",
+          "reviewNote": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+          "error": "",
+          "reviewedAt": "2026-12-14T12:36:27.487739+08:00",
+          "history": [],
+          "marking": {
+            "teacherNote": "Distinguish the percentage from the base quantity before calculating.",
+            "correct": 4,
+            "total": 5,
+            "checks": {
+              "explanation": "Explains a strategy independently and checks whether answers fit the given context.",
+              "application": "Applies the method to familiar problems and checks working."
+            },
+            "state": "confirmed",
+            "confirmedTp": 5,
+            "confirmedAt": "2026-12-14T12:36:27.487739+08:00",
+            "fixtureVersion": "complete-examples-v2",
+            "provenance": "fictional-example",
+            "questionResults": [
+              {
+                "number": 1,
+                "question": "Find 150% of 60.",
+                "expected": "90",
+                "marks": "2"
+              },
+              {
+                "number": 2,
+                "question": "A club has 80 members. 35% walk to school. How many walk?",
+                "expected": "28 members",
+                "marks": "2"
+              },
+              {
+                "number": 3,
+                "question": "A box has 120 pencils. 75% are blue. How many are blue?",
+                "expected": "90 pencils",
+                "marks": "2"
+              },
+              {
+                "number": 4,
+                "question": "A class collected 200 bottles. Its target was 160. What percentage of the target did it collect?",
+                "expected": "125%",
+                "marks": "2"
+              },
+              {
+                "number": 5,
+                "question": "A library has 300 books. 20% are borrowed. How many remain?",
+                "expected": "240 books",
+                "marks": "1"
+              }
+            ]
+          }
+        }
+      },
+      "paper": null,
+      "scheme": null,
+      "setupComplete": true,
+      "setupStep": 2,
+      "paperText": "1. Find 150% of 60. [2 marks]\n2. A club has 80 members. 35% walk to school. How many walk? [2 marks]\n3. A box has 120 pencils. 75% are blue. How many are blue? [2 marks]\n4. A class collected 200 bottles. Its target was 160. What percentage of the target did it collect? [2 marks]\n5. A library has 300 books. 20% are borrowed. How many remain? [2 marks]",
+      "schemeText": "1. 90. Award 1 mark for a correct method and 1 for the answer.\n2. 28 members. Award 1 mark for a correct method and 1 for the answer.\n3. 90 pencils. Award 1 mark for a correct method and 1 for the answer.\n4. 125%. Award 1 mark for a correct method and 1 for the answer.\n5. 240 books. Award 1 mark for a correct method and 1 for the answer.",
+      "dueAt": "2026-12-20T07:00:00.000Z",
+      "completedAt": "2026-12-14T12:36:27.487739+08:00",
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "studyGroupId": "example-account-v1-group-percentages",
+      "studyGroupName": "Percentage problem solvers",
+      "setupFlowVersion": 2,
+      "questionDraft": null,
+      "guidance": {
+        "summary": "Assesses percentage quantities and everyday problems through written questions and explanations.",
+        "questionCount": 5,
+        "checks": [
+          {
+            "id": "explanation",
+            "prompt": "Can the pupil explain the method used?"
+          },
+          {
+            "id": "application",
+            "prompt": "Can the pupil apply the method to a familiar problem?"
+          }
+        ],
+        "origin": "fictional-fixture"
+      }
+    }
+  ],
+  "tpJudgements": [
+    {
+      "id": "example-complete-tp-508e2a12b22d6bb67c996df2",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-1",
+      "pupilName": "Aiman Hakimi",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fractions",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 2,
+      "descriptor": "Explains the basic idea with prompting; needs guidance to choose the operation.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Explains the basic idea with prompting; needs guidance to choose the operation. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-91d2b2a0676fe94bcf4c2d0ce2967960",
+          "kind": "written",
+          "description": "Fractions: divide and explain; 3/10 correct answers; 6/20 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fractions",
+          "attachmentIds": [
+            "example-complete-91d2b2a0676fe94bcf4c2d0ce2967960"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-a91d6a5972618b6159946529",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-2",
+      "pupilName": "Siti Nur Aisyah",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fractions",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 3,
+      "descriptor": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-71fe88a49c40591ce798cfc92ab12134",
+          "kind": "written",
+          "description": "Fractions: divide and explain; 4/10 correct answers; 9.5/20 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fractions",
+          "attachmentIds": [
+            "example-complete-71fe88a49c40591ce798cfc92ab12134"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-2aa1df252cde68880c0e07e2",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-3",
+      "pupilName": "Daniel Lim",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fractions",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 4,
+      "descriptor": "Selects and explains a suitable method for familiar problems and checks working.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-a2de4c089722b4cef6230f12cc426a58",
+          "kind": "written",
+          "description": "Fractions: divide and explain; 6/10 correct answers; 12/20 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fractions",
+          "attachmentIds": [
+            "example-complete-a2de4c089722b4cef6230f12cc426a58"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-51f417f28f9b2d5ede895410",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-4",
+      "pupilName": "Kavitha Raj",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fractions",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 5,
+      "descriptor": "Explains a strategy independently and checks whether answers fit the given context.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-2d9c8da2d071a97d4a52f3489f062f2a",
+          "kind": "written",
+          "description": "Fractions: divide and explain; 8/10 correct answers; 16/20 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fractions",
+          "attachmentIds": [
+            "example-complete-2d9c8da2d071a97d4a52f3489f062f2a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-976b54f50bae408b81aacf7f",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-5",
+      "pupilName": "Nur Iman",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fractions",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 5,
+      "descriptor": "Explains a strategy independently and checks whether answers fit the given context.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-4baeff55ddb9ce99589171a902ee41a7",
+          "kind": "written",
+          "description": "Fractions: divide and explain; 9/10 correct answers; 18/20 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fractions",
+          "attachmentIds": [
+            "example-complete-4baeff55ddb9ce99589171a902ee41a7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-7a65574a30bedc06c9f76042",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-6",
+      "pupilName": "Ethan Tan",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fractions",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 4,
+      "descriptor": "Selects and explains a suitable method for familiar problems and checks working.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-07df06401aa98e0e2d95696f530e22d9",
+          "kind": "written",
+          "description": "Fractions: divide and explain; 7/10 correct answers; 14/20 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fractions",
+          "attachmentIds": [
+            "example-complete-07df06401aa98e0e2d95696f530e22d9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-ade97199e3656ee5c314adff",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-7",
+      "pupilName": "Harith Zaki",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fractions",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 3,
+      "descriptor": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-2f22afa9e91bca163749444137ba5647",
+          "kind": "written",
+          "description": "Fractions: divide and explain; 8/10 correct answers; 16/20 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fractions",
+          "attachmentIds": [
+            "example-complete-2f22afa9e91bca163749444137ba5647"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-e175844b11752b3d366d67ad",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-8",
+      "pupilName": "Mei Xin",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fractions",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 4,
+      "descriptor": "Selects and explains a suitable method for familiar problems and checks working.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-3b375369f48d5ebaefe3637887d12106",
+          "kind": "written",
+          "description": "Fractions: divide and explain; 9/10 correct answers; 18/20 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fractions",
+          "attachmentIds": [
+            "example-complete-3b375369f48d5ebaefe3637887d12106"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-4c910f2718cd0ff687da2f07",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-1",
+      "pupilName": "Aiman Hakimi",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fraction-practice",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 2,
+      "descriptor": "Explains the basic idea with prompting; needs guidance to choose the operation.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Explains the basic idea with prompting; needs guidance to choose the operation. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-48c3d5bc87a0cf21916bc6aa26174c0c",
+          "kind": "written",
+          "description": "Fraction practice: quick check; 4/5 correct answers; 8/10 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fraction-practice",
+          "attachmentIds": [
+            "example-complete-48c3d5bc87a0cf21916bc6aa26174c0c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-32001801397ed06edf08f905",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-2",
+      "pupilName": "Siti Nur Aisyah",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fraction-practice",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 3,
+      "descriptor": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-aa315c6b57d19b3ca7328e4bab014e8d",
+          "kind": "written",
+          "description": "Fraction practice: quick check; 3/5 correct answers; 7/10 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fraction-practice",
+          "attachmentIds": [
+            "example-complete-aa315c6b57d19b3ca7328e4bab014e8d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-c1ed3bea4e14394a35862602",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-3",
+      "pupilName": "Daniel Lim",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fraction-practice",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 4,
+      "descriptor": "Selects and explains a suitable method for familiar problems and checks working.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-fcbe990d523ca2a50d1736239a0a14aa",
+          "kind": "written",
+          "description": "Fraction practice: quick check; 3/5 correct answers; 6/10 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fraction-practice",
+          "attachmentIds": [
+            "example-complete-fcbe990d523ca2a50d1736239a0a14aa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-0fbccad3d740a75b9062ad98",
+      "classId": "example-account-v1-class-1",
+      "pupilId": "example-account-v1-pupil-1-4",
+      "pupilName": "Kavitha Raj",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-fraction-practice",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.1.1"
+      ],
+      "level": 5,
+      "descriptor": "Explains a strategy independently and checks whether answers fit the given context.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.1.1",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-10a9b3f30e6e047490e24c4c01200668",
+          "kind": "written",
+          "description": "Fraction practice: quick check; 4/5 correct answers; 9/10 marks. Recheck the reciprocal before dividing fractions.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-fraction-practice",
+          "attachmentIds": [
+            "example-complete-10a9b3f30e6e047490e24c4c01200668"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-04833633978070398b4f5fe5",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-1",
+      "pupilName": "Hana Sofea",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentages",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.1",
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 2,
+      "descriptor": "Explains the basic idea with prompting; needs guidance to choose the operation.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.1, 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Explains the basic idea with prompting; needs guidance to choose the operation. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-5a44df4b914e52a0eed27fdabe6abbb0",
+          "kind": "written",
+          "description": "Percentages in everyday life; 5/10 correct answers; 10/20 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentages",
+          "attachmentIds": [
+            "example-complete-5a44df4b914e52a0eed27fdabe6abbb0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-6398a3ae9db01640fa35d6e9",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-2",
+      "pupilName": "Arjun Kumar",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentages",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.1",
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 3,
+      "descriptor": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.1, 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-4547f9caa80813544677c98ce530233c",
+          "kind": "written",
+          "description": "Percentages in everyday life; 6/10 correct answers; 12/20 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentages",
+          "attachmentIds": [
+            "example-complete-4547f9caa80813544677c98ce530233c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-26a7618e4ecf000e5fcec356",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-3",
+      "pupilName": "Nur Balqis",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentages",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.1",
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 4,
+      "descriptor": "Selects and explains a suitable method for familiar problems and checks working.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.1, 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-14637dd4e4656eaedfd726084cc45b8d",
+          "kind": "written",
+          "description": "Percentages in everyday life; 7/10 correct answers; 14/20 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentages",
+          "attachmentIds": [
+            "example-complete-14637dd4e4656eaedfd726084cc45b8d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-9faf850680a6a887a906ca2a",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-4",
+      "pupilName": "Adam Danish",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentages",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.1",
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 5,
+      "descriptor": "Explains a strategy independently and checks whether answers fit the given context.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.1, 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-94b7a3cb4152ddeac8209be9995de4a1",
+          "kind": "written",
+          "description": "Percentages in everyday life; 7/10 correct answers; 15/20 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentages",
+          "attachmentIds": [
+            "example-complete-94b7a3cb4152ddeac8209be9995de4a1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-e092838ff23d1a98f29ab430",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-5",
+      "pupilName": "Chloe Wong",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentages",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.1",
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 5,
+      "descriptor": "Explains a strategy independently and checks whether answers fit the given context.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.1, 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-a0c23c56df82d272f0ddc1c410af939a",
+          "kind": "written",
+          "description": "Percentages in everyday life; 8/10 correct answers; 16/20 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentages",
+          "attachmentIds": [
+            "example-complete-a0c23c56df82d272f0ddc1c410af939a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-0d1ae7f53b47077272a419ad",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-6",
+      "pupilName": "Farah Nabila",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentages",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.1",
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 4,
+      "descriptor": "Selects and explains a suitable method for familiar problems and checks working.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.1, 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-9ec0b29bfa04bf251b4abe1e0b463523",
+          "kind": "written",
+          "description": "Percentages in everyday life; 8/10 correct answers; 17/20 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentages",
+          "attachmentIds": [
+            "example-complete-9ec0b29bfa04bf251b4abe1e0b463523"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-670c571626f6d6f4f07751d9",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-7",
+      "pupilName": "Irfan Haziq",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentages",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.1",
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 3,
+      "descriptor": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.1, 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-08282bcaefa71411bb2145908126f63f",
+          "kind": "written",
+          "description": "Percentages in everyday life; 9/10 correct answers; 18/20 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentages",
+          "attachmentIds": [
+            "example-complete-08282bcaefa71411bb2145908126f63f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-eaad827793023daa4bfdbb6b",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-8",
+      "pupilName": "Jia Wen",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentages",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.1",
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 4,
+      "descriptor": "Selects and explains a suitable method for familiar problems and checks working.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.1, 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-4dca3dc4f6a1441793408a213d6f15b3",
+          "kind": "written",
+          "description": "Percentages in everyday life; 10/10 correct answers; 20/20 marks. Explains the method and checks answers against the context.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentages",
+          "attachmentIds": [
+            "example-complete-4dca3dc4f6a1441793408a213d6f15b3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-a8f7910446a3f7f4c6226b6d",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-1",
+      "pupilName": "Hana Sofea",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentage-challenge",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 2,
+      "descriptor": "Explains the basic idea with prompting; needs guidance to choose the operation.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Explains the basic idea with prompting; needs guidance to choose the operation. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-1c5dda3ccfe8ccb229bfb76fb516ada6",
+          "kind": "written",
+          "description": "Percentage challenge; 4/5 correct answers; 8/10 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentage-challenge",
+          "attachmentIds": [
+            "example-complete-1c5dda3ccfe8ccb229bfb76fb516ada6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-cfacae3ae0d0b41801c6aaf3",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-2",
+      "pupilName": "Arjun Kumar",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentage-challenge",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 3,
+      "descriptor": "Applies a familiar method in routine tasks, with some calculation or explanation gaps.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Applies a familiar method in routine tasks, with some calculation or explanation gaps. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-f4ea4055d7f103212911a0bf7141846f",
+          "kind": "written",
+          "description": "Percentage challenge; 3/5 correct answers; 7/10 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentage-challenge",
+          "attachmentIds": [
+            "example-complete-f4ea4055d7f103212911a0bf7141846f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-668df13261282ef3a618075b",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-3",
+      "pupilName": "Nur Balqis",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentage-challenge",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 4,
+      "descriptor": "Selects and explains a suitable method for familiar problems and checks working.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Selects and explains a suitable method for familiar problems and checks working. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-a591658dc60b9215c9990092b68b4d4b",
+          "kind": "written",
+          "description": "Percentage challenge; 3/5 correct answers; 6/10 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentage-challenge",
+          "attachmentIds": [
+            "example-complete-a591658dc60b9215c9990092b68b4d4b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-complete-tp-4fac0eee3b035d3a0a452279",
+      "classId": "example-account-v1-class-2",
+      "pupilId": "example-account-v1-pupil-2-4",
+      "pupilName": "Adam Danish",
+      "scope": "skillGroup",
+      "assessmentId": "example-account-v1-assessment-percentage-challenge",
+      "topicCode": null,
+      "skillIds": [
+        "MY-MATH-Y6-KSSR2017-SP2.3.3"
+      ],
+      "level": 5,
+      "descriptor": "Explains a strategy independently and checks whether answers fit the given context.",
+      "curriculumReference": "KSSR Semakan 2017, Year 6 Mathematics; assessment learning standards 2.3.3",
+      "referenceVersion": "KSSR2017-Y6-TP-paraphrases-2026-11-15",
+      "reason": "Explains a strategy independently and checks whether answers fit the given context. Judgement applies to this assessment skill group.",
+      "teacherId": "fictional-record-author",
+      "teacherName": "Teacher",
+      "at": "2026-12-14T12:36:27.487739+08:00",
+      "previousId": null,
+      "learningReviewed": true,
+      "provenance": "fictional-example",
+      "evidence": [
+        {
+          "id": "example-written-example-complete-eee8630964301360ef94a1aeaed57c81",
+          "kind": "written",
+          "description": "Percentage challenge; 4/5 correct answers; 9/10 marks. Distinguish the percentage from the base quantity before calculating.",
+          "at": "2026-12-14T12:36:27.487739+08:00",
+          "sourceId": "example-account-v1-assessment-percentage-challenge",
+          "attachmentIds": [
+            "example-complete-eee8630964301360ef94a1aeaed57c81"
+          ]
+        }
+      ]
+    }
+  ]
+}

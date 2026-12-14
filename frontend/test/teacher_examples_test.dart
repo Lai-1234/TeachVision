@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:teachvision/features/assessment/assessment_progress.dart';
+import 'package:teachvision/features/assessment/scoped_analysis.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +12,39 @@ import 'package:teachvision/features/teaching/tutorial_page.dart';
 import 'package:teachvision/theme/app_theme.dart';
 
 void main() {
+  test(
+    'completed fictional records reload with every mark, review and skill-group TP',
+    () async {
+      final raw = File(
+        '../fixtures/teacher_examples_complete_v2.json',
+      ).readAsStringSync();
+      final store = TeachingStore(read: () async => raw, write: (_) async {});
+      await store.load();
+      expect(store.loadError, isNull);
+      expect(store.assessments.length, 4);
+      expect(store.tpJudgements.length, 24);
+      for (final a in store.assessments) {
+        expect(a.setupComplete, isTrue);
+        expect(a.guidance, isNotNull);
+        expect(a.scoredCount, a.pupils.length);
+        expect(AssessmentProgress(a).state, AssessmentProgressState.completed);
+        for (final p in a.pupils) {
+          final r = a.result(p.id);
+          expect(r.files, isNotEmpty);
+          expect(r.marking['state'], 'confirmed');
+          expect(
+            store
+                .tpHistory(a.classId, p.id)
+                .any((j) => j.assessmentId == a.id && j.evidence.isNotEmpty),
+            isTrue,
+          );
+        }
+      }
+      expect(ScopedAnalysis(store.assessments).pendingReviews, isEmpty);
+      store.dispose();
+    },
+  );
+
   testWidgets(
     'account fixtures load and display without storage footer or demo labels',
     (tester) async {
