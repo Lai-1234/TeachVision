@@ -199,8 +199,19 @@ def add_teaching_pack_generation(app, client, model):
             'For enrichment include varied reasoning and non-routine contexts. Teacher review is required for all generated material. '
             'Curriculum objectives: ' + json.dumps([known[k] for k in data.skillIds], ensure_ascii=False)
         )
-        try:
-            response = await client.aio.models.generate_content(model=model, contents=[instruction, data.model_dump_json()], config=types.GenerateContentConfig(response_mime_type='application/json', response_schema=SCHEMA, temperature=0.3))
-            return validate_draft(PackDraft.model_validate_json(response.text or ''), data, known)
-        except Exception as exc:
-            raise HTTPException(502, 'AI could not complete a checked pack. Your saved materials are preserved. Retry when ready.') from exc
+        contents = [instruction, data.model_dump_json()]
+        for attempt in range(2):
+            try:
+                response = await client.aio.models.generate_content(model=model, contents=contents, config=types.GenerateContentConfig(response_mime_type='application/json', response_schema=SCHEMA, temperature=0.2))
+                draft = PackDraft.model_validate_json(response.text or '')
+                return validate_draft(draft, data, known)
+            except ValueError as exc:
+                if attempt == 0:
+                    # Regenerate from the same request without logging or echoing
+                    # private material. Validation errors here have fixed messages.
+                    detail = str(exc) if type(exc) is ValueError else 'Incomplete response structure'
+                    contents = [instruction, data.model_dump_json(), 'The previous draft failed validation: ' + detail + '. Generate a complete corrected draft. Recheck every component, diagram, exact answer and fresh reassessment question.']
+                    continue
+                raise HTTPException(502, 'AI could not complete a checked pack. Your saved materials are preserved. Retry when ready.') from exc
+            except Exception as exc:
+                raise HTTPException(502, 'AI could not complete a checked pack. Your saved materials are preserved. Retry when ready.') from exc

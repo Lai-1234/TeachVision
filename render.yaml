@@ -10,7 +10,7 @@ services:
     autoDeployTrigger: "off"
     envVars:
       - key: API_RELEASE
-        value: teaching-packs-v1
+        value: teaching-packs-v2
       - key: APP_ENV
         value: prod
       - key: WORKSPACE_PROVIDER

@@ -99,3 +99,12 @@ def test_required_teaching_visual_and_fraction_word_notation(monkeypatch):
     output=sample();output['components'][2]['visuals']=[]
     client,_=setup(monkeypatch,output)
     assert request(client).status_code==502
+
+
+def test_invalid_draft_gets_one_bounded_correction_attempt(monkeypatch):
+    output=sample();output['components'].pop()
+    client,generate=setup(monkeypatch,output)
+    generate.side_effect=[SimpleNamespace(text=json.dumps(output)),SimpleNamespace(text=json.dumps(sample()))]
+    assert request(client).status_code==200
+    assert generate.await_count==2
+    assert 'previous draft failed validation' in generate.call_args.kwargs['contents'][2]
