@@ -215,12 +215,16 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await tap(tester, find.byKey(const Key('marking-results')));
+      await tap(tester, find.byKey(const Key('results-view-analysis')));
       await tap(tester, find.text('Review pupil work'));
       await tap(tester, find.text('Aina'));
       await completeMarking('a', 'Fictional Q1 work needs a fraction model.');
       expect(store.assessment(id).reviewedRequired, 1);
       expect(store.assessment(id).result('a').marks, '19');
       expect(store.tpJudgements.length, 2);
+      await tap(tester, find.byKey(const Key('marking-results')));
+      await tap(tester, find.byKey(const Key('results-view-analysis')));
       await screenshot(tester, key, 'analysis-en');
       await tap(tester, find.text('Review group and materials'));
       await tap(tester, find.text('Save group'));

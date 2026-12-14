@@ -433,6 +433,11 @@ void main() {
       expect(find.byKey(const Key('tp-scope')), findsNothing);
       expect(find.byKey(const Key('tp-reference')), findsNothing);
       expect(find.byKey(const Key('tp-add-evidence')), findsNothing);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('marking-notes')),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.byKey(const Key('marking-notes')), findsOneWidget);
       expect(store.tpJudgements, isEmpty);
     },
@@ -467,6 +472,11 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('marking-notes')),
+          150,
+          scrollable: find.byType(Scrollable).first,
+        );
         expect(find.byKey(const Key('marking-notes')), findsOneWidget);
         expect(find.byKey(const Key('tp-topic')), findsNothing);
         final save = find.byKey(const Key('marking-save'));

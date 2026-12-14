@@ -432,7 +432,7 @@ void main() {
           .first;
       await tap(assessment);
       expect(
-        find.text(language == 'ms' ? 'Apa seterusnya' : 'What to do next'),
+        find.text(language == 'ms' ? 'Kerja murid' : 'Pupil work'),
         findsOneWidget,
       );
       await capture('tasks');

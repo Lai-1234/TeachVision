@@ -18,9 +18,10 @@ import 'review_coordinator.dart';
 import '../teaching/workflow_help.dart';
 import 'assessment_setup.dart';
 import 'assessment_progress.dart';
+import 'assessment_reference.dart';
+import 'pupil_results_page.dart';
 import 'assessment_models.dart';
 import 'assessment_marking_page.dart';
-import 'combined_review_card.dart';
 import 'curriculum_catalog.dart';
 import 'evidence_repository.dart';
 import 'marks_import.dart';
@@ -211,30 +212,116 @@ class AssessmentDetailPage extends StatelessWidget {
           ),
         );
       }
-      final review = a.pupils.where((p) => needsTeacherReview(a, p.id)).firstOrNull;
-      final unmarked = a.pupils.where((p) => a.result(p.id).status == ResultStatus.unmarked).firstOrNull;
-      final next = review ?? unmarked;
+      final progress = AssessmentProgress(a);
+      final pending = a.pupils
+          .where(
+            (p) =>
+                a.result(p.id).status != ResultStatus.absent &&
+                (a.band(p.id) == ScoreBand.notAssessed ||
+                    a.result(p.id).marking['state'] != 'confirmed'),
+          )
+          .firstOrNull;
+      final unmarked = progress.unmarked > 0;
+      void mark() => assessmentPush(
+        context,
+        AssessmentMarkingPage(
+          store: store,
+          examId: a.id,
+          pupilId: (pending ?? a.pupils.first).id,
+        ),
+      );
+      void results() =>
+          assessmentPush(context, PupilResultsPage(store: store, examId: a.id));
+      final questions = referenceQuestions(store, a);
       return Scaffold(
-        appBar: AppBar(title: Text(a.name)),
+        appBar: AppBar(title: Text(_t(store, 'Assessment', 'Pentaksiran'))),
         body: TeachingPageBody(
           title: a.name,
-          subtitle:
-              '${store.classById(a.classId)?.name ?? ''}${a.studyGroupName == null ? '' : ' · ${a.studyGroupName}'} · ${a.pupils.length} ${_t(store, 'pupils', 'murid')} · /${a.maximum}',
+          subtitle: [
+            store.classById(a.classId)?.name ?? '',
+            if (a.studyGroupName != null) a.studyGroupName!,
+            '${a.pupils.length} ${_t(store, 'pupils', 'murid')}',
+            if (questions.isNotEmpty)
+              '${questions.length} ${_t(store, 'questions', 'soalan')}',
+            '${a.maximum} ${_t(store, 'marks', 'markah')}',
+          ].where((v) => v.isNotEmpty).join(' / '),
           children: [
-            teachingSection(_t(store, 'What to do next', 'Apa seterusnya')),
-            OutlinedButton.icon(
-              key: const Key('assessment-next-action'),
-              onPressed: () => assessmentPush(context, next == null
-                ? AssessmentAnalysisPage(store: store, initialId: id)
-                : AssessmentMarkingPage(store: store, examId: id, pupilId: next.id)),
-              icon: const Icon(Icons.arrow_forward, size: 18),
-              label: Text(review != null
-                ? _t(store, 'Review work by ${review.name}', 'Semak kerja ${review.name}')
-                : unmarked != null
-                ? _t(store, 'Mark work by ${unmarked.name}', 'Tanda kerja ${unmarked.name}')
-                : _t(store, 'View assessment results', 'Lihat keputusan pentaksiran')),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.event_outlined, size: 20),
+              title: Text(
+                a.dueAt == null
+                    ? _t(store, 'Set due date', 'Tetapkan tarikh akhir')
+                    : '${_t(store, 'Due', 'Tarikh akhir')} ${teachingDateTime(a.dueAt!)}',
+                style: const TextStyle(fontSize: 14),
+              ),
+              trailing: const Icon(Icons.chevron_right, size: 18),
+              onTap: () async {
+                final due = await pickTeachingDueDate(context, a.dueAt);
+                if (due != null) {
+                  await store.putAssessment(a.copyWith(dueAt: due));
+                }
+              },
             ),
+            Text(
+              '${_t(store, 'Marked pupils', 'Murid bermarkah')}: ${a.scoredCount}/${a.pupils.length}',
+              style: AppType.supporting,
+            ),
+            if (progress.absent > 0)
+              Text(
+                '${_t(store, 'Absent', 'Tidak hadir')}: ${progress.absent}',
+                style: AppType.supporting,
+              ),
             const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: Key(unmarked ? 'edit-marks' : 'assessment-view-results'),
+                onPressed: a.pupils.isEmpty
+                    ? null
+                    : unmarked
+                    ? mark
+                    : results,
+                icon: Icon(
+                  unmarked ? Icons.rate_review_outlined : Icons.people_outline,
+                ),
+                label: Text(
+                  unmarked
+                      ? _t(store, 'Mark pupil work', 'Tanda kerja murid')
+                      : _t(store, 'View results', 'Lihat keputusan'),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                key: Key(unmarked ? 'assessment-view-results' : 'edit-marks'),
+                onPressed: a.pupils.isEmpty
+                    ? null
+                    : unmarked
+                    ? results
+                    : mark,
+                icon: Icon(
+                  unmarked ? Icons.people_outline : Icons.rate_review_outlined,
+                ),
+                label: Text(
+                  unmarked
+                      ? _t(store, 'View results', 'Lihat keputusan')
+                      : _t(store, 'Mark pupil work', 'Tanda kerja murid'),
+                ),
+              ),
+            ),
+            TextButton(
+              key: const Key('bulk-marks'),
+              onPressed: () => assessmentPush(
+                context,
+                ResultsMethodPage(store: store, id: id),
+              ),
+              child: Text(
+                _t(store, 'Enter / import marks', 'Masukkan / import markah'),
+              ),
+            ),
             if (a.skillIds.isEmpty)
               OutlinedButton.icon(
                 onPressed: () => assessmentPush(
@@ -250,108 +337,112 @@ class AssessmentDetailPage extends StatelessWidget {
                   ),
                 ),
               ),
-            FilledButton.icon(
-              key: const Key('edit-marks'),
-              onPressed:a.pupils.isEmpty ? null : ()=>assessmentPush(context,AssessmentMarkingPage(store:store,examId:a.id,pupilId:(a.pupils.where((p)=>a.result(p.id).marking['state']!='confirmed' && a.result(p.id).status!=ResultStatus.absent).firstOrNull ?? a.pupils.first).id)),
-              icon:const Icon(Icons.rate_review_outlined),
-              label:Text(_t(store,'Mark pupil work','Tanda kerja murid')),
-            ),
-            TextButton(key:const Key('bulk-marks'),onPressed:()=>assessmentPush(context,ResultsMethodPage(store:store,id:id)),child:Text(_t(store,'Import or enter class marks','Import atau masukkan markah kelas'))),
-            Text(
-              '${_t(store, 'Created', 'Dicipta')}: ${teachingDateTime(a.createdAt)}',
-            ),
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-              icon: const Icon(Icons.event_outlined),
-              label: Text(
-                a.dueAt == null
-                    ? _t(store, 'Set due date', 'Tetapkan tarikh akhir')
-                    : '${_t(store, 'Due', 'Tarikh akhir')}: ${teachingDateTime(a.dueAt!)}',
-              ),
-              onPressed: () async {
-                final due = await pickTeachingDueDate(context, a.dueAt);
-                if (due != null) {
-                  await store.putAssessment(a.copyWith(dueAt: due));
-                }
-              },
-            ),
-            const SizedBox(height: 10),
-            ExpansionTile(
-              title: Text(
-                _t(
-                  store,
-                  'Confirmed assessment setup',
-                  'Persediaan pentaksiran disahkan',
+            const SizedBox(height: 12),
+            TeachingCard(
+              child: ExpansionTile(
+                key: const Key('assessment-setup-reference'),
+                tilePadding: EdgeInsets.zero,
+                title: Text(
+                  _t(store, 'Assessment setup', 'Persediaan pentaksiran'),
                 ),
-              ),
-              children: [
-                ListTile(
-                  title: Text(_t(store, 'Question paper', 'Kertas soalan')),
-                  subtitle: Text(a.paper?.name ?? a.paperText),
+                subtitle: Text(
+                  _t(store, 'Confirmed', 'Disahkan'),
+                  style: AppType.supporting,
                 ),
-                ListTile(
-                  title: Text(_t(store, 'Answer scheme', 'Skema jawapan')),
-                  subtitle: Text(a.scheme?.name ?? a.schemeText),
-                ),
-                ListTile(
-                  title: Text(_t(store, 'Maximum mark', 'Markah penuh')),
-                  subtitle: Text(a.maximum),
-                ),
-                ListTile(
-                  title: Text(_t(store, 'Curriculum scope', 'Skop kurikulum')),
-                  subtitle: Text(
-                    a.skillIds.isEmpty
-                        ? _t(
-                            store,
-                            'No standards selected',
-                            'Tiada standard dipilih',
-                          )
-                        : a.skillIds
-                              .map(
-                                (id) =>
-                                    curriculumSkill(
-                                      id,
-                                    )?.label(a.settings.language) ??
+                children: [
+                  for (final entry in [
+                    (_t(store, 'Question paper', 'Kertas soalan'), false),
+                    (_t(store, 'Answer scheme', 'Skema jawapan'), true),
+                    (
+                      _t(store, 'Marking reference', 'Rujukan pemarkahan'),
+                      true,
+                    ),
+                  ])
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(entry.$1),
+                      trailing: const Icon(Icons.chevron_right, size: 18),
+                      onTap: () => openMarkingReference(
+                        context,
+                        store,
+                        a,
+                        answers: entry.$2,
+                      ),
+                    ),
+                  ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    title: Text(
+                      _t(
+                        store,
+                        'Assessment information',
+                        'Maklumat pentaksiran',
+                      ),
+                    ),
+                    children: [
+                      Text(
+                        '${_t(store, 'Created', 'Dicipta')}: ${teachingDateTime(a.createdAt)}',
+                      ),
+                      Text(
+                        '${_t(store, 'Maximum mark', 'Markah penuh')}: ${a.maximum}',
+                      ),
+                      Text(
+                        a.skillIds
+                            .map(
+                              (id) =>
+                                  curriculumSkill(
                                     id,
-                              )
-                              .join('\n'),
+                                  )?.label(a.settings.language) ??
+                                  id,
+                            )
+                            .join('\n'),
+                      ),
+                    ],
                   ),
-                ),
-                for (final code
-                    in a.skillIds
-                        .map((id) => curriculumSkill(id)?.code.split('.').first)
-                        .whereType<String>()
-                        .toSet())
-                  TpDescriptorReference(
-                    topicCode: code,
-                    language: a.settings.language,
-                  ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: 16),
-            const SizedBox(height: 20),
-            teachingSection(
-              _t(store, 'Pupil work and remarks', 'Kerja dan catatan murid'),
-            ),
-            for (final p in a.pupils.where(
-              (p) => !requiredOnly || a.band(p.id) == ScoreBand.priority,
-            ))
-              ListTile(
-                title: Text(p.name),
-                subtitle: Text(
-                  a.result(p.id).status == ResultStatus.marked
-                      ? '${a.result(p.id).marks}/${a.maximum}'
-                      : _t(store, 'No mark recorded', 'Markah belum direkod'),
-                ),
-                onTap: () => assessmentPush(
-                  context,
-                  AssessmentMarkingPage(
-                    store: store,
-                    examId: id,
-                    pupilId: p.id,
-                  ),
-                ),
+            teachingSection(_t(store, 'Pupil work', 'Kerja murid')),
+            TeachingCard(
+              child: Column(
+                children: [
+                  for (final p in a.pupils.where(
+                    (p) => !requiredOnly || a.band(p.id) == ScoreBand.priority,
+                  ))
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(p.name, style: const TextStyle(fontSize: 15)),
+                      subtitle: needsTeacherReview(a, p.id)
+                          ? Text(
+                              _t(store, 'Review needed', 'Perlu disemak'),
+                              style: AppType.supporting,
+                            )
+                          : null,
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            a.result(p.id).status == ResultStatus.absent
+                                ? _t(store, 'Absent', 'Tidak hadir')
+                                : a.result(p.id).marks == null
+                                ? _t(store, 'Not marked', 'Belum ditanda')
+                                : '${a.result(p.id).marks}/${a.maximum}',
+                          ),
+                          const Icon(Icons.chevron_right, size: 18),
+                        ],
+                      ),
+                      onTap: () => assessmentPush(
+                        context,
+                        AssessmentMarkingPage(
+                          store: store,
+                          examId: a.id,
+                          pupilId: p.id,
+                        ),
+                      ),
+                    ),
+                ],
               ),
+            ),
           ],
         ),
       );
@@ -1694,7 +1785,7 @@ class _AssessmentAnalysisPageState extends State<AssessmentAnalysisPage> {
             ? null
             : AppBar(title: Text(_t(s, 'Analysis', 'Analisis'))),
         body: TeachingPageBody(
-          title: _t(s, 'Analysis', 'Analisis'),
+          title: '',
           subtitle: '',
           children: [
             if (a == null)
@@ -1708,18 +1799,18 @@ class _AssessmentAnalysisPageState extends State<AssessmentAnalysisPage> {
                 ),
               ),
             if (a != null) ...[
-              for (final pupil in a.pupils.where(
-                (p) => a.result(p.id).marking.isNotEmpty,
-              ))
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: CombinedReviewCard(
+              OutlinedButton.icon(
+                onPressed: () => assessmentPush(
+                  context,
+                  PupilResultsPage(
                     store: s,
                     examId: a.id,
-                    pupilId: pupil.id,
-                    expanded: pupil.id == widget.focusPupilId,
+                    focusPupilId: widget.focusPupilId,
                   ),
                 ),
+                icon: const Icon(Icons.people_outline),
+                label: Text(_t(s, 'View results', 'Lihat keputusan')),
+              ),
               ExpansionTile(
                 key: ValueKey('misconception-book-${a.id}'),
                 title: Text(_t(s, 'Misconception book', 'Buku miskonsepsi')),

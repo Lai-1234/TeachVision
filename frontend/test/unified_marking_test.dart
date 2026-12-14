@@ -329,7 +329,7 @@ void main() {
     );
   });
   testWidgets(
-    'one marking form saves to analysis then requires explicit teacher confirmation',
+    'one marking form saves in place then requires explicit teacher confirmation',
     (tester) async {
       final s = await markingFixture();
       tester.view.physicalSize = const Size(390, 844);
@@ -374,7 +374,7 @@ void main() {
       await tester.ensureVisible(save);
       await tester.tap(save);
       await tester.pumpAndSettle();
-      expect(find.byType(AssessmentAnalysisPage), findsOneWidget);
+      expect(find.byType(AssessmentMarkingPage), findsOneWidget);
       expect(s.tpJudgements, isEmpty);
       final checked = find.byKey(const Key('combined-reviewed-a'));
       await tester.scrollUntilVisible(
@@ -383,10 +383,16 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       await tester.ensureVisible(checked);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(checked);
+      await tester.pumpAndSettle();
       await tester.tap(checked);
       await tester.pumpAndSettle();
       final confirm = find.byKey(const Key('combined-confirm-a'));
       await tester.ensureVisible(confirm);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(confirm);
+      await tester.pumpAndSettle();
       await tester.tap(confirm);
       await tester.pumpAndSettle();
       expect(s.tpJudgements.single.level, 3);

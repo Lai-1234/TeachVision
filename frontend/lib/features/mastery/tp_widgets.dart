@@ -88,7 +88,6 @@ class TpDescriptorReference extends StatelessWidget {
               title: Text('TP$level'),
               subtitle: Text(topic.descriptor(level, language)),
             ),
-          Text(topic.reference),
         ] else ...[
           Text(
             ms
@@ -96,17 +95,7 @@ class TpDescriptorReference extends StatelessWidget {
                 : 'Overall judgement includes content, process skills, attitudes and values. Review the applicable DSKP descriptors and varied evidence over time; do not average topic TPs or convert percentages into TP.',
           ),
           const SizedBox(height: 8),
-          const SelectableText(overallTpReference),
         ],
-        const SizedBox(height: 8),
-        Text(
-          ms
-              ? 'Ringkasan aplikasi; semak DSKP asal bagi deskriptor penuh.'
-              : 'App paraphrases; check the original DSKP for the complete descriptors.',
-        ),
-        const SizedBox(height: 8),
-        const SelectableText(pbsGuideUrl),
-        const SizedBox(height: 8),
       ],
     );
   }
@@ -155,6 +144,55 @@ class TpInformation extends StatelessWidget {
               : 'Open an assessment to review its summary and record a judgement for its skills.',
         ),
       ],
+    ),
+  );
+}
+
+class TpDescriptorHelp extends StatelessWidget {
+  const TpDescriptorHelp({
+    super.key,
+    required this.skillIds,
+    required this.language,
+  });
+  final List<String> skillIds;
+  final String language;
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: language == 'ms' ? 'Deskriptor TP' : 'TP descriptors',
+    icon: const Icon(Icons.help_outline, size: 20),
+    onPressed: () => showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(language == 'ms' ? 'Pertimbangan TP' : 'TP judgement'),
+        content: SizedBox(
+          width: 520,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final code
+                    in skillIds
+                        .map((id) => curriculumSkill(id)?.code.split('.').first)
+                        .whereType<String>()
+                        .toSet())
+                  TpDescriptorReference(topicCode: code, language: language),
+                if (skillIds.isEmpty)
+                  Text(
+                    language == 'ms'
+                        ? 'Tetapkan kemahiran pentaksiran dahulu.'
+                        : 'Set the assessment skills first.',
+                  ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(language == 'ms' ? 'Tutup' : 'Close'),
+          ),
+        ],
+      ),
     ),
   );
 }

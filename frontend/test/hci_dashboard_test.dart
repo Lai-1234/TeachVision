@@ -354,10 +354,16 @@ void main() {
     expect(tester.getSize(header).height, 48);
     await tester.tap(find.byKey(const Key('home-assessment-long')));
     await tester.pumpAndSettle();
-    expect(find.text('What to do next'), findsOneWidget);
-    expect(find.text('Review work by Aina'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('assessment-next-action')));
+    expect(find.text('Assessment'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('edit-marks')));
+
+    await tester.tap(find.byKey(const Key('edit-marks')));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('marking-notes')),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.byKey(const Key('marking-notes')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
