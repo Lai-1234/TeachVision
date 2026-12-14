@@ -53,3 +53,5 @@ flutter:
     - assets/applogo.png
     - assets/demo/
     - assets/fonts/
+    - assets/teaching_packs/year6/
+    - assets/teaching_packs/year6/illustrations/

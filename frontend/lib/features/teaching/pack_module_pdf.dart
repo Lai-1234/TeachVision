@@ -78,6 +78,20 @@ Future<Uint8List> buildPackComponentPdf(
     text('Name: __________________  Class: __________  Date: __________');
   }
   text(component['body'] as String);
+  if (component['visualSketch'] is String) {
+    text(component['visualSketch'] as String);
+  }
+  for (final image in component['illustrations'] as List? ?? []) {
+    final data = await rootBundle.load(image['asset'] as String);
+    blocks.add(
+      pw.Image(
+        pw.MemoryImage(data.buffer.asUint8List()),
+        height: 240,
+        fit: pw.BoxFit.contain,
+      ),
+    );
+    text(image['caption'] as String);
+  }
   for (final activity in component['activities'] as List) {
     text("${activity['minutes']} min - ${activity['title']}", bold: true);
     text(activity['description'] as String);

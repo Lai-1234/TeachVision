@@ -1,0 +1,2418 @@
+{
+  "status": "passed",
+  "check_count": 480,
+  "pack_count": 38,
+  "source_sha256": {
+    "C:\\Users\\laisi\\obsidian\\FYP2\\A_Source\\policy\\DSKP_KSSR_Matematik_Tahun6_BM_2021.pdf": "e48576169c12cc9666675770432a425e573686a331fba6bcd7f01e33787476a9",
+    "C:\\Users\\laisi\\obsidian\\FYP2\\A_Source\\policy\\DSKP_KSSR_Matematik_Tahun6_BI_2022.pdf": "afa923f7e53bd6e64801eb17457943c60b9050ab40a023223a99e7731ea15859"
+  },
+  "checks": [
+    {
+      "check": "fraction 3/4 / (1/8)",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": "fraction 3/2 / (3/4)",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "fraction 3/4 / 2",
+      "result": "pass",
+      "value": "3/8"
+    },
+    {
+      "check": "fraction 1/2 / (1/4)",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "fraction 2 / (2/5)",
+      "result": "pass",
+      "value": "5"
+    },
+    {
+      "check": "fraction 3/4 / 3",
+      "result": "pass",
+      "value": "1/4"
+    },
+    {
+      "check": "fraction 5/4 / (1/2)",
+      "result": "pass",
+      "value": "5/2"
+    },
+    {
+      "check": "fraction 9/4 / (3/4)",
+      "result": "pass",
+      "value": "3"
+    },
+    {
+      "check": "fraction 2/3 / 4",
+      "result": "pass",
+      "value": "1/6"
+    },
+    {
+      "check": "fraction 3/2 / (1/4)",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": "fraction 4/5 / 2",
+      "result": "pass",
+      "value": "2/5"
+    },
+    {
+      "check": "fraction 1/2 / (3/4)",
+      "result": "pass",
+      "value": "2/3"
+    },
+    {
+      "check": "fraction 3/4 / (3/2)",
+      "result": "pass",
+      "value": "1/2"
+    },
+    {
+      "check": "fraction 3/2 / (5/4)",
+      "result": "pass",
+      "value": "6/5"
+    },
+    {
+      "check": "(2.5+.75)*2",
+      "result": "pass",
+      "value": "6.50"
+    },
+    {
+      "check": "2.4/4",
+      "result": "pass",
+      "value": "0.6"
+    },
+    {
+      "check": "2+.5*3",
+      "result": "pass",
+      "value": "3.5"
+    },
+    {
+      "check": "(2+.5)*3",
+      "result": "pass",
+      "value": "7.5"
+    },
+    {
+      "check": "3.5-1.25",
+      "result": "pass",
+      "value": "2.25"
+    },
+    {
+      "check": "(1.2+.3)/3",
+      "result": "pass",
+      "value": "0.5"
+    },
+    {
+      "check": "1.7+.8",
+      "result": "pass",
+      "value": "2.5"
+    },
+    {
+      "check": "4-.5*3",
+      "result": "pass",
+      "value": "2.5"
+    },
+    {
+      "check": ".3*5-.25",
+      "result": "pass",
+      "value": "1.25"
+    },
+    {
+      "check": "(2-.5)*2",
+      "result": "pass",
+      "value": "3.0"
+    },
+    {
+      "check": ".7*3",
+      "result": "pass",
+      "value": "2.1"
+    },
+    {
+      "check": "(2.5-.75)/5",
+      "result": "pass",
+      "value": "0.35"
+    },
+    {
+      "check": "1.2/3",
+      "result": "pass",
+      "value": "0.4"
+    },
+    {
+      "check": "3/6",
+      "result": "pass",
+      "value": "0.5"
+    },
+    {
+      "check": "2.8-.6",
+      "result": "pass",
+      "value": "2.2"
+    },
+    {
+      "check": "(4-1)/6",
+      "result": "pass",
+      "value": "0.5"
+    },
+    {
+      "check": "3.6/4",
+      "result": "pass",
+      "value": "0.9"
+    },
+    {
+      "check": ".4*.3",
+      "result": "pass",
+      "value": "0.12"
+    },
+    {
+      "check": "1.25*.6",
+      "result": "pass",
+      "value": "0.750"
+    },
+    {
+      "check": ".2*.5",
+      "result": "pass",
+      "value": "0.10"
+    },
+    {
+      "check": ".6*.5",
+      "result": "pass",
+      "value": "0.30"
+    },
+    {
+      "check": ".7*.2",
+      "result": "pass",
+      "value": "0.14"
+    },
+    {
+      "check": "1.2*.4",
+      "result": "pass",
+      "value": "0.48"
+    },
+    {
+      "check": "2.5*1.2",
+      "result": "pass",
+      "value": "3.00"
+    },
+    {
+      "check": ".15*.3",
+      "result": "pass",
+      "value": "0.045"
+    },
+    {
+      "check": "1.5*.8",
+      "result": "pass",
+      "value": "1.20"
+    },
+    {
+      "check": ".25*.6",
+      "result": "pass",
+      "value": "0.150"
+    },
+    {
+      "check": ".9*.4",
+      "result": "pass",
+      "value": "0.36"
+    },
+    {
+      "check": "1.25*.4",
+      "result": "pass",
+      "value": "0.500"
+    },
+    {
+      "check": "2.4/.6",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": ".375/.5",
+      "result": "pass",
+      "value": "0.75"
+    },
+    {
+      "check": "1/.2",
+      "result": "pass",
+      "value": "5"
+    },
+    {
+      "check": ".9/.3",
+      "result": "pass",
+      "value": "3"
+    },
+    {
+      "check": "1.8/.3",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": "3.6/1.2",
+      "result": "pass",
+      "value": "3"
+    },
+    {
+      "check": ".48/.6",
+      "result": "pass",
+      "value": "0.8"
+    },
+    {
+      "check": ".125/.5",
+      "result": "pass",
+      "value": "0.25"
+    },
+    {
+      "check": "2.25/1.5",
+      "result": "pass",
+      "value": "1.5"
+    },
+    {
+      "check": ".084/.4",
+      "result": "pass",
+      "value": "0.21"
+    },
+    {
+      "check": "4.2/.7",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": ".675/.9",
+      "result": "pass",
+      "value": "0.75"
+    },
+    {
+      "check": "1.35*100",
+      "result": "pass",
+      "value": "135.00"
+    },
+    {
+      "check": "225/100",
+      "result": "pass",
+      "value": "2.25"
+    },
+    {
+      "check": "1.6*100",
+      "result": "pass",
+      "value": "160.0"
+    },
+    {
+      "check": "2.75*100",
+      "result": "pass",
+      "value": "275.00"
+    },
+    {
+      "check": "180/100",
+      "result": "pass",
+      "value": "1.8"
+    },
+    {
+      "check": "312.5/100",
+      "result": "pass",
+      "value": "3.125"
+    },
+    {
+      "check": "1.08*100",
+      "result": "pass",
+      "value": "108.00"
+    },
+    {
+      "check": "250/100",
+      "result": "pass",
+      "value": "2.5"
+    },
+    {
+      "check": "1.45*100",
+      "result": "pass",
+      "value": "145.00"
+    },
+    {
+      "check": "325/100",
+      "result": "pass",
+      "value": "3.25"
+    },
+    {
+      "check": "125+37.5",
+      "result": "pass",
+      "value": "162.5"
+    },
+    {
+      "check": "150-62.5",
+      "result": "pass",
+      "value": "87.5"
+    },
+    {
+      "check": "60+55",
+      "result": "pass",
+      "value": "115"
+    },
+    {
+      "check": "200-85",
+      "result": "pass",
+      "value": "115"
+    },
+    {
+      "check": "75.5+24.5",
+      "result": "pass",
+      "value": "100.0"
+    },
+    {
+      "check": "130-12.5",
+      "result": "pass",
+      "value": "117.5"
+    },
+    {
+      "check": "112.5+37.5",
+      "result": "pass",
+      "value": "150.0"
+    },
+    {
+      "check": "175-62.5",
+      "result": "pass",
+      "value": "112.5"
+    },
+    {
+      "check": "80+65",
+      "result": "pass",
+      "value": "145"
+    },
+    {
+      "check": "160-27.5",
+      "result": "pass",
+      "value": "132.5"
+    },
+    {
+      "check": "1.25*2.4",
+      "result": "pass",
+      "value": "3.000"
+    },
+    {
+      "check": "3.6/2.4*100",
+      "result": "pass",
+      "value": "150.0"
+    },
+    {
+      "check": "3.6/1.5",
+      "result": "pass",
+      "value": "2.4"
+    },
+    {
+      "check": ".125*1.6",
+      "result": "pass",
+      "value": "0.2000"
+    },
+    {
+      "check": "1.5*1.2",
+      "result": "pass",
+      "value": "1.80"
+    },
+    {
+      "check": ".625*2.4",
+      "result": "pass",
+      "value": "1.5000"
+    },
+    {
+      "check": "2.7/1.8*100",
+      "result": "pass",
+      "value": "150.0"
+    },
+    {
+      "check": "3/1.25",
+      "result": "pass",
+      "value": "2.4"
+    },
+    {
+      "check": "1.125*4.8",
+      "result": "pass",
+      "value": "5.4000"
+    },
+    {
+      "check": "4.5/3.6*100",
+      "result": "pass",
+      "value": "125.00"
+    },
+    {
+      "check": "1.75*2.4",
+      "result": "pass",
+      "value": "4.200"
+    },
+    {
+      "check": "2.8/1.4",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": ".5+.75/3",
+      "result": "pass",
+      "value": "0.75"
+    },
+    {
+      "check": "(1.2+.8)/.5",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "3-.5*4",
+      "result": "pass",
+      "value": "1.0"
+    },
+    {
+      "check": "(3-.5)*4",
+      "result": "pass",
+      "value": "10.0"
+    },
+    {
+      "check": "4+.5*6",
+      "result": "pass",
+      "value": "7.0"
+    },
+    {
+      "check": "(4+.5)*6",
+      "result": "pass",
+      "value": "27.0"
+    },
+    {
+      "check": "2-.75/3",
+      "result": "pass",
+      "value": "1.75"
+    },
+    {
+      "check": "(.5+.25)/3",
+      "result": "pass",
+      "value": "0.25"
+    },
+    {
+      "check": "1.5+.6/.3",
+      "result": "pass",
+      "value": "3.5"
+    },
+    {
+      "check": "(2-.5)*4",
+      "result": "pass",
+      "value": "6.0"
+    },
+    {
+      "check": "5-.4*3",
+      "result": "pass",
+      "value": "3.8"
+    },
+    {
+      "check": "(.75+.25)/2",
+      "result": "pass",
+      "value": "0.50"
+    },
+    {
+      "check": "(3-3*.25)/.25",
+      "result": "pass",
+      "value": "9"
+    },
+    {
+      "check": "1.5/.25",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": "2.4*.5/.3",
+      "result": "pass",
+      "value": "4.0"
+    },
+    {
+      "check": "2.4/.6",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "2.5/.5",
+      "result": "pass",
+      "value": "5"
+    },
+    {
+      "check": "4*(1-.25)",
+      "result": "pass",
+      "value": "3.00"
+    },
+    {
+      "check": "(2-2*.25)/.3",
+      "result": "pass",
+      "value": "5.0"
+    },
+    {
+      "check": "1.5/3",
+      "result": "pass",
+      "value": "0.5"
+    },
+    {
+      "check": "3.2*1.25",
+      "result": "pass",
+      "value": "4.000"
+    },
+    {
+      "check": "1.75/.25",
+      "result": "pass",
+      "value": "7"
+    },
+    {
+      "check": "200*.9-5",
+      "result": "pass",
+      "value": "175.0"
+    },
+    {
+      "check": "100-80",
+      "result": "pass",
+      "value": "20"
+    },
+    {
+      "check": "80-70",
+      "result": "pass",
+      "value": "10"
+    },
+    {
+      "check": "100*1.05",
+      "result": "pass",
+      "value": "105.00"
+    },
+    {
+      "check": "200*.03",
+      "result": "pass",
+      "value": "6.00"
+    },
+    {
+      "check": "500*.04",
+      "result": "pass",
+      "value": "20.00"
+    },
+    {
+      "check": "60-45",
+      "result": "pass",
+      "value": "15"
+    },
+    {
+      "check": "70+10",
+      "result": "pass",
+      "value": "80"
+    },
+    {
+      "check": "150*.8-5",
+      "result": "pass",
+      "value": "115.0"
+    },
+    {
+      "check": "400*.025",
+      "result": "pass",
+      "value": "10.000"
+    },
+    {
+      "check": "800*.03",
+      "result": "pass",
+      "value": "24.00"
+    },
+    {
+      "check": "50+12",
+      "result": "pass",
+      "value": "62"
+    },
+    {
+      "check": "240*.9*1.05",
+      "result": "pass",
+      "value": "226.800"
+    },
+    {
+      "check": "90+18",
+      "result": "pass",
+      "value": "108"
+    },
+    {
+      "check": "300*.85-10",
+      "result": "pass",
+      "value": "245.00"
+    },
+    {
+      "check": "800-600",
+      "result": "pass",
+      "value": "200"
+    },
+    {
+      "check": "500-350",
+      "result": "pass",
+      "value": "150"
+    },
+    {
+      "check": "900-700",
+      "result": "pass",
+      "value": "200"
+    },
+    {
+      "check": "240*.9+12",
+      "result": "pass",
+      "value": "228.0"
+    },
+    {
+      "check": "300-228",
+      "result": "pass",
+      "value": "72"
+    },
+    {
+      "check": "500-180-80",
+      "result": "pass",
+      "value": "240"
+    },
+    {
+      "check": "100*.8",
+      "result": "pass",
+      "value": "80.0"
+    },
+    {
+      "check": "90-15+8",
+      "result": "pass",
+      "value": "83"
+    },
+    {
+      "check": "200-150-15",
+      "result": "pass",
+      "value": "35"
+    },
+    {
+      "check": "120-20",
+      "result": "pass",
+      "value": "100"
+    },
+    {
+      "check": "75-60",
+      "result": "pass",
+      "value": "15"
+    },
+    {
+      "check": "500*.02",
+      "result": "pass",
+      "value": "10.00"
+    },
+    {
+      "check": "200*.85+10",
+      "result": "pass",
+      "value": "180.00"
+    },
+    {
+      "check": "250-180",
+      "result": "pass",
+      "value": "70"
+    },
+    {
+      "check": "600-400-150",
+      "result": "pass",
+      "value": "50"
+    },
+    {
+      "check": "180*.9+8",
+      "result": "pass",
+      "value": "170.0"
+    },
+    {
+      "check": "400-125-75",
+      "result": "pass",
+      "value": "200"
+    },
+    {
+      "check": "3.5*.2",
+      "result": "pass",
+      "value": "0.70"
+    },
+    {
+      "check": "1.2/.2",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": "1.5*2",
+      "result": "pass",
+      "value": "3.0"
+    },
+    {
+      "check": "3*.8",
+      "result": "pass",
+      "value": "2.4"
+    },
+    {
+      "check": "4*.3",
+      "result": "pass",
+      "value": "1.2"
+    },
+    {
+      "check": "2*1.5",
+      "result": "pass",
+      "value": "3.0"
+    },
+    {
+      "check": "2*.9",
+      "result": "pass",
+      "value": "1.8"
+    },
+    {
+      "check": "1.5/.25",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": "1.2*2.5",
+      "result": "pass",
+      "value": "3.00"
+    },
+    {
+      "check": "2.5*.4",
+      "result": "pass",
+      "value": "1.00"
+    },
+    {
+      "check": "2/.8",
+      "result": "pass",
+      "value": "2.5"
+    },
+    {
+      "check": "6*.15",
+      "result": "pass",
+      "value": "0.90"
+    },
+    {
+      "check": "10/4",
+      "result": "pass",
+      "value": "2.5"
+    },
+    {
+      "check": "10*.7",
+      "result": "pass",
+      "value": "7.0"
+    },
+    {
+      "check": "90-35",
+      "result": "pass",
+      "value": "55"
+    },
+    {
+      "check": "180-65",
+      "result": "pass",
+      "value": "115"
+    },
+    {
+      "check": "135-45",
+      "result": "pass",
+      "value": "90"
+    },
+    {
+      "check": "180-110",
+      "result": "pass",
+      "value": "70"
+    },
+    {
+      "check": "(5-1)*2",
+      "result": "pass",
+      "value": "8"
+    },
+    {
+      "check": "(5-2)*2",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": "(6-2)*.5",
+      "result": "pass",
+      "value": "2.0"
+    },
+    {
+      "check": "(4-1)*.5",
+      "result": "pass",
+      "value": "1.5"
+    },
+    {
+      "check": "(4-1)*2",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": "(7-2)*1",
+      "result": "pass",
+      "value": "5"
+    },
+    {
+      "check": "(6-2)*3",
+      "result": "pass",
+      "value": "12"
+    },
+    {
+      "check": "(5-3)*3",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": "(5-1)*.5",
+      "result": "pass",
+      "value": "2.0"
+    },
+    {
+      "check": "(6-2)*.5",
+      "result": "pass",
+      "value": "2.0"
+    },
+    {
+      "check": "(7-2)*2",
+      "result": "pass",
+      "value": "10"
+    },
+    {
+      "check": "(4-1)*2",
+      "result": "pass",
+      "value": "6"
+    },
+    {
+      "check": "8/2*3",
+      "result": "pass",
+      "value": "12"
+    },
+    {
+      "check": "25/5*2",
+      "result": "pass",
+      "value": "10"
+    },
+    {
+      "check": "25/5*3",
+      "result": "pass",
+      "value": "15"
+    },
+    {
+      "check": "24/4*3",
+      "result": "pass",
+      "value": "18"
+    },
+    {
+      "check": "12/3*2",
+      "result": "pass",
+      "value": "8"
+    },
+    {
+      "check": "30/5*4",
+      "result": "pass",
+      "value": "24"
+    },
+    {
+      "check": "20/5*2",
+      "result": "pass",
+      "value": "8"
+    },
+    {
+      "check": "42/7*3",
+      "result": "pass",
+      "value": "18"
+    },
+    {
+      "check": "42/7*4",
+      "result": "pass",
+      "value": "24"
+    },
+    {
+      "check": "40/8*3",
+      "result": "pass",
+      "value": "15"
+    },
+    {
+      "check": "40/8*5",
+      "result": "pass",
+      "value": "25"
+    },
+    {
+      "check": "18/3*4",
+      "result": "pass",
+      "value": "24"
+    },
+    {
+      "check": "35/5*2",
+      "result": "pass",
+      "value": "14"
+    },
+    {
+      "check": "35/5*3",
+      "result": "pass",
+      "value": "21"
+    },
+    {
+      "check": "30/5*2",
+      "result": "pass",
+      "value": "12"
+    },
+    {
+      "check": "((4-1)+(3-1))*2",
+      "result": "pass",
+      "value": "10"
+    },
+    {
+      "check": "28/7*3",
+      "result": "pass",
+      "value": "12"
+    },
+    {
+      "check": "28/7*4",
+      "result": "pass",
+      "value": "16"
+    },
+    {
+      "check": "24/3",
+      "result": "pass",
+      "value": "8"
+    },
+    {
+      "check": "24/3*2",
+      "result": "pass",
+      "value": "16"
+    },
+    {
+      "check": "15/3*2",
+      "result": "pass",
+      "value": "10"
+    },
+    {
+      "check": "((6-2)+(4-1))*2",
+      "result": "pass",
+      "value": "14"
+    },
+    {
+      "check": "((4-1)+(5-1))*.5",
+      "result": "pass",
+      "value": "3.5"
+    },
+    {
+      "check": "35/7*2",
+      "result": "pass",
+      "value": "10"
+    },
+    {
+      "check": "35/7*5",
+      "result": "pass",
+      "value": "25"
+    },
+    {
+      "check": "((3-1)+(5-2))*3",
+      "result": "pass",
+      "value": "15"
+    },
+    {
+      "check": "49/7*4",
+      "result": "pass",
+      "value": "28"
+    },
+    {
+      "check": "49/7*3",
+      "result": "pass",
+      "value": "21"
+    },
+    {
+      "check": "ratio 10:15",
+      "result": "pass",
+      "value": "(2, 3)"
+    },
+    {
+      "check": "ratio 18:12",
+      "result": "pass",
+      "value": "(3, 2)"
+    },
+    {
+      "check": "ratio 24:36",
+      "result": "pass",
+      "value": "(2, 3)"
+    },
+    {
+      "check": "ratio 14:21",
+      "result": "pass",
+      "value": "(2, 3)"
+    },
+    {
+      "check": "ratio 150:100",
+      "result": "pass",
+      "value": "(3, 2)"
+    },
+    {
+      "check": "ratio 200:50",
+      "result": "pass",
+      "value": "(4, 1)"
+    },
+    {
+      "check": "ratio 9:15",
+      "result": "pass",
+      "value": "(3, 5)"
+    },
+    {
+      "check": "prime 2",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "prime 11",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "prime 13",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "prime 17",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "prime 19",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "prime 23",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "prime 29",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "prime 31",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "prime 9",
+      "result": "pass",
+      "value": "False"
+    },
+    {
+      "check": "prime 15",
+      "result": "pass",
+      "value": "False"
+    },
+    {
+      "check": "prime 21",
+      "result": "pass",
+      "value": "False"
+    },
+    {
+      "check": "prime 27",
+      "result": "pass",
+      "value": "False"
+    },
+    {
+      "check": "prime 35",
+      "result": "pass",
+      "value": "False"
+    },
+    {
+      "check": "prime 49",
+      "result": "pass",
+      "value": "False"
+    },
+    {
+      "check": "regular polygon 3",
+      "result": "pass",
+      "value": "60"
+    },
+    {
+      "check": "regular polygon 4",
+      "result": "pass",
+      "value": "90"
+    },
+    {
+      "check": "regular polygon 5",
+      "result": "pass",
+      "value": "108"
+    },
+    {
+      "check": "regular polygon 6",
+      "result": "pass",
+      "value": "120"
+    },
+    {
+      "check": "regular polygon 8",
+      "result": "pass",
+      "value": "135"
+    },
+    {
+      "check": "heptagon rounded to 0.1 degree",
+      "result": "pass",
+      "value": "128.6"
+    },
+    {
+      "check": "pie angles total24",
+      "result": "pass",
+      "value": "[Fraction(180, 1), Fraction(90, 1), Fraction(45, 1), Fraction(45, 1)]"
+    },
+    {
+      "check": "pie counts total24",
+      "result": "pass",
+      "value": "24"
+    },
+    {
+      "check": "pie angles total32",
+      "result": "pass",
+      "value": "[Fraction(180, 1), Fraction(90, 1), Fraction(45, 1), Fraction(45, 1)]"
+    },
+    {
+      "check": "pie counts total32",
+      "result": "pass",
+      "value": "32"
+    },
+    {
+      "check": "pie angles total40",
+      "result": "pass",
+      "value": "[Fraction(180, 1), Fraction(90, 1), Fraction(45, 1), Fraction(45, 1)]"
+    },
+    {
+      "check": "pie counts total40",
+      "result": "pass",
+      "value": "40"
+    },
+    {
+      "check": "pie angles total48",
+      "result": "pass",
+      "value": "[Fraction(180, 1), Fraction(90, 1), Fraction(45, 1), Fraction(45, 1)]"
+    },
+    {
+      "check": "pie counts total48",
+      "result": "pass",
+      "value": "48"
+    },
+    {
+      "check": "pie angles total56",
+      "result": "pass",
+      "value": "[Fraction(180, 1), Fraction(90, 1), Fraction(45, 1), Fraction(45, 1)]"
+    },
+    {
+      "check": "pie counts total56",
+      "result": "pass",
+      "value": "56"
+    },
+    {
+      "check": "48 largest-smallest",
+      "result": "pass",
+      "value": "18"
+    },
+    {
+      "check": "56 90 and45 quantities",
+      "result": "pass",
+      "value": "21"
+    },
+    {
+      "check": "D22:30 +4h",
+      "result": "pass",
+      "value": "1590"
+    },
+    {
+      "check": "B20:00 +4h",
+      "result": "pass",
+      "value": "1440"
+    },
+    {
+      "check": "A01:15 -3h",
+      "result": "pass",
+      "value": "-105"
+    },
+    {
+      "check": "M23:30 +3h",
+      "result": "pass",
+      "value": "1590"
+    },
+    {
+      "check": "P02:00 -2h",
+      "result": "pass",
+      "value": "0"
+    },
+    {
+      "check": "20:00 +6h flight +2h zone",
+      "result": "pass",
+      "value": "1680"
+    },
+    {
+      "check": "09:00 +4h flight -3h zone",
+      "result": "pass",
+      "value": "600"
+    },
+    {
+      "check": "23:00 +2h flight +3h zone",
+      "result": "pass",
+      "value": "1680"
+    },
+    {
+      "check": "21:30 +5h flight -2h zone",
+      "result": "pass",
+      "value": "1470"
+    },
+    {
+      "check": "18:00 +4h flight +2h zone",
+      "result": "pass",
+      "value": "1440"
+    },
+    {
+      "check": "14:20 +3h zone +50min",
+      "result": "pass",
+      "value": "1090"
+    },
+    {
+      "check": "38 unique packs",
+      "result": "pass",
+      "value": "38"
+    },
+    {
+      "check": "all mapped standards covered",
+      "result": "pass",
+      "value": "{'8.2.2', '6.2.1', '1.2.1', '1.1.1', '7.3.1', '6.1.2', '7.1.1', '7.4.1', '1.1.5', '7.2.1', '3.2.1', '3.3.1', '6.2.2', '2.3.2', '1.4.1', '4.1.1', '2.5.1', '8.3.1', '2.3.3', '4.2.1', '1.1.4', '2.1.1', '8.1.1', '8.2.1', '5.1.1', '1.3.1', '6.1.1', '3.2.2', '2.2.2', '3.1.2', '4.1.2', '2.2.1', '1.1.3', '6.3.1', '2.3.1', '1.1.2', '2.4.1', '3.1.1'}"
+    },
+    {
+      "check": "lesson minutes",
+      "result": "pass",
+      "value": "60"
+    },
+    {
+      "check": "source code 1.1.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "1.1.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "1.1.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 1.1.2",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "1.1.2 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.2 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "1.1.2 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.2 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.2 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 1.1.3",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "1.1.3 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.3 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "1.1.3 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.3 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.3 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 1.1.4",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "1.1.4 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.4 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "1.1.4 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.4 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.4 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 1.1.5",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "1.1.5 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.5 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "1.1.5 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.5 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.1.5 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 1.2.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "1.2.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.2.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "1.2.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.2.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.2.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 1.3.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "1.3.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.3.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "1.3.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.3.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.3.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 1.4.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "1.4.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.4.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "1.4.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.4.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "1.4.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 2.1.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "2.1.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.1.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "2.1.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.1.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.1.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 2.2.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "2.2.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.2.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "2.2.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.2.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.2.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 2.2.2",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "2.2.2 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.2.2 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "2.2.2 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.2.2 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.2.2 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 2.3.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "2.3.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.3.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "2.3.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.3.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.3.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 2.3.2",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "2.3.2 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.3.2 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "2.3.2 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.3.2 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.3.2 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 2.3.3",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "2.3.3 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.3.3 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "2.3.3 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.3.3 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.3.3 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 2.4.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "2.4.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.4.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "2.4.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.4.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.4.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 2.5.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "2.5.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.5.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "2.5.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.5.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "2.5.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 3.1.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "3.1.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.1.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "3.1.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.1.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.1.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 3.1.2",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "3.1.2 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.1.2 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "3.1.2 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.1.2 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.1.2 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 3.2.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "3.2.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.2.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "3.2.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.2.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.2.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 3.2.2",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "3.2.2 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.2.2 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "3.2.2 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.2.2 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.2.2 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 3.3.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "3.3.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.3.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "3.3.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.3.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "3.3.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 4.1.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "4.1.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "4.1.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "4.1.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "4.1.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "4.1.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 4.1.2",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "4.1.2 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "4.1.2 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "4.1.2 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "4.1.2 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "4.1.2 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 4.2.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "4.2.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "4.2.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "4.2.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "4.2.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "4.2.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 5.1.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "5.1.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "5.1.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "5.1.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "5.1.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "5.1.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 6.1.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "6.1.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.1.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "6.1.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.1.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.1.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 6.1.2",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "6.1.2 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.1.2 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "6.1.2 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.1.2 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.1.2 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 6.2.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "6.2.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.2.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "6.2.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.2.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.2.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 6.2.2",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "6.2.2 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.2.2 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "6.2.2 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.2.2 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.2.2 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 6.3.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "6.3.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.3.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "6.3.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.3.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "6.3.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 7.1.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "7.1.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.1.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "7.1.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.1.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.1.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 7.2.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "7.2.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.2.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "7.2.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.2.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.2.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 7.3.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "7.3.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.3.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "7.3.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.3.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.3.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 7.4.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "7.4.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.4.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "7.4.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.4.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "7.4.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 8.1.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "8.1.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.1.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "8.1.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.1.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.1.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 8.2.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "8.2.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.2.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "8.2.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.2.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.2.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 8.2.2",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "8.2.2 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.2.2 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "8.2.2 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.2.2 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.2.2 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "source code 8.3.1",
+      "result": "pass",
+      "value": "True"
+    },
+    {
+      "check": "8.3.1 diagnostic item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.3.1 practice item count",
+      "result": "pass",
+      "value": "4"
+    },
+    {
+      "check": "8.3.1 assessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.3.1 reassessment item count",
+      "result": "pass",
+      "value": "2"
+    },
+    {
+      "check": "8.3.1 fresh reassessment prompts",
+      "result": "pass",
+      "value": "True"
+    }
+  ],
+  "limits": [
+    "Not teacher endorsement",
+    "No classroom piloting",
+    "Not every standard can be mastered in 60 minutes",
+    "BM/Chinese/Tamil complete translations not supplied",
+    "No official TP conversion"
+  ]
+}

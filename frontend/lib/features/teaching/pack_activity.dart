@@ -20,7 +20,8 @@ class _PackActivityState extends State<PackActivity> {
   void open(TeachingPack pack, {String? assignmentId}) => Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (_) => pack.templateId == 'ai-cycle-v1'
+      builder: (_) =>
+          ['ai-cycle-v1', 'authored-cycle-v1'].contains(pack.templateId)
           ? PackModulePage(
               store: widget.store,
               initialPack: pack,

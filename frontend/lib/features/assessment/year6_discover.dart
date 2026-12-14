@@ -1,3 +1,4 @@
+import '../teaching/pack_library.dart';
 import '../teaching/pack_module_form.dart';
 import '../teaching/pack_module_page.dart';
 import 'package:flutter/material.dart';
@@ -40,6 +41,39 @@ class _YearSixDiscoverPageState extends State<YearSixDiscoverPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              teachingSection(
+                t(
+                  'Year 6 teaching pack library',
+                  'Koleksi pek pengajaran Tahun 6',
+                ),
+              ),
+              Text(
+                t(
+                  '38 learning-standard packs with activities, visual explanations, worksheets, answer schemes and reassessment.',
+                  '38 pek standard pembelajaran dengan aktiviti, penerangan visual, latihan, skema jawapan dan pentaksiran semula.',
+                ),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                key: const Key('discover-pack-library'),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => YearSixPackLibraryPage(store: widget.store),
+                  ),
+                ),
+                icon: const Icon(Icons.auto_stories_outlined),
+                label: Text(t('Browse teaching packs', 'Lihat pek pengajaran')),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        TeachingCard(
+          backgroundColor: AppColors.mint,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               teachingSection(t('AI teaching packs', 'Pek pengajaran AI')),
               Text(
                 t(
@@ -63,11 +97,13 @@ class _YearSixDiscoverPageState extends State<YearSixDiscoverPage> {
           ),
         ),
         const SizedBox(height: 12),
-        if (widget.store.packs.any((p) => p.templateId == 'ai-cycle-v1')) ...[
+        if (widget.store.packs.any(
+          (p) => ['ai-cycle-v1', 'authored-cycle-v1'].contains(p.templateId),
+        )) ...[
           teachingSection(t('My teaching packs', 'Pek pengajaran saya')),
           for (final p in widget.store.packs.where(
             (p) =>
-                p.templateId == 'ai-cycle-v1' &&
+                ['ai-cycle-v1', 'authored-cycle-v1'].contains(p.templateId) &&
                 '${p.title} ${p.topic}'.toLowerCase().contains(
                   _query.toLowerCase(),
                 ),

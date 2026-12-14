@@ -220,10 +220,22 @@ class _PackModulePageState extends State<PackModulePage> {
         );
       });
   Future<void> regenerate(String key) => operation(() async {
-    final target = TeachingTarget(
-      classId: pack.module['classId'] as String,
-      groupId: pack.module['groupId'] as String?,
-    );
+    TeachingTarget? target;
+    final classId = pack.module['classId'] as String?;
+    if (classId != null && widget.store.classById(classId) != null) {
+      target = TeachingTarget(
+        classId: classId,
+        groupId: pack.module['groupId'] as String?,
+      );
+    } else {
+      target = await Navigator.push<TeachingTarget>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => SelectAssignmentTargetPage(store: widget.store),
+        ),
+      );
+      if (target == null || !mounted) return;
+    }
     final request = packGenerationRequest(
       widget.store,
       target,
@@ -244,9 +256,12 @@ class _PackModulePageState extends State<PackModulePage> {
     final components = [
       for (final c in packComponents(pack)) c['key'] == key ? replacement : c,
     ];
-    await replaceComponents(components);
+    await replaceComponents(components, target: target);
   });
-  Future<void> replaceComponents(List<Map<String, dynamic>> components) {
+  Future<void> replaceComponents(
+    List<Map<String, dynamic>> components, {
+    TeachingTarget? target,
+  }) {
     final stems = <String>{};
     for (final c in components) {
       for (final q in c['questions'] as List) {
@@ -275,7 +290,13 @@ class _PackModulePageState extends State<PackModulePage> {
         teachingNotes: part('lessonPlan')['body'] as String,
         questions: qs('practice'),
         followUp: qs('reassessment'),
-        module: {...pack.module, 'components': components},
+        module: {
+          ...pack.module,
+          'components': components,
+          if (target != null) 'classId': target.classId,
+          if (target != null) 'groupId': target.groupId,
+          'editedAt': DateTime.now().toIso8601String(),
+        },
       ),
     );
   }
@@ -539,6 +560,45 @@ class _PackModulePageState extends State<PackModulePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(component['body'] as String),
+                if (component['visualSketch'] is String)
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.symmetric(vertical: 12),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: AppColors.mint,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: SelectableText(
+                        component['visualSketch'] as String,
+                        style: const TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 14,
+                          height: 1.5,
+                        ),
+                      ),
+                    ),
+                  ),
+                for (final image in component['illustrations'] as List? ?? [])
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Image.asset(
+                          image['asset'] as String,
+                          fit: BoxFit.contain,
+                          semanticLabel: component['title'] as String,
+                        ),
+                        Text(
+                          image['caption'] as String,
+                          style: AppType.supporting,
+                        ),
+                      ],
+                    ),
+                  ),
                 for (final v in component['visuals'] as List? ?? [])
                   PackVisual(visual: Map<String, dynamic>.from(v as Map)),
                 for (final a in component['activities'] as List)
@@ -949,6 +1009,30 @@ class _PackModulePageState extends State<PackModulePage> {
 
   Widget support() {
     final current = assignment;
+    if (current == null && pack.module['supportGuide'] is String) {
+      return TeachingCard(
+        backgroundColor: AppColors.mint,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            teachingSection(
+              t(
+                'Teaching support and extension',
+                'Sokongan pengajaran dan pengayaan',
+              ),
+            ),
+            Text(pack.module['supportGuide'] as String),
+            const SizedBox(height: 12),
+            Text(
+              t(
+                'Assign this pack to record pupil evidence and plan targeted follow-up.',
+                'Tugaskan pek ini untuk merekod bukti murid dan merancang susulan.',
+              ),
+            ),
+          ],
+        ),
+      );
+    }
     if (current == null) {
       return Text(
         t(
@@ -982,6 +1066,27 @@ class _PackModulePageState extends State<PackModulePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (pack.module['supportGuide'] is String)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: TeachingCard(
+              backgroundColor: AppColors.mint,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    t(
+                      'Teaching support and extension',
+                      'Sokongan pengajaran dan pengayaan',
+                    ),
+                    style: AppType.section,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(pack.module['supportGuide'] as String),
+                ],
+              ),
+            ),
+          ),
         teachingSection(
           t(
             'Target the recorded learning gaps',
@@ -1101,6 +1206,20 @@ class _PackModulePageState extends State<PackModulePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (pack.module['origin'] == 'authored-year6-library') ...[
+                  Text(
+                    t(
+                      'From the Year 6 teaching library',
+                      'Daripada koleksi pengajaran Tahun 6',
+                    ),
+                    style: AppType.section,
+                  ),
+                  Text(
+                    pack.module['languageNote'] as String,
+                    style: AppType.supporting,
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 TeachingStatus(
                   pack.ready
                       ? t('Reviewed and ready', 'Disemak dan sedia')
@@ -1144,6 +1263,18 @@ class _PackModulePageState extends State<PackModulePage> {
               ],
             ),
           ),
+          if (pack.module['preparation'] != null)
+            ExpansionTile(
+              title: Text(
+                t('Preparation and source scope', 'Persediaan dan skop sumber'),
+              ),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Text(pack.module['preparation'] as String),
+                ),
+              ],
+            ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
