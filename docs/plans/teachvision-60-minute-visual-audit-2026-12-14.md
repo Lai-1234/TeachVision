@@ -97,3 +97,13 @@ The final production build succeeded with JavaScript SHA-256
 `6999517f88d2696b63348da632835a5883406782a83db53ae937608e82c25b78`.
 Source secret scanning covered 469 files with no matches; the original and
 preserved sets of 47 source files still match their recorded SHA-256 digests.
+
+Published code commit: `f78089f`. Cloudflare deployment:
+`38293de7-8c17-444a-a45d-1a6b4ee5ad73` at
+https://teachvision.teachvision-deployment.workers.dev.
+Live verification confirmed that `version.json`, the downloaded JavaScript hash
+and the expanded library bytes match the local production build. Both deployed
+language editions contain all 38 expanded lessons, each with a suggested timeline
+totalling 60 minutes. Verification performed zero workspace writes. Final build
+asset scanning covered 79 files and found no configured private keys. No backend
+behaviour or database schema change was required for this release.
