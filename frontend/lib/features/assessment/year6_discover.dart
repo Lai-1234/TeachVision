@@ -1,3 +1,4 @@
+import '../teaching/pack_language.dart';
 import '../teaching/pack_library.dart';
 import '../teaching/pack_module_form.dart';
 import '../teaching/pack_module_page.dart';
@@ -18,9 +19,8 @@ class YearSixDiscoverPage extends StatefulWidget {
 }
 
 class _YearSixDiscoverPageState extends State<YearSixDiscoverPage> {
-  String? _language;
   String _query = '';
-  String get lang => _language ?? widget.store.settings.language;
+  String get lang => widget.store.settings.language;
   String t(String en, String ms) => lang == 'ms' ? ms : en;
   @override
   Widget build(BuildContext context) {
@@ -119,10 +119,8 @@ class _YearSixDiscoverPageState extends State<YearSixDiscoverPage> {
                   ),
                 ),
                 child: ListTile(
-                  title: Text(p.title),
-                  subtitle: Text(
-                    '${p.language} | ${p.ready ? t('Reviewed', 'Disemak') : t('Draft', 'Draf')}',
-                  ),
+                  title: PackTitle(store: widget.store, pack: p),
+                  subtitle: Text(t('Open lesson', 'Buka pelajaran')),
                   trailing: const Icon(Icons.chevron_right),
                 ),
               ),
@@ -162,19 +160,6 @@ class _YearSixDiscoverPageState extends State<YearSixDiscoverPage> {
           ],
         ),
         const SizedBox(height: 20),
-        DropdownButtonFormField<String>(
-          key: const Key('discover-language'),
-          isExpanded: true,
-          initialValue: lang,
-          decoration: InputDecoration(
-            labelText: t('Materials language', 'Bahasa bahan'),
-          ),
-          items: const [
-            DropdownMenuItem(value: 'en', child: Text('English')),
-            DropdownMenuItem(value: 'ms', child: Text('Bahasa Melayu')),
-          ],
-          onChanged: (v) => setState(() => _language = v),
-        ),
         const SizedBox(height: 16),
         TextField(
           key: const Key('pack-search'),

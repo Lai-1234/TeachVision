@@ -35,7 +35,7 @@ class PackModuleForm extends StatefulWidget {
 class _PackModuleFormState extends State<PackModuleForm> {
   late TeachingTarget? _target = widget.initialTarget;
   late final _skills = {...widget.initialSkills};
-  late String _language = widget.store.settings.language;
+  String get _language => widget.store.settings.language;
   int _duration = 60;
   final _teacherRequest = TextEditingController();
   @override
@@ -192,18 +192,16 @@ class _PackModuleFormState extends State<PackModuleForm> {
                 : (v) => setState(() => _duration = v!),
           ),
           const SizedBox(height: 12),
-          DropdownButtonFormField<String>(
-            initialValue: _language,
-            decoration: InputDecoration(
-              labelText: t('Materials language', 'Bahasa bahan'),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.translate, color: AppColors.brand),
+            title: Text(
+              t(
+                'Materials follow your language setting',
+                'Bahan mengikut tetapan bahasa anda',
+              ),
             ),
-            items: const [
-              DropdownMenuItem(value: 'en', child: Text('English')),
-              DropdownMenuItem(value: 'ms', child: Text('Bahasa Melayu')),
-            ],
-            onChanged: _busy || _pending != null
-                ? null
-                : (v) => setState(() => _language = v!),
+            subtitle: Text(_language == 'ms' ? 'Bahasa Melayu' : 'English'),
           ),
           const SizedBox(height: 12),
           TextField(

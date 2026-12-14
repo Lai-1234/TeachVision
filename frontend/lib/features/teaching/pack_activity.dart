@@ -1,3 +1,4 @@
+import 'pack_language.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import 'teaching_store.dart';
@@ -6,16 +7,62 @@ import 'teaching_widgets.dart';
 import 'pack_detail_page.dart';
 import 'pack_module_page.dart';
 import 'progress_pages.dart';
+import 'pack_library.dart';
+
+class TeachingPackActivityPage extends StatelessWidget {
+  const TeachingPackActivityPage({
+    super.key,
+    required this.store,
+    this.applied = true,
+  });
+  final TeachingStore store;
+  final bool applied;
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: store,
+    builder: (context, _) => Scaffold(
+      appBar: AppBar(
+        title: Text(store.text('Teaching packs', 'Pek pengajaran')),
+      ),
+      body: TeachingPageBody(
+        title: '',
+        subtitle: '',
+        children: [
+          OutlinedButton.icon(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => YearSixPackLibraryPage(store: store),
+              ),
+            ),
+            icon: const Icon(Icons.auto_stories_outlined),
+            label: Text(
+              store.text('Find a teaching pack', 'Cari pek pengajaran'),
+            ),
+          ),
+          const SizedBox(height: 12),
+          PackActivity(store: store, initialAssigned: applied, showAll: true),
+        ],
+      ),
+    ),
+  );
+}
 
 class PackActivity extends StatefulWidget {
-  const PackActivity({super.key, required this.store});
+  const PackActivity({
+    super.key,
+    required this.store,
+    this.initialAssigned = false,
+    this.showAll = false,
+  });
   final TeachingStore store;
+  final bool initialAssigned, showAll;
   @override
   State<PackActivity> createState() => _PackActivityState();
 }
 
 class _PackActivityState extends State<PackActivity> {
-  bool _assigned = false;
+  late bool _assigned = widget.initialAssigned;
   String t(String en, String ms) => widget.store.text(en, ms);
   void open(TeachingPack pack, {String? assignmentId}) => Navigator.push(
     context,
@@ -54,9 +101,7 @@ class _PackActivityState extends State<PackActivity> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          teachingSection(
-            t('Opened and assigned packs', 'Pek dibuka dan ditugaskan'),
-          ),
+          teachingSection(t('Teaching packs', 'Pek pengajaran')),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -68,7 +113,7 @@ class _PackActivityState extends State<PackActivity> {
               ),
               ChoiceChip(
                 label: Text(
-                  '${t('Assigned', 'Ditugaskan')} (${assigned.length})',
+                  '${t('Applied', 'Digunakan')} (${assigned.length})',
                 ),
                 selected: _assigned,
                 onSelected: (_) => setState(() => _assigned = true),
@@ -90,21 +135,19 @@ class _PackActivityState extends State<PackActivity> {
               ),
             ),
           if (!_assigned) ...[
-            for (final p in opened.take(5))
+            for (final p in opened.take(widget.showAll ? opened.length : 5))
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(
                   Icons.auto_stories_outlined,
                   color: AppColors.brand,
                 ),
-                title: Text(p.title),
-                subtitle: Text(
-                  '${p.ready ? t('Reviewed', 'Disemak') : t('Draft', 'Draf')} | ${p.language}',
-                ),
+                title: PackTitle(store: widget.store, pack: p),
+                subtitle: Text(t('Open lesson', 'Buka pelajaran')),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => open(p),
               ),
-            if (opened.length > 5)
+            if (!widget.showAll && opened.length > 5)
               TextButton(
                 onPressed: () => Navigator.push(
                   context,
@@ -117,7 +160,7 @@ class _PackActivityState extends State<PackActivity> {
                         children: [
                           for (final p in opened)
                             ListTile(
-                              title: Text(p.title),
+                              title: PackTitle(store: widget.store, pack: p),
                               onTap: () => open(p),
                             ),
                         ],
@@ -131,14 +174,14 @@ class _PackActivityState extends State<PackActivity> {
               ),
           ],
           if (_assigned) ...[
-            for (final i in assigned.take(5))
+            for (final i in assigned.take(widget.showAll ? assigned.length : 5))
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(
                   Icons.assignment_turned_in_outlined,
                   color: AppColors.brand,
                 ),
-                title: Text(i.pack.title),
+                title: PackTitle(store: widget.store, pack: i.pack),
                 subtitle: Text(
                   '${i.className} | ${i.groupName} | ${i.pupils.length} ${t('pupils', 'murid')}',
                 ),
@@ -155,7 +198,7 @@ class _PackActivityState extends State<PackActivity> {
                         ),
                       ),
               ),
-            if (assigned.length > 5)
+            if (!widget.showAll && assigned.length > 5)
               TextButton(
                 onPressed: () => Navigator.push(
                   context,
@@ -168,7 +211,10 @@ class _PackActivityState extends State<PackActivity> {
                         children: [
                           for (final i in assigned)
                             ListTile(
-                              title: Text(i.pack.title),
+                              title: PackTitle(
+                                store: widget.store,
+                                pack: i.pack,
+                              ),
                               subtitle: Text(i.className),
                               onTap: () => i.cycle['version'] == 1
                                   ? open(i.pack, assignmentId: i.id)

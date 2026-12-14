@@ -328,12 +328,23 @@ void main() {
       );
       await tester.pumpAndSettle();
       for (final label in [
-        'Assessment',
+        'Check pupil work',
         'Pupil progress',
-        'Intervention',
-        'Teaching materials',
+        'Next steps',
+        'Teacher guide',
+        'Pupil pages',
       ]) {
-        final f = find.text(label).first;
+        await tester.drag(
+          find.byType(Scrollable).first,
+          const Offset(0, 10000),
+        );
+        await tester.pumpAndSettle();
+        final f = find.widgetWithText(ChoiceChip, label);
+        await tester.scrollUntilVisible(
+          f,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
         await tester.ensureVisible(f);
         await tester.pumpAndSettle();
         await tester.tap(f);
@@ -350,7 +361,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Opened (1)'), findsOneWidget);
-      expect(find.text('Assigned (1)'), findsOneWidget);
+      expect(find.text('Applied (1)'), findsOneWidget);
       await tester.pumpWidget(
         MaterialApp(
           theme: TeachVisionTheme.light,

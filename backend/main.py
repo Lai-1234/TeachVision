@@ -73,6 +73,8 @@ from cloud_workspace import add_cloud_workspace
 add_cloud_workspace(app, workspace_repository(db))
 from teaching_pack_generation import add_teaching_pack_generation
 add_teaching_pack_generation(app, gemini_client, GEMINI_MODEL_NAME)
+from teaching_pack_translation import add_teaching_pack_translation
+add_teaching_pack_translation(app, gemini_client, GEMINI_MODEL_NAME)
 from analysis_summary import add_analysis_summary
 add_analysis_summary(app, gemini_client, GEMINI_MODEL_NAME)
 from combined_marking import add_combined_marking

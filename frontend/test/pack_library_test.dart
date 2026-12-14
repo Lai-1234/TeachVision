@@ -104,9 +104,9 @@ void main() {
               Map<String, dynamic>.from(
                 jsonDecode(
                       File(
-                        'assets/teaching_packs/year6/library.json',
+                        'assets/teaching_packs/year6/editions.json',
                       ).readAsStringSync(),
-                    )
+                    )['en']
                     as Map,
               ),
             ),

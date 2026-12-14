@@ -250,8 +250,11 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.descendant(of: home, matching: find.byType(OutlinedButton)),
-        findsNothing,
+        find.descendant(
+          of: home,
+          matching: find.byKey(const Key('home-applied-packs')),
+        ),
+        findsOneWidget,
       );
       expect(
         find.text('Start with the class you already marked.'),

@@ -328,6 +328,35 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
         label: Text(t('New', 'Baharu')),
       ),
       children: [
+        TeachingCard(
+          backgroundColor: AppColors.mint,
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 10,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              const Icon(Icons.auto_stories_outlined, color: AppColors.brand),
+              Text(
+                t('Teaching packs', 'Pek pengajaran'),
+                style: AppType.section,
+              ),
+              OutlinedButton.icon(
+                key: const Key('home-applied-packs'),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => TeachingPackActivityPage(store: store),
+                  ),
+                ),
+                icon: const Icon(Icons.assignment_turned_in_outlined),
+                label: Text(
+                  '${t('Applied packs', 'Pek digunakan')} (${store.interventions.where(store.visibleIntervention).length})',
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

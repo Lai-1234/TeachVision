@@ -1,4 +1,8 @@
 import 'pack_visual.dart';
+import 'pack_language.dart';
+import 'pack_lesson_reader.dart';
+import 'pack_flow_guide.dart';
+import 'dart:convert';
 import 'class_pages.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -25,11 +29,13 @@ class PackModulePage extends StatefulWidget {
     required this.initialPack,
     this.assignmentId,
     this.generator,
+    this.translator,
   });
   final TeachingStore store;
   final TeachingPack initialPack;
   final String? assignmentId;
   final PackGenerator? generator;
+  final PackGenerator? translator;
   @override
   State<PackModulePage> createState() => _PackModulePageState();
 }
@@ -41,12 +47,55 @@ class _PackModulePageState extends State<PackModulePage> {
   bool _busy = false;
   String? _error;
   TeachingIntervention? _pending;
+  TeachingPack? _displayPack;
+  String? _languageKey, _languageError;
+  bool _preparing = true;
   TeachingIntervention? get assignment => widget.store.interventions
       .where((i) => i.id == _assignmentId)
       .firstOrNull;
-  TeachingPack get pack => assignment?.pack ?? _source;
+  TeachingPack get rawPack => assignment?.pack ?? _source;
+  TeachingPack get pack => _displayPack ?? rawPack;
   bool get editable => assignment == null;
   String t(String en, String ms) => widget.store.text(en, ms);
+  void startLesson() => Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) =>
+          PupilLessonPage(pack: pack, language: widget.store.settings.language),
+    ),
+  );
+  void prepareLanguage() {
+    final language = widget.store.settings.language;
+    final key = '$language:${jsonEncode(rawPack.toJson())}';
+    if (_languageKey == key) return;
+    _languageKey = key;
+    _preparing = true;
+    _languageError = null;
+    packInLanguage(
+          widget.store,
+          rawPack,
+          language,
+          translator: widget.translator,
+        )
+        .then((value) {
+          if (!mounted || _languageKey != key) return;
+          setState(() {
+            _displayPack = value;
+            _preparing = false;
+          });
+        })
+        .catchError((Object _) {
+          if (!mounted || _languageKey != key) return;
+          setState(() {
+            _preparing = false;
+            _languageError = t(
+              'Unable to prepare this language. Your original pack is safe. Retry.',
+              'Tidak dapat menyediakan bahasa ini. Pek asal disimpan. Cuba semula.',
+            );
+          });
+        });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -59,7 +108,14 @@ class _PackModulePageState extends State<PackModulePage> {
           },
           ready: _source.ready,
         );
-        await widget.store.putPack(_source);
+        if (!await widget.store.putPack(_source) && mounted) {
+          setState(
+            () => _error = t(
+              'Unable to record this opened pack. Please retry when connected.',
+              'Tidak dapat merekod pek yang dibuka. Cuba semula apabila bersambung.',
+            ),
+          );
+        }
       });
     }
   }
@@ -85,38 +141,13 @@ class _PackModulePageState extends State<PackModulePage> {
   }
 
   Future<void> savePack(TeachingPack value) async {
-    _source = value;
     if (!await widget.store.putPack(value)) throw StateError('Save failed');
+    _source = value;
     if (mounted) setState(() {});
   }
 
-  Future<void> review() async {
-    final approved = await teachingConfirm(
-      context,
-      title: t('Review teaching pack', 'Semak pek pengajaran'),
-      message: t(
-        'Have you checked every component, the answers and alignment to the selected learning standards?',
-        'Adakah semua komponen, jawapan dan penjajaran standard pembelajaran telah disemak?',
-      ),
-      confirmLabel: t('Mark ready', 'Tandakan sedia'),
-    );
-    if (approved) {
-      await operation(
-        () => savePack(
-          pack.copyWith(
-            ready: true,
-            module: {
-              ...pack.module,
-              'reviewedAt': DateTime.now().toIso8601String(),
-            },
-          ),
-        ),
-      );
-    }
-  }
-
   Future<void> assignPack() async {
-    if (!pack.ready || _busy) return;
+    if (_busy || _preparing) return;
     if (_pending == null) {
       final target = await Navigator.push<TeachingTarget>(
         context,
@@ -135,13 +166,14 @@ class _PackModulePageState extends State<PackModulePage> {
       if (pupils.isEmpty) return;
       final ok = await teachingConfirm(
         context,
-        title: t('Assign reviewed pack', 'Tugaskan pek disemak'),
-        message:
-            '${pack.title}\n${g?.name ?? c.name} - ${pupils.length} ${t('pupils', 'murid')}',
-        confirmLabel: t(
-          'Assign and create assessment',
-          'Tugaskan dan cipta pentaksiran',
+        title: t(
+          'Use this lesson with your class?',
+          'Gunakan pelajaran ini bersama kelas?',
         ),
+        message:
+            '${pack.title}\n${g?.name ?? c.name} - ${pupils.length} ${t('pupils', 'murid')}\n\n${t('Confirm you have checked the lesson and answers. This creates a linked assessment; pupils use the materials in class or on printed sheets.', 'Sahkan anda telah menyemak pelajaran dan jawapan. Pentaksiran berkaitan akan dicipta; murid menggunakan bahan di kelas atau pada lembaran bercetak.')}',
+        confirmLabel: t('Use this pack', 'Gunakan pek ini'),
+        cancelLabel: t('Cancel', 'Batal'),
       );
       if (!ok || !mounted) return;
       _pending = TeachingIntervention(
@@ -155,7 +187,13 @@ class _PackModulePageState extends State<PackModulePage> {
           'Kitaran pembelajaran pek',
         ),
         pupils: List.of(pupils),
-        pack: TeachingPack.fromJson(pack.toJson()),
+        pack: pack.copyWith(
+          ready: true,
+          module: {
+            ...pack.module,
+            'reviewedAt': DateTime.now().toIso8601String(),
+          },
+        ),
         createdAt: DateTime.now(),
         cycle: {'version': 1, 'mastery': <String, dynamic>{}},
       );
@@ -176,7 +214,8 @@ class _PackModulePageState extends State<PackModulePage> {
         setState(() {
           _assignmentId = saved.id;
           _pending = null;
-          _tab = 'assessment';
+          _source = saved.pack;
+          _tab = 'materials';
         });
       }
     });
@@ -291,7 +330,8 @@ class _PackModulePageState extends State<PackModulePage> {
         questions: qs('practice'),
         followUp: qs('reassessment'),
         module: {
-          ...pack.module,
+          for (final entry in pack.module.entries)
+            if (entry.key != 'reader') entry.key: entry.value,
           'components': components,
           if (target != null) 'classId': target.classId,
           if (target != null) 'groupId': target.groupId,
@@ -618,7 +658,7 @@ class _PackModulePageState extends State<PackModulePage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${i + 1}. ${component['questions'][i]['prompt']} [${component['questions'][i]['marks']} marks]',
+                          '${i + 1}. ${component['questions'][i]['prompt']} [${component['questions'][i]['marks']} ${t('marks', 'markah')}]',
                         ),
                         ExpansionTile(
                           tilePadding: EdgeInsets.zero,
@@ -685,15 +725,15 @@ class _PackModulePageState extends State<PackModulePage> {
         children: [
           Text(
             t(
-              'Assign the reviewed pack to create its assessment.',
-              'Tugaskan pek disemak untuk mencipta pentaksiran.',
+              'Choose a class or study group first. Its assessment will be created for you.',
+              'Pilih kelas atau kumpulan belajar dahulu. Pentaksirannya akan dicipta untuk anda.',
             ),
           ),
           const SizedBox(height: 12),
           FilledButton.icon(
-            onPressed: _busy || !pack.ready ? null : assignPack,
+            onPressed: _busy ? null : assignPack,
             icon: const Icon(Icons.send_outlined),
-            label: Text(t('Assign pack', 'Tugaskan pek')),
+            label: Text(t('Use with my class', 'Gunakan bersama kelas')),
           ),
           for (final i in widget.store.interventions.where(
             (i) => i.pack.id == pack.id,
@@ -752,7 +792,12 @@ class _PackModulePageState extends State<PackModulePage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(exam.name, style: AppType.section),
+                  Text(
+                    exam.id == initial?.id
+                        ? t('Lesson check', 'Semakan pelajaran')
+                        : t('Follow-up check', 'Semakan susulan'),
+                    style: AppType.section,
+                  ),
                   Text(
                     '${exam.scoredCount}/${exam.pupils.length} ${t('marked', 'ditanda')}',
                   ),
@@ -1195,130 +1240,218 @@ class _PackModulePageState extends State<PackModulePage> {
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.store,
-    builder: (context, _) => Scaffold(
-      appBar: AppBar(title: Text(t('Teaching pack', 'Pek pengajaran'))),
-      body: TeachingPageBody(
-        title: pack.title,
-        subtitle: 'Year 6 Mathematics | ${pack.language}',
-        children: [
-          TeachingCard(
-            backgroundColor: AppColors.mint,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (pack.module['origin'] == 'authored-year6-library') ...[
+    builder: (context, _) {
+      prepareLanguage();
+      if (_preparing || _languageError != null) {
+        return Scaffold(
+          appBar: AppBar(title: Text(t('Teaching pack', 'Pek pengajaran'))),
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (_preparing) const CircularProgressIndicator(),
+                  const SizedBox(height: 16),
                   Text(
-                    t(
-                      'From the Year 6 teaching library',
-                      'Daripada koleksi pengajaran Tahun 6',
+                    _languageError ??
+                        t(
+                          'Preparing your lesson in English...',
+                          'Menyediakan pelajaran dalam Bahasa Melayu...',
+                        ),
+                  ),
+                  if (_languageError != null)
+                    TextButton(
+                      onPressed: () => setState(() => _languageKey = null),
+                      child: Text(t('Retry', 'Cuba semula')),
                     ),
-                    style: AppType.section,
-                  ),
-                  Text(
-                    pack.module['languageNote'] as String,
-                    style: AppType.supporting,
-                  ),
-                  const SizedBox(height: 8),
                 ],
-                TeachingStatus(
-                  pack.ready
-                      ? t('Reviewed and ready', 'Disemak dan sedia')
-                      : t(
-                          'Draft - teacher review needed',
-                          'Draf - perlu semakan guru',
-                        ),
-                  color: pack.ready ? AppColors.tealInk : AppColors.amberInk,
-                ),
-                Text('${pack.module['duration']} min'),
-                for (final skill in pack.skillIds)
-                  Text(
-                    curriculumSkill(
-                      skill,
-                    )!.label(widget.store.settings.language),
-                    style: AppType.supporting,
+              ),
+            ),
+          ),
+        );
+      }
+      return Scaffold(
+        appBar: AppBar(title: Text(t('Teaching pack', 'Pek pengajaran'))),
+        body: TeachingPageBody(
+          title: pack.title,
+          subtitle: t('Year 6 Mathematics', 'Matematik Tahun 6'),
+          children: [
+            TeachingCard(
+              backgroundColor: AppColors.mint,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 16,
+                    runSpacing: 8,
+                    children: [
+                      TeachingStatus(
+                        assignment == null
+                            ? t('Lesson preview', 'Pratonton pelajaran')
+                            : '${t('Class', 'Kelas')}: ${assignment!.groupName}',
+                        color: AppColors.brand,
+                      ),
+                      Text(
+                        '${pack.module['duration']} ${t('minutes', 'minit')}',
+                      ),
+                    ],
                   ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: [
-                    if (editable && !pack.ready)
-                      OutlinedButton(
-                        onPressed: _busy ? null : review,
-                        child: Text(
-                          t(
-                            'Review and mark ready',
-                            'Semak dan tandakan sedia',
-                          ),
+                  const SizedBox(height: 12),
+                  if (editable) ...[
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        key: const Key('pack-use-with-class'),
+                        onPressed: _busy ? null : assignPack,
+                        icon: const Icon(Icons.groups_outlined),
+                        label: Text(
+                          t('Use with my class', 'Gunakan bersama kelas'),
                         ),
                       ),
-                    if (editable && pack.ready)
-                      FilledButton.icon(
-                        onPressed: _busy || !pack.ready ? null : assignPack,
-                        icon: const Icon(Icons.send_outlined),
-                        label: Text(t('Assign pack', 'Tugaskan pek')),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      t(
+                        'Choose a class or study group. A linked assessment is created automatically.',
+                        'Pilih kelas atau kumpulan belajar. Pentaksiran berkaitan dicipta secara automatik.',
                       ),
+                      style: AppType.supporting,
+                    ),
+                  ] else ...[
+                    Text(
+                      t(
+                        'Teach from the pupil pages below, project them or print them. After the lesson, open Check pupil work.',
+                        'Ajar menggunakan halaman murid di bawah, tayangkan atau cetakkannya. Selepas pelajaran, buka Semak kerja murid.',
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    FilledButton.icon(
+                      key: const Key('pack-start-lesson'),
+                      onPressed: _busy ? null : startLesson,
+                      icon: const Icon(Icons.play_circle_outline),
+                      label: Text(t('Start lesson', 'Mulakan pelajaran')),
+                    ),
+                  ],
+                  const SizedBox(height: 12),
+                  PackFlowGuide(
+                    language: widget.store.settings.language,
+                    assigned: assignment != null,
+                    onStep: (step) {
+                      if (step == 0 && editable) {
+                        assignPack();
+                        return;
+                      }
+                      if (step == 1 && assignment != null) {
+                        startLesson();
+                        return;
+                      }
+                      setState(
+                        () => _tab = step <= 1
+                            ? 'materials'
+                            : step == 2
+                            ? 'assessment'
+                            : 'support',
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final tab in [
+                  ('materials', t('Pupil pages', 'Halaman murid')),
+                  ('assessment', t('Check pupil work', 'Semak kerja murid')),
+                  ('progress', t('Pupil progress', 'Kemajuan murid')),
+                  ('teacher', t('Teacher guide', 'Panduan guru')),
+                  ('support', t('Next steps', 'Langkah seterusnya')),
+                ])
+                  ChoiceChip(
+                    selected: _tab == tab.$1,
+                    label: Text(tab.$2),
+                    onSelected: _busy
+                        ? null
+                        : (_) => setState(() => _tab = tab.$1),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (_busy) ...[
+              const LinearProgressIndicator(),
+              Text(
+                t(
+                  'Working... Your saved records are available.',
+                  'Sedang diproses... Rekod tersimpan tersedia.',
+                ),
+              ),
+            ],
+            if (_error != null)
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  _error!,
+                  style: const TextStyle(color: AppColors.dangerInk),
+                ),
+              ),
+            if (_tab == 'materials')
+              PackLessonReader(
+                key: ValueKey('${pack.id}:${pack.language}'),
+                pack: pack,
+                language: widget.store.settings.language,
+                assigned: assignment != null,
+                onPrint: (component) => export(component),
+                onCheck: () {
+                  if (assignment == null) {
+                    assignPack();
+                  } else {
+                    setState(() => _tab = 'assessment');
+                  }
+                },
+              ),
+            if (_tab == 'teacher') ...[
+              for (final skill in pack.skillIds)
+                Text(
+                  curriculumSkill(skill)!.label(widget.store.settings.language),
+                  style: AppType.supporting,
+                ),
+              Text(
+                t(
+                  'Teacher preparation and answers',
+                  'Persediaan guru dan jawapan',
+                ),
+                style: AppType.section,
+              ),
+              Text(
+                t(
+                  'Read through the materials before using them. Answer keys are kept here, away from the pupil pages.',
+                  'Semak bahan sebelum digunakan. Skema jawapan disimpan di sini, berasingan daripada halaman murid.',
+                ),
+              ),
+              if (pack.module['preparation'] != null)
+                ExpansionTile(
+                  title: Text(
+                    t('Preparation and sources', 'Persediaan dan sumber'),
+                  ),
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(pack.module['preparation'] as String),
+                    ),
                   ],
                 ),
-              ],
-            ),
-          ),
-          if (pack.module['preparation'] != null)
-            ExpansionTile(
-              title: Text(
-                t('Preparation and source scope', 'Persediaan dan skop sumber'),
-              ),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(pack.module['preparation'] as String),
-                ),
-              ],
-            ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final tab in [
-                ('materials', t('Teaching materials', 'Bahan pengajaran')),
-                ('assessment', t('Assessment', 'Pentaksiran')),
-                ('progress', t('Pupil progress', 'Kemajuan murid')),
-                ('support', t('Intervention', 'Intervensi')),
-              ])
-                ChoiceChip(
-                  selected: _tab == tab.$1,
-                  label: Text(tab.$2),
-                  onSelected: _busy
-                      ? null
-                      : (_) => setState(() => _tab = tab.$1),
-                ),
+              ...packComponents(pack).map(material),
             ],
-          ),
-          const SizedBox(height: 12),
-          if (_busy) ...[
-            const LinearProgressIndicator(),
-            Text(
-              t(
-                'Working... Your saved records are available.',
-                'Sedang diproses... Rekod tersimpan tersedia.',
-              ),
-            ),
+            if (_tab == 'assessment') assessmentSection(),
+            if (_tab == 'progress') progress(),
+            if (_tab == 'support') support(),
           ],
-          if (_error != null)
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                _error!,
-                style: const TextStyle(color: AppColors.dangerInk),
-              ),
-            ),
-          if (_tab == 'materials') ...packComponents(pack).map(material),
-          if (_tab == 'assessment') assessmentSection(),
-          if (_tab == 'progress') progress(),
-          if (_tab == 'support') support(),
-        ],
-      ),
-    ),
+        ),
+      );
+    },
   );
 }

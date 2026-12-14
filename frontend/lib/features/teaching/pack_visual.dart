@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
+import 'pack_diagram.dart';
 
 class PackVisual extends StatelessWidget {
   const PackVisual({super.key, required this.visual});
@@ -25,6 +26,70 @@ class PackVisual extends StatelessWidget {
         children: [
           Text(visual['title'] as String, style: AppType.section),
           const SizedBox(height: 12),
+          if (kind == 'placeValue')
+            Wrap(
+              spacing: 6,
+              runSpacing: 8,
+              children: [
+                for (var i = 0; i < labels.length; i++)
+                  Container(
+                    width: 105,
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: i.isEven ? AppColors.section : AppColors.surface,
+                      border: Border.all(color: AppColors.outline),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Column(
+                      children: [
+                        Text(labels[i], textAlign: TextAlign.center),
+                        const SizedBox(height: 8),
+                        Text(number(values[i]), style: AppType.page),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          if (diagramKinds.contains(kind)) ...[
+            Semantics(
+              label: '${visual['title']}. ${visual['caption']}',
+              image: true,
+              child: PackDiagram(visual: visual),
+            ),
+            for (var i = 0; i < labels.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.circle,
+                      size: 14,
+                      color: kind == 'circle'
+                          ? (i == 0 ? AppColors.amberInk : AppColors.brand)
+                          : Color(
+                              int.parse(
+                                diagramColours[i % 5].replaceFirst('#', 'FF'),
+                                radix: 16,
+                              ),
+                            ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        kind == 'circle'
+                            ? '${labels[i]}: ${number(i == 0 ? values.first : values.first * 2)}'
+                            : kind == 'coordinate'
+                            ? '${labels[i]}: (${number(values[i * 2])}, ${number(values[i * 2 + 1])})'
+                            : kind == 'pie'
+                            ? '${labels[i]}: ${number(values[i])}'
+                            : labels[i],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
           if (kind == 'fractionBars')
             for (var i = 0; i < labels.length; i++) ...[
               Text(

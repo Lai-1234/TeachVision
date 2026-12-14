@@ -8,19 +8,53 @@ import 'teaching_store.dart';
 import 'teaching_widgets.dart';
 import 'pack_module_page.dart';
 
-Future<Map<String, dynamic>> loadYearSixPackLibrary() async =>
-    Map<String, dynamic>.from(
-      jsonDecode(
-            await rootBundle.loadString(
-              'assets/teaching_packs/year6/library.json',
-            ),
-          )
-          as Map,
+Map<String, dynamic>? _editions;
+Future<Map<String, dynamic>>? _loadingEditions;
+Future<Map<String, dynamic>> loadYearSixPackLibrary({
+  String language = 'en',
+}) async {
+  if (_editions != null) {
+    return Map<String, dynamic>.from(
+      _editions![language == 'ms' ? 'ms' : 'en'] as Map,
     );
+  }
+  _loadingEditions ??= rootBundle
+      .loadString('assets/teaching_packs/year6/editions.json')
+      .then((s) {
+        final data = Map<String, dynamic>.from(jsonDecode(s) as Map);
+        _editions = data;
+        return data;
+      })
+      .catchError((Object error) {
+        _loadingEditions = null;
+        throw error;
+      });
+  return Map<String, dynamic>.from(
+    (await _loadingEditions!)[language == 'ms' ? 'ms' : 'en'] as Map,
+  );
+}
+
 TeachingPack authoredYearSixPack(Map<String, dynamic> source) {
   final components = (source['components'] as List)
       .map((c) => Map<String, dynamic>.from(c as Map))
       .toList();
+  final reader = source['reader'] as Map?;
+  if (reader != null) {
+    for (final c in components) {
+      if (c['key'] == 'notes') {
+        c['body'] = '${reader['idea']}\n\n${reader['remember']}';
+        c['visuals'] = [reader['visual']];
+      }
+      if (c['key'] == 'examples') {
+        c['body'] = (reader['examples'] as List)
+            .map(
+              (e) =>
+                  '${e['question']}\n${(e['steps'] as List).asMap().entries.map((s) => '${s.key + 1}. ${s.value}').join('\n')}\n${e['answer']}',
+            )
+            .join('\n\n');
+      }
+    }
+  }
   Map<String, dynamic> part(String key) =>
       components.firstWhere((c) => c['key'] == key);
   List<PracticeItem> qs(String key) => [
@@ -32,13 +66,14 @@ TeachingPack authoredYearSixPack(Map<String, dynamic> source) {
       ),
   ];
   final skill = curriculumSkill(source['skillId'] as String)!;
+  final ms = source['language'] == 'ms';
   return TeachingPack(
     id: 'authored-year6-${source['code']}-en',
     templateId: 'authored-cycle-v1',
     title: source['title'] as String,
-    topic: skill.topicEn,
+    topic: ms ? skill.topicMs : skill.topicEn,
     difficulty: 'Standard',
-    language: 'English',
+    language: ms ? 'Bahasa Melayu' : 'English',
     observation: '',
     explanation: part('notes')['body'] as String,
     example: part('examples')['body'] as String,
@@ -50,6 +85,7 @@ TeachingPack authoredYearSixPack(Map<String, dynamic> source) {
     sourceNote: source['source'] as String,
     module: {
       'version': 1,
+      if (reader != null) 'editionVersion': 2,
       'origin': 'authored-year6-library',
       'libraryCode': source['code'],
       'components': components,
@@ -60,6 +96,7 @@ TeachingPack authoredYearSixPack(Map<String, dynamic> source) {
       'languageNote': source['languageNote'],
       'preparation': source['preparation'],
       'supportGuide': source['supportGuide'],
+      if (source['reader'] != null) 'reader': source['reader'],
     },
   );
 }
@@ -74,7 +111,8 @@ class YearSixPackLibraryPage extends StatefulWidget {
 
 class _YearSixPackLibraryPageState extends State<YearSixPackLibraryPage> {
   late Future<Map<String, dynamic>> _library =
-      widget.library ?? loadYearSixPackLibrary();
+      widget.library ??
+      loadYearSixPackLibrary(language: widget.store.settings.language);
   String _query = '';
   String t(String en, String ms) => widget.store.text(en, ms);
   @override
@@ -88,8 +126,11 @@ class _YearSixPackLibraryPageState extends State<YearSixPackLibraryPage> {
         if (snapshot.hasError) {
           return Center(
             child: TextButton(
-              onPressed: () =>
-                  setState(() => _library = loadYearSixPackLibrary()),
+              onPressed: () => setState(
+                () => _library = loadYearSixPackLibrary(
+                  language: widget.store.settings.language,
+                ),
+              ),
               child: Text(
                 t(
                   'Unable to open the library. Retry',
@@ -115,10 +156,10 @@ class _YearSixPackLibraryPageState extends State<YearSixPackLibraryPage> {
             .toList();
         final topics = curriculumSkills.map((s) => s.topicEn).toSet();
         return TeachingPageBody(
-          title: t('38 ready-to-review lessons', '38 pelajaran untuk disemak'),
+          title: t('Choose a lesson', 'Pilih pelajaran'),
           subtitle: t(
-            'English teaching packs with short BM explanations. Choose a learning standard, review the lesson, then assign it.',
-            'Pek bahasa Inggeris dengan penerangan ringkas BM. Pilih standard, semak pelajaran, kemudian tugaskan.',
+            'Open a pack, explore the pupil materials, then use it with your class or study group.',
+            'Buka pek, lihat bahan murid, kemudian gunakan bersama kelas atau kumpulan belajar.',
           ),
           children: [
             TeachingCard(
@@ -169,7 +210,14 @@ class _YearSixPackLibraryPageState extends State<YearSixPackLibraryPage> {
                         'library-topic-$topic-${_query.isNotEmpty}',
                       ),
                       initiallyExpanded: _query.isNotEmpty,
-                      title: Text(topic, style: AppType.section),
+                      title: Text(
+                        widget.store.settings.language == 'ms'
+                            ? curriculumSkills
+                                  .firstWhere((s) => s.topicEn == topic)
+                                  .topicMs
+                            : topic,
+                        style: AppType.section,
+                      ),
                       subtitle: Text(
                         '${matches.where((p) => curriculumSkill(p['skillId'] as String)!.topicEn == topic).length} ${t('packs', 'pek')}',
                       ),
@@ -188,8 +236,8 @@ class _YearSixPackLibraryPageState extends State<YearSixPackLibraryPage> {
                             ),
                             subtitle: Text(
                               t(
-                                'English | Review before use',
-                                'Bahasa Inggeris | Semak sebelum guna',
+                                'Learn · Examples · Practice · Check',
+                                'Belajar · Contoh · Latihan · Semak',
                               ),
                             ),
                             trailing: const Icon(Icons.chevron_right),

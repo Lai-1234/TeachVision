@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'teaching_models.dart';
+import 'pack_diagram.dart';
 
 String _plain(String value) => value
     .replaceAll('\u00d7', ' x ')
@@ -28,6 +29,7 @@ Future<Uint8List> buildPackComponentPdf(
   );
   final green = PdfColor.fromHex('#176449');
   final blocks = <pw.Widget>[];
+  String t(String en, String ms) => pack.language == 'Bahasa Melayu' ? ms : en;
   void text(String value, {bool bold = false}) {
     for (final line in _plain(value).split('\n')) {
       // Short text blocks can flow onto subsequent pages without clipping.
@@ -73,9 +75,14 @@ Future<Uint8List> buildPackComponentPdf(
     ),
   );
   text(component['title'] as String, bold: true);
-  text('Year 6 Mathematics | ${pack.language}');
+  text(t('Year 6 Mathematics', 'Matematik Tahun 6'));
   if ((component['questions'] as List).isNotEmpty && !answers) {
-    text('Name: __________________  Class: __________  Date: __________');
+    text(
+      t(
+        'Name: __________________  Class: __________  Date: __________',
+        'Nama: __________________  Kelas: __________  Tarikh: __________',
+      ),
+    );
   }
   text(component['body'] as String);
   if (component['visualSketch'] is String) {
@@ -101,6 +108,53 @@ Future<Uint8List> buildPackComponentPdf(
     final labels = List<String>.from(v['labels'] as List);
     final values = (v['values'] as List).cast<num>();
     text(v['title'] as String, bold: true);
+    if (v['kind'] == 'placeValue') {
+      blocks.add(
+        pw.Wrap(
+          spacing: 4,
+          runSpacing: 6,
+          children: [
+            for (var i = 0; i < labels.length; i++)
+              pw.Container(
+                width: 65,
+                padding: const pw.EdgeInsets.all(6),
+                decoration: pw.BoxDecoration(
+                  border: pw.Border.all(color: green),
+                  color: PdfColor.fromHex('#EBF6EE'),
+                ),
+                child: pw.Column(
+                  children: [
+                    pw.Text(
+                      labels[i],
+                      textAlign: pw.TextAlign.center,
+                      style: const pw.TextStyle(fontSize: 9),
+                    ),
+                    pw.SizedBox(height: 6),
+                    pw.Text(
+                      '${values[i].toInt()}',
+                      style: pw.TextStyle(fontSize: 20, color: green),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      );
+    }
+    if (diagramKinds.contains(v['kind'])) {
+      blocks.add(pw.SvgImage(svg: packDiagramSvg(v), width: 240, height: 220));
+      for (var i = 0; i < labels.length; i++) {
+        text(
+          v['kind'] == 'circle'
+              ? '${labels[i]}: ${i == 0 ? values.first : values.first * 2}'
+              : v['kind'] == 'coordinate'
+              ? '${labels[i]}: (${values[i * 2]}, ${values[i * 2 + 1]})'
+              : v['kind'] == 'pie'
+              ? '${labels[i]}: ${values[i]}'
+              : labels[i],
+        );
+      }
+    }
     if (v['kind'] == 'fractionBars') {
       final denominator = v['denominator'] as int;
       for (var i = 0; i < labels.length; i++) {
@@ -199,7 +253,7 @@ Future<Uint8List> buildPackComponentPdf(
   final questions = component['questions'] as List;
   for (var i = 0; i < questions.length; i++) {
     text(
-      '${i + 1}. ${questions[i]['prompt']} [${questions[i]['marks']} marks]',
+      '${i + 1}. ${questions[i]['prompt']} [${questions[i]['marks']} ${t('marks', 'markah')}]',
       bold: true,
     );
     if (answers) {
