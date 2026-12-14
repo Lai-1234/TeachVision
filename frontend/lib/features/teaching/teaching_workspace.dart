@@ -280,7 +280,7 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
         ),
         bottomNavigationBar: Material(
           key: const Key('workspace-navigation'),
-          color: AppColors.surface,
+          color: AppColors.navigation,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -289,7 +289,7 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
                     ? SafeArea(
                         top: false,
                         child: Material(
-                          color: AppColors.surface,
+                          color: AppColors.navigation,
                           child: Wrap(
                             children: [
                               for (var i = 0; i < labels.length; i++)
@@ -303,7 +303,7 @@ class _TeachingWorkspaceState extends State<TeachingWorkspace> {
                                           : null,
                                       style: TextButton.styleFrom(
                                         backgroundColor: _tab == i
-                                            ? const Color(0xFFE9EEF1)
+                                            ? AppColors.selected
                                             : Colors.transparent,
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: 2,

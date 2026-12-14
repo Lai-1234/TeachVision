@@ -232,6 +232,7 @@ class _AnalysisAiSummaryState extends State<AnalysisAiSummary> {
       ),
     );
     return TeachingCard(
+      backgroundColor: AppColors.mint,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

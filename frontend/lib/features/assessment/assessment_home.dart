@@ -18,7 +18,7 @@ class AssessmentTodayPage extends StatefulWidget {
 class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
   final _expanded = <String>{'assessments', 'drafts'};
   String _query = '',
-      _status = 'all',
+      _status = 'progress',
       _class = '',
       _group = '',
       _sort = 'latest';
@@ -45,7 +45,7 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Material(
-          color: AppColors.surface,
+          color: AppColors.section,
           borderRadius: BorderRadius.circular(12),
           child: InkWell(
             key: ValueKey('home-section-$id'),
@@ -67,7 +67,12 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
                         runSpacing: 4,
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Text(title, style: AppType.section),
+                          Text(
+                            title,
+                            style: AppType.section.copyWith(
+                              color: AppColors.purple,
+                            ),
+                          ),
                           if (detail != null)
                             Text(detail, style: AppType.supporting),
                         ],
@@ -278,10 +283,9 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
               .contains(_query.trim().toLowerCase())) &&
           (_class.isEmpty || a.classId == _class) &&
           (_group.isEmpty || a.studyGroupId == _group) &&
-          (_status == 'all' ||
-              (_status == 'completed'
-                  ? state == AssessmentProgressState.completed
-                  : state != AssessmentProgressState.completed));
+          (_status == 'completed'
+              ? state == AssessmentProgressState.completed
+              : state != AssessmentProgressState.completed);
     }).toList();
     list.sort((a, b) {
       int order;
@@ -371,14 +375,13 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
           runSpacing: 4,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            for (final status in ['all', 'progress', 'completed'])
+            for (final status in ['progress', 'completed'])
               ChoiceChip(
                 key: ValueKey('assessment-status-$status'),
                 selected: _status == status,
                 label: Text(switch (status) {
                   'progress' => t('In progress', 'Dalam proses'),
-                  'completed' => t('Completed', 'Selesai'),
-                  _ => t('All', 'Semua'),
+                  _ => t('Completed', 'Selesai'),
                 }),
                 onSelected: (_) => setState(() => _status = status),
               ),
@@ -468,7 +471,7 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
             onChanged: (v) => setState(() => _sort = v ?? 'latest'),
           ),
         ],
-        if (_query.isNotEmpty || _status != 'all' || activeFilters > 0)
+        if (_query.isNotEmpty || activeFilters > 0)
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton(
@@ -477,7 +480,6 @@ class _AssessmentTodayPageState extends State<AssessmentTodayPage> {
                 _query = '';
                 _class = '';
                 _group = '';
-                _status = 'all';
                 _sort = 'latest';
               }),
               child: Text(t('Clear filters', 'Padam penapis')),

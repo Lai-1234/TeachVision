@@ -37,33 +37,36 @@ abstract final class AppType {
   );
 }
 
-/// Matte titanium colours: white surfaces with restrained steel, bronze,
-/// copper and green accents. Existing token names preserve component styling.
+/// Forest actions, sage navigation and mint surfaces share one green palette.
 abstract final class AppColors {
-  static const deep = Color(0xFF262C30);
-  static const purple = Color(0xFF303A40);
-  static const brand = Color(0xFF28546F);
-  static const brandLight = Color(0xFF667C8B);
-  static const gold = Color(0xFF28546F);
-  static const teal = Color(0xFF4F665D);
+  static const deep = Color(0xFF24372D);
+  static const purple = Color(0xFF193E2E);
+  static const brand = Color(0xFF176449);
+  static const brandLight = Color(0xFF50745E);
+  static const gold = Color(0xFF176449);
+  static const teal = Color(0xFF377653);
   static const danger = Color(0xFF82565D);
   static const amber = Color(0xFF8D745B);
 
-  static const background = Color(0xFFF5F7FB);
+  static const background = Color(0xFFF1F7F3);
   static const surface = Colors.white;
-  static const surfaceTint = Color(0xFFFFFFFF);
-  static const ink = Color(0xFF262C30);
-  static const body = Color(0xFF454E54);
-  static const muted = Color(0xFF647078);
-  static const border = Color(0xFFDFE3E5);
-  static const outline = Color(0xFF758189);
+  static const navigation = Color(0xFFE3EFE7);
+  static const section = Color(0xFFD7EBDD);
+  static const selected = Color(0xFFBADDC7);
+  static const mint = Color(0xFFEBF6EE);
+  static const surfaceTint = Color(0xFFF8FCF9);
+  static const ink = Color(0xFF24372D);
+  static const body = Color(0xFF42594B);
+  static const muted = Color(0xFF526559);
+  static const border = Color(0xFFCFDED3);
+  static const outline = Color(0xFF6A8172);
   static const onDark = Colors.white;
   static const onDarkMuted = Color(0xB3FFFFFF);
   static const glass = Color(0x12FFFFFF);
   static const glassBorder = Color(0x1FFFFFFF);
 
   // Darker status foregrounds keep small labels readable on light surfaces.
-  static const tealInk = Color(0xFF3E584E);
+  static const tealInk = Color(0xFF27613F);
   static const amberInk = Color(0xFF6E543F);
   static const dangerInk = Color(0xFF744950);
 
@@ -100,11 +103,11 @@ abstract final class TeachVisionTheme {
         ).copyWith(
           primary: AppColors.brand,
           onPrimary: AppColors.onDark,
-          primaryContainer: AppColors.surfaceTint,
+          primaryContainer: AppColors.section,
           onPrimaryContainer: AppColors.purple,
           secondary: AppColors.gold,
           onSecondary: AppColors.onDark,
-          secondaryContainer: const Color(0xFFE9EEF1),
+          secondaryContainer: AppColors.selected,
           onSecondaryContainer: AppColors.brand,
           tertiary: AppColors.teal,
           onTertiary: AppColors.onDark,
@@ -160,15 +163,15 @@ abstract final class TeachVisionTheme {
         surfaceTintColor: Colors.transparent,
       ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.navigation,
         foregroundColor: AppColors.ink,
         surfaceTintColor: Colors.transparent,
         systemOverlayStyle: systemOverlay,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.navigation,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: const Color(0xFFE9EEF1),
+        indicatorColor: AppColors.selected,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
@@ -188,6 +191,28 @@ abstract final class TeachVisionTheme {
                 : AppColors.muted,
           ),
         ),
+      ),
+      navigationRailTheme: const NavigationRailThemeData(
+        backgroundColor: AppColors.navigation,
+        indicatorColor: AppColors.selected,
+        selectedIconTheme: IconThemeData(color: AppColors.brand),
+        unselectedIconTheme: IconThemeData(color: AppColors.muted),
+        selectedLabelTextStyle: TextStyle(
+          fontFamily: 'Roboto',
+          color: AppColors.brand,
+          fontWeight: FontWeight.w600,
+        ),
+        unselectedLabelTextStyle: TextStyle(
+          fontFamily: 'Roboto',
+          color: AppColors.muted,
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.surface,
+        selectedColor: AppColors.selected,
+        checkmarkColor: AppColors.brand,
+        labelStyle: AppType.action.copyWith(color: AppColors.brand),
+        side: const BorderSide(color: AppColors.outline),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -262,7 +287,7 @@ abstract final class TeachVisionTheme {
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: AppColors.brand,
-        linearTrackColor: AppColors.surfaceTint,
+        linearTrackColor: AppColors.section,
       ),
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: AppColors.brand,

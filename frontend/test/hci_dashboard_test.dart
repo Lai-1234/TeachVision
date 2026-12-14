@@ -66,7 +66,13 @@ void main() {
         return x > y ? (x + .05) / (y + .05) : (y + .05) / (x + .05);
       }
 
-      for (final bg in [AppColors.surface, AppColors.background]) {
+      for (final bg in [
+        AppColors.surface,
+        AppColors.background,
+        AppColors.navigation,
+        AppColors.section,
+        AppColors.mint,
+      ]) {
         for (final fg in [
           AppColors.ink,
           AppColors.body,
@@ -216,7 +222,10 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('No assessments match these filters.'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('assessment-status-all')));
+      expect(find.byKey(const ValueKey('assessment-status-all')), findsNothing);
+      await tester.tap(
+        find.byKey(const ValueKey('assessment-status-progress')),
+      );
       await tester.pumpAndSettle();
       await tester.ensureVisible(
         find.byKey(const ValueKey('home-assessment-copy-3')),

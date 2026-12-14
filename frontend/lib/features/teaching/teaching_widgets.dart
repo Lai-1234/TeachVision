@@ -78,13 +78,15 @@ class TeachingCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(AppSpace.md),
     this.accent = AppColors.brand,
+    this.backgroundColor = AppColors.surface,
   });
   final Widget child;
   final EdgeInsets padding;
   final Color accent;
+  final Color backgroundColor;
   @override
   Widget build(BuildContext context) => Material(
-    color: AppColors.surface,
+    color: backgroundColor,
     clipBehavior: Clip.antiAlias,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppSpace.radius),
